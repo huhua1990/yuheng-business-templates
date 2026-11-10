@@ -281,7 +281,7 @@ template-member-full/
 - **原始项目**: ruoyi-vue-pro
 - **模块**: yudao-module-member
 - **版本**: 2.3.0
-- **迁移日期**: 2024-11-09
+- **迁移日期**: 2026-11-09
 - **包名调整**: cn.iocoder.yudao → com.yuheng.template
 
 ## 相关资源
@@ -295,4 +295,4 @@ template-member-full/
 **模板版本**: v1.0  
 **完整度**: 100%  
 **适用于**: yuheng-core v0.1.0+  
-**最后更新**: 2024-11-09
+**最后更新**: 2026-11-09
