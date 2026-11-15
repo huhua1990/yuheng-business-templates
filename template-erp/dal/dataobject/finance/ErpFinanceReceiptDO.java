@@ -1,6 +1,6 @@
 package com.yuheng.template.erp.dal.dataobject.finance;
 
-import com.yuheng.platform.framework.mybatis.core.dataobject.BaseDO;
+import com.yuheng.platform.framework.tenant.core.db.TenantBaseDO;
 import com.yuheng.template.erp.dal.dataobject.sale.ErpCustomerDO;
 import com.baomidou.mybatisplus.annotation.KeySequence;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -23,7 +23,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ErpFinanceReceiptDO extends BaseDO {
+public class ErpFinanceReceiptDO extends TenantBaseDO {
 
     /**
      * 编号

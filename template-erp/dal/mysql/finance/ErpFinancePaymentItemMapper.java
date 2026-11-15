@@ -38,7 +38,8 @@ public interface ErpFinancePaymentItemMapper extends BaseMapperX<ErpFinancePayme
         if (CollUtil.isEmpty(result)) {
             return BigDecimal.ZERO;
         }
-        return BigDecimal.valueOf(MapUtil.getDouble(result.get(0), "payment_price_sum", 0D));
+        BigDecimal sum = MapUtil.get(result.get(0), "payment_price_sum", BigDecimal.class);
+        return sum != null ? sum : BigDecimal.ZERO;
     }
 
 }

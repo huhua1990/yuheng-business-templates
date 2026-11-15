@@ -5,6 +5,7 @@ import com.yuheng.platform.framework.common.validation.InEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -18,6 +19,7 @@ public class ErpWarehouseSaveReqVO {
 
     @Schema(description = "仓库名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "李四")
     @NotEmpty(message = "仓库名称不能为空")
+    @Size(max = 20, message = "仓库名称长度不能超过 20 个字符")
     private String name;
 
     @Schema(description = "仓库地址", example = "上海陆家嘴")

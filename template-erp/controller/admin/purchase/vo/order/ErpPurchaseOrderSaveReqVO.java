@@ -1,6 +1,9 @@
 package com.yuheng.template.erp.controller.admin.purchase.vo.order;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
@@ -27,6 +30,8 @@ public class ErpPurchaseOrderSaveReqVO {
     private LocalDateTime orderTime;
 
     @Schema(description = "优惠率，百分比", requiredMode = Schema.RequiredMode.REQUIRED, example = "99.88")
+    @DecimalMin(value = "0", message = "优惠率不能小于 0")
+    @DecimalMax(value = "100", message = "优惠率不能大于 100")
     private BigDecimal discountPercent;
 
     @Schema(description = "定金金额，单位：元", example = "7127")
@@ -39,6 +44,7 @@ public class ErpPurchaseOrderSaveReqVO {
     private String remark;
 
     @Schema(description = "订单清单列表")
+    @Valid
     private List<Item> items;
 
     @Data
@@ -56,13 +62,17 @@ public class ErpPurchaseOrderSaveReqVO {
         private Long productUnitId;
 
         @Schema(description = "产品单价", example = "100.00")
+        @DecimalMin(value = "0", message = "产品单价不能小于 0")
         private BigDecimal productPrice;
 
         @Schema(description = "产品数量", requiredMode = Schema.RequiredMode.REQUIRED, example = "100.00")
         @NotNull(message = "产品数量不能为空")
+        @DecimalMin(value = "0", inclusive = false, message = "产品数量必须大于 0")
         private BigDecimal count;
 
         @Schema(description = "税率，百分比", example = "99.88")
+        @DecimalMin(value = "0", message = "税率不能小于 0")
+        @DecimalMax(value = "100", message = "税率不能大于 100")
         private BigDecimal taxPercent;
 
         @Schema(description = "备注", example = "随便")

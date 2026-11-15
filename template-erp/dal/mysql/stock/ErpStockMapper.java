@@ -9,7 +9,10 @@ import com.yuheng.template.erp.controller.admin.stock.vo.stock.ErpStockPageReqVO
 import com.yuheng.template.erp.dal.dataobject.stock.ErpStockDO;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Update;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -35,6 +38,21 @@ public interface ErpStockMapper extends BaseMapperX<ErpStockDO> {
                 ErpStockDO::getWarehouseId, warehouseId);
     }
 
+    default ErpStockDO selectByProductIdAndWarehouseIdForUpdate(Long productId, Long warehouseId) {
+        List<ErpStockDO> stocks = selectList(new LambdaQueryWrapperX<ErpStockDO>()
+                .eq(ErpStockDO::getProductId, productId)
+                .eq(ErpStockDO::getWarehouseId, warehouseId)
+                .last("FOR UPDATE"));
+        return CollUtil.getFirst(stocks);
+    }
+
+    @Update("INSERT INTO erp_stock (tenant_id, product_id, warehouse_id, `count`, deleted) " +
+            "VALUES (#{tenantId}, #{productId}, #{warehouseId}, 0, b'0') " +
+            "ON DUPLICATE KEY UPDATE id = id")
+    @InterceptorIgnore(dataPermission = "1")
+    int insertIfAbsent(@Param("tenantId") Long tenantId, @Param("productId") Long productId,
+                       @Param("warehouseId") Long warehouseId);
+
     default int updateCountIncrement(Long id, BigDecimal count, boolean negativeEnable) {
         LambdaUpdateWrapper<ErpStockDO> updateWrapper = new LambdaUpdateWrapper<ErpStockDO>()
                 .eq(ErpStockDO::getId, id);
@@ -58,7 +76,8 @@ public interface ErpStockMapper extends BaseMapperX<ErpStockDO> {
         if (CollUtil.isEmpty(result)) {
             return BigDecimal.ZERO;
         }
-        return BigDecimal.valueOf(MapUtil.getDouble(result.get(0), "sum_count", 0D));
+        BigDecimal sum = MapUtil.get(result.get(0), "sum_count", BigDecimal.class);
+        return sum != null ? sum : BigDecimal.ZERO;
     }
 
 }

@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: 001-pms-schema.sql
+      relativeToChangelogFile: true

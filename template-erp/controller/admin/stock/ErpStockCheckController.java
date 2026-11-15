@@ -5,6 +5,7 @@ import com.yuheng.platform.framework.apilog.core.annotation.ApiAccessLog;
 import com.yuheng.platform.framework.common.pojo.CommonResult;
 import com.yuheng.platform.framework.common.pojo.PageParam;
 import com.yuheng.platform.framework.common.pojo.PageResult;
+import com.yuheng.platform.framework.common.validation.InEnum;
 import com.yuheng.platform.framework.common.util.collection.MapUtils;
 import com.yuheng.platform.framework.common.util.object.BeanUtils;
 import com.yuheng.platform.framework.excel.core.util.ExcelUtils;
@@ -12,6 +13,8 @@ import com.yuheng.template.erp.controller.admin.product.vo.product.ErpProductRes
 import com.yuheng.template.erp.controller.admin.stock.vo.check.ErpStockCheckPageReqVO;
 import com.yuheng.template.erp.controller.admin.stock.vo.check.ErpStockCheckRespVO;
 import com.yuheng.template.erp.controller.admin.stock.vo.check.ErpStockCheckSaveReqVO;
+import com.yuheng.template.erp.enums.ErpAuditStatus;
+import com.yuheng.template.erp.enums.ErpAuditStatusValidation;
 import com.yuheng.template.erp.dal.dataobject.stock.ErpStockCheckDO;
 import com.yuheng.template.erp.dal.dataobject.stock.ErpStockCheckItemDO;
 import com.yuheng.template.erp.service.product.ErpProductService;
@@ -70,7 +73,8 @@ public class ErpStockCheckController {
     @Operation(summary = "更新库存调拨单的状态")
     @PreAuthorize("@ss.hasPermission('erp:stock-check:update-status')")
     public CommonResult<Boolean> updateStockCheckStatus(@RequestParam("id") Long id,
-                                                     @RequestParam("status") Integer status) {
+                                                     @RequestParam("status") @InEnum(ErpAuditStatus.class) Integer status) {
+        ErpAuditStatusValidation.validate(status);
         stockCheckService.updateStockCheckStatus(id, status);
         return success(true);
     }

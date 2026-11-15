@@ -1,6 +1,6 @@
 package com.yuheng.template.erp.dal.dataobject.stock;
 
-import com.yuheng.platform.framework.mybatis.core.dataobject.BaseDO;
+import com.yuheng.platform.framework.tenant.core.db.TenantBaseDO;
 import com.yuheng.template.erp.dal.dataobject.product.ErpProductDO;
 import com.yuheng.template.erp.enums.stock.ErpStockRecordBizTypeEnum;
 import com.baomidou.mybatisplus.annotation.KeySequence;
@@ -23,7 +23,7 @@ import java.math.BigDecimal;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ErpStockRecordDO extends BaseDO {
+public class ErpStockRecordDO extends TenantBaseDO {
 
     /**
      * 编号

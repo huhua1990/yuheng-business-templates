@@ -6,6 +6,8 @@ import com.yuheng.platform.framework.common.validation.Mobile;
 import com.yuheng.platform.framework.common.validation.Telephone;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -57,6 +59,8 @@ public class ErpSupplierSaveReqVO {
     private String taxNo;
 
     @Schema(description = "税率", example = "10")
+    @DecimalMin(value = "0", message = "税率不能小于 0")
+    @DecimalMax(value = "100", message = "税率不能大于 100")
     private BigDecimal taxPercent;
 
     @Schema(description = "开户行", example = "张三")

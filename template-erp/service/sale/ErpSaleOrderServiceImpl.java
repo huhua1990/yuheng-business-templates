@@ -25,8 +25,10 @@ import org.springframework.validation.annotation.Validated;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.yuheng.platform.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static com.yuheng.platform.framework.common.util.collection.CollectionUtils.*;
@@ -64,6 +66,9 @@ public class ErpSaleOrderServiceImpl implements ErpSaleOrderService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Long createSaleOrder(ErpSaleOrderSaveReqVO createReqVO) {
+        if (createReqVO.getItems().stream().anyMatch(item -> item.getId() != null)) {
+            throw exception(SALE_ORDER_ITEM_ID_INVALID);
+        }
         // 1.1 校验订单项的有效性
         List<ErpSaleOrderItemDO> saleOrderItems = validateSaleOrderItems(createReqVO.getItems());
         // 1.2 校验客户
@@ -183,6 +188,13 @@ public class ErpSaleOrderServiceImpl implements ErpSaleOrderService {
     private void updateSaleOrderItemList(Long id, List<ErpSaleOrderItemDO> newList) {
         // 第一步，对比新老数据，获得添加、修改、删除的列表
         List<ErpSaleOrderItemDO> oldList = saleOrderItemMapper.selectListByOrderId(id);
+        Set<Long> oldIds = convertSet(oldList, ErpSaleOrderItemDO::getId);
+        Set<Long> seenIds = new HashSet<>();
+        for (ErpSaleOrderItemDO item : newList) {
+            if (item.getId() != null && (!oldIds.contains(item.getId()) || !seenIds.add(item.getId()))) {
+                throw exception(SALE_ORDER_ITEM_ID_INVALID);
+            }
+        }
         List<List<ErpSaleOrderItemDO>> diffList = diffList(oldList, newList, // id 不同，就认为是不同的记录
                 (oldVal, newVal) -> oldVal.getId().equals(newVal.getId()));
 

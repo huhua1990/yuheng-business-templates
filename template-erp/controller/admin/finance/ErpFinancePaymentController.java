@@ -5,6 +5,7 @@ import com.yuheng.platform.framework.apilog.core.annotation.ApiAccessLog;
 import com.yuheng.platform.framework.common.pojo.CommonResult;
 import com.yuheng.platform.framework.common.pojo.PageParam;
 import com.yuheng.platform.framework.common.pojo.PageResult;
+import com.yuheng.platform.framework.common.validation.InEnum;
 import com.yuheng.platform.framework.common.util.collection.MapUtils;
 import com.yuheng.platform.framework.common.util.number.NumberUtils;
 import com.yuheng.platform.framework.common.util.object.BeanUtils;
@@ -12,6 +13,8 @@ import com.yuheng.platform.framework.excel.core.util.ExcelUtils;
 import com.yuheng.template.erp.controller.admin.finance.vo.payment.ErpFinancePaymentPageReqVO;
 import com.yuheng.template.erp.controller.admin.finance.vo.payment.ErpFinancePaymentRespVO;
 import com.yuheng.template.erp.controller.admin.finance.vo.payment.ErpFinancePaymentSaveReqVO;
+import com.yuheng.template.erp.enums.ErpAuditStatus;
+import com.yuheng.template.erp.enums.ErpAuditStatusValidation;
 import com.yuheng.template.erp.dal.dataobject.finance.ErpAccountDO;
 import com.yuheng.template.erp.dal.dataobject.finance.ErpFinancePaymentDO;
 import com.yuheng.template.erp.dal.dataobject.finance.ErpFinancePaymentItemDO;
@@ -75,7 +78,8 @@ public class ErpFinancePaymentController {
     @Operation(summary = "更新付款单的状态")
     @PreAuthorize("@ss.hasPermission('erp:finance-payment:update-status')")
     public CommonResult<Boolean> updateFinancePaymentStatus(@RequestParam("id") Long id,
-                                                           @RequestParam("status") Integer status) {
+                                                           @RequestParam("status") @InEnum(ErpAuditStatus.class) Integer status) {
+        ErpAuditStatusValidation.validate(status);
         financePaymentService.updateFinancePaymentStatus(id, status);
         return success(true);
     }

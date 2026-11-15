@@ -1,6 +1,6 @@
 package com.yuheng.template.erp.dal.dataobject.stock;
 
-import com.yuheng.platform.framework.mybatis.core.dataobject.BaseDO;
+import com.yuheng.platform.framework.tenant.core.db.TenantBaseDO;
 import com.baomidou.mybatisplus.annotation.KeySequence;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -22,7 +22,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ErpStockMoveDO extends BaseDO {
+public class ErpStockMoveDO extends TenantBaseDO {
 
     /**
      * 调拨编号

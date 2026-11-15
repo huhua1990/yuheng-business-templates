@@ -5,6 +5,7 @@ import com.yuheng.platform.framework.apilog.core.annotation.ApiAccessLog;
 import com.yuheng.platform.framework.common.pojo.CommonResult;
 import com.yuheng.platform.framework.common.pojo.PageParam;
 import com.yuheng.platform.framework.common.pojo.PageResult;
+import com.yuheng.platform.framework.common.validation.InEnum;
 import com.yuheng.platform.framework.common.util.collection.MapUtils;
 import com.yuheng.platform.framework.common.util.object.BeanUtils;
 import com.yuheng.platform.framework.excel.core.util.ExcelUtils;
@@ -12,6 +13,8 @@ import com.yuheng.template.erp.controller.admin.product.vo.product.ErpProductRes
 import com.yuheng.template.erp.controller.admin.sale.vo.out.ErpSaleOutPageReqVO;
 import com.yuheng.template.erp.controller.admin.sale.vo.out.ErpSaleOutRespVO;
 import com.yuheng.template.erp.controller.admin.sale.vo.out.ErpSaleOutSaveReqVO;
+import com.yuheng.template.erp.enums.ErpAuditStatus;
+import com.yuheng.template.erp.enums.ErpAuditStatusValidation;
 import com.yuheng.template.erp.dal.dataobject.sale.ErpCustomerDO;
 import com.yuheng.template.erp.dal.dataobject.sale.ErpSaleOutDO;
 import com.yuheng.template.erp.dal.dataobject.sale.ErpSaleOutItemDO;
@@ -79,7 +82,8 @@ public class ErpSaleOutController {
     @Operation(summary = "更新销售出库的状态")
     @PreAuthorize("@ss.hasPermission('erp:sale-out:update-status')")
     public CommonResult<Boolean> updateSaleOutStatus(@RequestParam("id") Long id,
-                                                      @RequestParam("status") Integer status) {
+                                                      @RequestParam("status") @InEnum(ErpAuditStatus.class) Integer status) {
+        ErpAuditStatusValidation.validate(status);
         saleOutService.updateSaleOutStatus(id, status);
         return success(true);
     }

@@ -1,12 +1,14 @@
-# Template-Member-Full 完整会员管理模板
+# 会员业务模板
 
-## ⚠️ 这是完整的业务模块迁移
+## 当前交付状态
 
-本模板是从 ruoyi-vue-pro 完整迁移的会员管理模块（100%功能）。
+本模板包含从 ruoyi-vue-pro 整理的会员业务代码和独立 Liquibase 数据库迁移。迁移已在隔离 MySQL 8.0.33 中完成首次、重复执行和已有同名表保护验证；消费端完整接入和现有业务库兼容性仍需在具体项目中核验。
 
 ## 模块说明
 
-### 完整度：100%
+### 当前状态
+
+代码位于本目录下的 `api`、`controller`、`service`、`dal` 等目录；`ui` 为前端源码。尚无 Maven 模块描述，部分功能引用其他会员服务和商城功能。复制某个目录前必须核对其传递依赖、数据库表、权限和前端引用，并在消费端完成构建和运行验证。
 
 **后端代码**（185个Java文件）：
 - 会员用户管理
@@ -30,19 +32,21 @@
 
 ## 使用方式
 
-### 方式 1: 完整拷贝（推荐用于新项目）
+### 方式 1: 拷贝源码作为开发起点
 
 ```bash
-# 拷贝整个模块到你的项目
-cp -r template-member-full/. your-project/src/main/java/com/yourcompany/member/
+# 将后端源码目录拷贝到消费端的 Java 包目录
+mkdir -p your-project/src/main/java/com/yourcompany/member
+cp -r template-member/{api,controller,convert,dal,enums,framework,mq,service} \
+  your-project/src/main/java/com/yourcompany/member/
+cp template-member/package-info.java your-project/src/main/java/com/yourcompany/member/
 
 # 批量替换包名
 find your-project/src/main/java/com/yourcompany/member -name "*.java" \
-  -exec sed -i 's/com.yuheng.template.member/com.yourcompany.member/g' {} +
+  -exec sed -i '' 's/com\.yuheng\.template\.member/com.yourcompany.member/g' {} +
 
-# 替换其他依赖的包名
-find your-project/src/main/java/com/yourcompany/member -name "*.java" \
-  -exec sed -i 's/com.yuheng.platform/your.platform.package/g' {} +
+# 将 ui 中的页面和 API 按消费端工程结构单独接入。
+# com.yuheng.platform 为 core 的包名，保留平台依赖。
 ```
 
 ### 方式 2: 选择性使用
@@ -55,7 +59,7 @@ find your-project/src/main/java/com/yourcompany/member -name "*.java" \
 ## 目录结构
 
 ```
-template-member-full/
+template-member/
 ├── api/                          # API接口层（供其他模块调用）
 │   ├── address/
 │   ├── config/
@@ -237,12 +241,12 @@ template-member-full/
 ## 注意事项
 
 ### 包名替换
-务必将所有包名替换为你的项目包名：
+将模板业务包名替换为你的项目包名，保留 core 平台包名：
 - `com.yuheng.template.member` → `com.yourcompany.member`
-- `com.yuheng.platform` → `your.platform.package`
+- `com.yuheng.platform` 保持不变
 
 ### 数据库脚本
-需要执行数据库初始化脚本（需要从 ruoyi-vue-pro 获取）
+会员 MySQL 8.0+ 建表迁移位于 `db/changelog/`，入口为 `changelog.yaml`。迁移依据上游历史生产快照，并按当前源码补入邮箱及签到经验字段；不包含样例业务数据。已在隔离 MySQL 8.0.33 验证首次执行和重复执行。复制所选会员代码时一并复制迁移，再将其入口注册到消费端 Liquibase 主 changelog。消费端复制后自行维护；应用到已有数据库前先检查表结构和 Liquibase 历史，不可直接重复建表。该验证不替代消费端现有数据库兼容性及会员业务端到端验收。
 
 ### 配置调整
 根据实际情况调整：
@@ -251,30 +255,9 @@ template-member-full/
 - 短信服务配置
 - 文件上传配置
 
-## 与 template-member 的区别
+## 验收范围
 
-| 特性 | template-member | template-member-full |
-|-----|----------------|---------------------|
-| 文件数 | 17个 | 231个 |
-| 完整度 | 60% | 100% |
-| 功能 | 基础CRUD | 完整业务 |
-| 适用场景 | 快速起步 | 生产级项目 |
-| 定制难度 | 容易 | 较难 |
-| 代码量 | ~1,861行 | ~10,000+行 |
-
-## 选择建议
-
-### 使用 template-member（精简版）
-- ✅ 快速原型开发
-- ✅ 学习参考
-- ✅ 简单会员系统
-- ✅ 高度定制需求
-
-### 使用 template-member-full（完整版）
-- ✅ 生产级项目
-- ✅ 功能完整性要求高
-- ✅ 快速上线
-- ✅ 标准业务场景
+本目录提供源码参考，不代表列出的功能已在消费端完成构建或运行验收。接入时需要核对业务模块间依赖、数据库迁移、菜单权限及前端引用，并在消费端完成编译、启动和业务验证；拷贝后代码由消费端独立维护。
 
 ## 迁移来源
 
@@ -293,6 +276,6 @@ template-member-full/
 ---
 
 **模板版本**: v1.0  
-**完整度**: 100%  
+**验证状态**: Liquibase 迁移已完成隔离 MySQL 验证；消费端端到端验证未完成
 **适用于**: yuheng-core v0.1.0+  
 **最后更新**: 2026-11-09

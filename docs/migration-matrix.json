@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "database": "mysql-8.0+",
+  "policy": {
+    "templateOwnsBusinessTables": true,
+    "coreOwnsPlatformTables": true,
+    "consumerCopiesAndMaintains": true,
+    "testSqlIsProductionMigration": false
+  },
+  "modules": {
+    "ai": {
+      "status": "generated-pending-verification",
+      "references": [
+        "current template template-ai/dal/dataobject/**/*.java",
+        "current template template-ai/dal/mysql/**/*.java",
+        "yuheng-core:yuheng-framework/yuheng-spring-boot-starter-mybatis/.../BaseDO.java"
+      ],
+      "migration": "template-ai/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.27.0 + MySQL Connector/J against MySQL 8.0.33: 16 changesets applied, rerun clean, 14 tables and 219 columns verified, source-proven incremental query indexes verified, estimated business rows 0, existing-table precondition halted and retained the pre-existing row. Source contract test verifies every top-level DO field plus BaseDO fields and Java-to-MySQL primitive mappings.",
+      "reason": "No complete traceable MySQL production DDL was available. The draft is derived from current DO/BaseDO fields and Mapper query paths; TEXT/LONGTEXT was used for long text and serialized JSON/list fields. Source-proven AI composite indexes are covered, but exact field lengths/defaults, remaining index coverage and consumer integration still require review. Do not use as a production migration."
+    },
+    "bpm": {
+      "status": "generated-pending-verification",
+      "references": [
+        "current template template-bpm/dal/dataobject/**/*.java",
+        "current template Mapper/service usage",
+        "ruoyi-spring-boot-all@0f3548c74766cb1eb83efdfdfb890935a0da6f55:ruoyi-bpm.sql",
+        "ruoyi-vue-pro:yudao-module-bpm/src/test/resources/sql/create_tables.sql"
+      ],
+      "migration": "template-bpm/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 8 changesets applied and rerun clean; first-table conflict halted. Schema execution only; business integration and initialization are unverified.",
+      "reason": "Draft partially derived from third-party SQL of uncertain redistribution status. bpm_oa_leave.day is bigint matching the current Long DO; other field sizes, defaults and nullability require review. Do not use as a production migration."
+    },
+    "crm": {
+      "status": "generated-pending-verification",
+      "references": [
+        "ruoyi-vue-pro:sql/mysql/optinal/crm.sql",
+        "ruoyi-vue-pro:sql/mysql/crm.sql",
+        "ruoyi-vue-pro:yudao-module-crm/yudao-module-crm-biz/src/test/resources/sql/create_tables.sql"
+      ],
+      "reason": "Source comparison found identifier width mismatches, corrected incrementally, and a decimal precision mismatch corrected in the DO. A guarded incremental change converts contact owner to bigint only when all existing values are canonical and in range; writes must be paused during the check and change. Other field constraints, initialization and consumer integration require review. Sample data and credentials were excluded; do not treat the migration as production-ready.",
+      "migration": "template-crm/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 21 original and 3 incremental changesets applied, rerun clean. Existing CRM rows survived the upgrade; contact/business IDs and QQ values above signed INT range were inserted and read back. Owner conversion preserved valid values including NULL and signed bigint maximum; 8 malformed or out-of-range values halted conversion with original column and values preserved. Earlier verification covered 21 empty tables and existing-table precondition."
+    },
+    "erp": {
+      "status": "generated-pending-verification",
+      "references": [
+        "current template template-erp/dal/dataobject/**/*.java",
+        "current template Mapper/service usage",
+        "ruoyi-spring-boot-all@0f3548c74766cb1eb83efdfdfb890935a0da6f55:ruoyi-erp.sql"
+      ],
+      "migration": "template-erp/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 33 original and 2 incremental changesets applied and rerun clean; an existing product was preserved and a unit ID above signed INT range was inserted and read back. ERP entities use Core TenantBaseDO; MyBatis probes verified tenant predicates, cross-tenant rows, concurrent initialization, row-locked increments and deleted history. Existing active duplicates block migration. Demo compilation, frontend build, menu resolution and representative page APIs were verified. On 2026-11-14 an isolated Spring JAR verified concurrent stock approvals and a separate 53-request purchase-in 10 / sale-out 4 / stock 6 / payment 100 / receipt 80 workflow, duplicate approvals, overpayment/overreceipt rollback and finance reverse-approval. A 24-request security matrix covered nine anonymous Core writes, forged tenant headers, warehouse row isolation and authorized visit context restoration. Warehouse name validation was then aligned with the existing varchar(20) DDL in the template and Demo without changing SQL: real Bean Validation and 23 isolated HTTP requests verified ASCII/BMP 20-character create/update success, business code 400 for 21-character/empty/null/omitted names, and unchanged rows after rejected writes. Browser input truncation, required-name feedback, cancel and route reload were checked. Isolated 51- and 77-request runs verified two-line purchase/sale returns and small refund finance reservations, excess rollback, reversal restrictions and deletion release. Finance payment and receipt SUM(decimal) conversions were corrected to retain BigDecimal; Mapper red/green tests cover large and six-decimal results, 26 real requests verify two-decimal 9007199254740991.12 payment/receipt and excess rejection. Finance editing recalculates old and new business references; 66 isolated requests cover source/type switching, amount edits, replacement and excess rollback. Payment and receipt item ID ownership was then enforced after a real foreign-item 500; 40 isolated requests cover foreign, missing, duplicate and create-time IDs plus SQL-created cross-tenant item fixtures, and 66 finance-edit regression requests passed. Purchase-order item ownership was also enforced after a real foreign-item 500; 16 isolated requests cover invalid and SQL-created cross-tenant item IDs and valid editing, followed by 66 finance-edit and purchase/sale regression requests. Nine ERP document item ownership paths (purchase/sale orders, purchase/sale in/out/returns, stock in/out, count and transfer) now reject client IDs on create and require existing unique parent-owned IDs on update; red/green Service tests pass, with 37 Maven tests. A new isolated JAR exercised all ten create endpoints with a client-supplied item ID: every endpoint returned its expected business error and related document/item/stock/finance row snapshots remained unchanged over 11 HTTP requests including login. A second and third isolated schema exercised update-time foreign, missing, duplicate and SQL-created tenant-999 item IDs for all ten document endpoints using real parent documents and child rows; the final run completed 99 HTTP requests, all expected business errors returned, and full related table snapshots stayed unchanged. Purchase/sale return fixtures first establish the required approved inbound/outbound business state; other-in/out fixtures include valid supplier/customer. All isolated schemas, DB users/grants and initially empty Redis DBs were cleaned up; shared yuheng_demo remained present. Earlier checks against the pre-existing 48080 process returned stale static-resource/API failures and were excluded as evidence. Evidence: yuheng-demo/docs/verification/2026-11-11-full-source-migration/erp-item-ownership-followup.md, erp-item-owner-http-create.json and erp-item-owner-http-update.json. Cross-tenant real-user authorization, explicit transaction exception injection, concurrency, and unrelated module migration requirements remain pending. Full cross-tenant permission coverage, concurrent finance edits/returns/refunds, browser large-number representation, six-decimal real database end-to-end, other consumers and other parameter boundaries remain pending; supplementary Unicode character counting was not covered.",
+      "reason": "Draft mechanically derived in part from third-party SQL of uncertain redistribution status. Product unit identifier width and ERP tenant/concurrency behavior were corrected incrementally. Exact field definitions, initialization and full consumer integration still require review. Do not use as a production migration."
+    },
+    "fms": {
+      "status": "generated-pending-verification",
+      "references": [
+        "ruoyi-vue-pro:yudao-module-fms/src/test/resources/sql/create_tables.sql",
+        "ruoyi-vue-pro:sql/mysql/upgrade/20260926-fms-report-template.sql"
+      ],
+      "reason": "The current template DO/@TableName set and upstream H2 structure were converted to MySQL. Mapper index coverage, financial initialization boundaries and consumer business calls still require review before production delivery.",
+      "migration": "template-fms/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 36 changesets applied and rerun clean; six logical-delete unique keys converted to active-row uniqueness. Verified multiple deleted auxiliary-code history rows coexist, one active row can be recreated, and a duplicate active row is rejected."
+    },
+    "hrm": {
+      "status": "generated-pending-verification",
+      "references": [
+        "ruoyi-vue-pro:yudao-module-hrm/src/test/resources/sql/create_tables.sql"
+      ],
+      "reason": "The current template @TableName set and upstream H2 structure were converted to MySQL. A source test requires custom salary option codes to be reusable after logical deletion; the active-row unique-key correction is verified. Mapper index coverage, HRM initialization boundaries and consumer business calls still require review before production delivery.",
+      "migration": "template-hrm/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 51 changesets applied and rerun clean; 50 HRM tables verified. Large JSON/List fields were converted to TEXT after a real MySQL row-size failure. Multiple deleted salary option rows with the same tenant/code and one active row coexist; a second active row is rejected."
+    },
+    "im": {
+      "status": "generated-pending-verification",
+      "references": [
+        "ruoyi-vue-pro:sql/mysql/im/im20240316.sql",
+        "ruoyi-vue-pro:yudao-module-im/src/test/resources/sql/create_tables.sql"
+      ],
+      "reason": "The current template has 17 business @TableName entries; the upstream test structure also contains system_users, which is a yuheng-core platform table and was excluded. H2 CLOB and other types were converted to MySQL. A source review found and corrected face URL reuse after logical deletion. Mapper index coverage, initialization boundaries and consumer business calls still require review.",
+      "migration": "template-im/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 18 changesets applied and rerun clean, 17 IM tables verified, system_users excluded. Multiple deleted face URL rows and one active row coexist; a duplicate active URL is rejected."
+    },
+    "iot": {
+      "status": "generated-pending-verification",
+      "references": [
+        "current template template-iot/dal/dataobject/**/*.java",
+        "current template template-iot/dal/mysql/**/*.java",
+        "ruoyi-vue-pro:yudao-module-iot/yudao-module-iot-biz/src/test/resources/sql/create_tables.sql",
+        "current template TDengine/IoTDB DAOs and mapper XML"
+      ],
+      "migration": "template-iot/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.27.0 + MySQL Connector/J against MySQL 8.0.33: 22 changesets applied, rerun clean, 15 relational tables and 221 columns verified, source-proven incremental query indexes verified, estimated business rows 0, existing-table precondition halted and retained the pre-existing row. Source contract test verifies top-level DO fields, BaseDO/TenantBaseDO inheritance, primitive mappings, and excludes TDengine/IoTDB entities.",
+      "reason": "The upstream test schema is stale/incomplete: it covers only 9 current entities and contains two obsolete tables. The current draft is derived from current DOs, inherited fields and Mapper paths. TDengine/IoTDB runtime data is excluded. Source-proven device, alert, OTA and thing-model indexes are covered, but exact field lengths/defaults, remaining index coverage, device integration and consumer calls still require review. Do not use as a production migration."
+    },
+    "member": {
+      "status": "delivered",
+      "migration": "template-member/db/changelog/changelog.yaml",
+      "references": [
+        "ruoyi-vue-pro:5e8988b73bc76fcbc6e49b2b0a3e3c2b3b922b22:sql/mysql/ruoyi-vue-pro.sql",
+        "ruoyi-vue-pro:e44011754c583ad7d6b397a53382e6b511f26a7c:yudao-module-member/src/test/resources/sql/create_tables.sql"
+      ],
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 11 changesets applied, rerun clean, existing-table precondition halted."
+    },
+    "mes": {
+      "status": "generated-pending-verification",
+      "references": [
+        "current template template-mes/dal/dataobject/**/*.java",
+        "ruoyi-vue-pro:yudao-module-mes/src/test/resources/sql/create_tables.sql"
+      ],
+      "migration": "template-mes/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.27.0 + MySQL Connector/J against MySQL 8.0.33: 186 changesets applied, rerun clean, 133 tables and 2044 columns verified, first-batch source-proven query indexes verified, estimated business rows 0, existing-table precondition halted and retained the pre-existing row. Source contract test verifies every current DO field, BaseDO inheritance and Java-to-MySQL primitive mappings.",
+      "reason": "The upstream MES test schema covers only 33 of the current 133 @TableName entities. The draft is generated from current DO fields and BaseDO mapping with conservative Java-to-MySQL types. A first batch of direct association and lookup indexes is covered, but remaining subdomain index coverage, exact field lengths/defaults, initialization data, cross-module dependencies and consumer calls remain to be reviewed. Do not use as a production migration."
+    },
+    "mp": {
+      "status": "delivered",
+      "references": [
+        "ruoyi-vue-pro:00e1c30f570f29d67ccdfdea3f387e196f48df5e^:sql/mysql/optional/mp.sql",
+        "ruoyi-vue-pro:yudao-module-mp/src/main/java/cn/iocoder/yudao/module/mp"
+      ],
+      "reason": "Current template DO/Mapper/service code was used as the schema contract. Historical MP MySQL was used only for cross-checking; union_id, mp_message_template and the Long parent_id mapping were added or corrected. Sample data and credentials were excluded.",
+      "migration": "template-mp/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 8 changesets applied, rerun clean, 8 MP tables verified, business tables empty, existing-table precondition halted."
+    },
+    "oa": {
+      "status": "generated-pending-verification",
+      "references": [
+        "ruoyi-vue-pro:yudao-module-oa/src/test/resources/sql/create_tables.sql",
+        "current template template-oa/dal/dataobject/**/*.java"
+      ],
+      "migration": "template-oa/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 50 changesets applied, rerun clean, 48 empty OA tables, both separately declared indexes verified; first-table conflict halted and existing row retained.",
+      "reason": "Draft converted from upstream test structure and current entity fields. Production constraints, indexes, initialization and consumer business integration still need review. Do not use as a production migration."
+    },
+    "pay": {
+      "status": "delivered",
+      "references": [
+        "ruoyi-vue-pro:yudao-module-pay/src/test/resources/sql/create_tables.sql",
+        "ruoyi-vue-pro:sql/mysql/pay_wallet.sql",
+        "ruoyi-vue-pro:sql/pay.sql"
+      ],
+      "reason": "Current template DO/Mapper/service code was used as the schema contract; historical/public SQL and test structure were used only for cross-checking. Sample data and credentials were excluded.",
+      "migration": "template-pay/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 14 changesets applied, rerun clean, 14 Pay tables verified, business tables empty, existing-table precondition halted."
+    },
+    "pms": {
+      "status": "generated-pending-verification",
+      "references": [
+        "ruoyi-vue-pro:yudao-module-pms/src/test/resources/sql/create_tables.sql"
+      ],
+      "reason": "The current template @TableName set and upstream H2 structure were converted to MySQL, including source indexes and TEXT conversion for large collection fields. Cross-tenant uniqueness, initialization boundaries and consumer business calls still require review before production delivery.",
+      "migration": "template-pms/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 33 changesets applied, rerun clean, 33 PMS tables verified, business tables empty, existing-table precondition halted."
+    },
+    "report": {
+      "status": "delivered",
+      "migration": "template-report/db/changelog/changelog.yaml",
+      "references": [
+        "ruoyi-vue-pro:210cff3f94faa867a7f68294549d82bda75979fb:sql/mysql/optional/go-view.sql"
+      ],
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 1 changeset applied, rerun clean, 12 columns verified; existing-table precondition halted without creating Liquibase history. Upstream sample project rows omitted."
+    },
+    "wms": {
+      "status": "generated-pending-verification",
+      "references": [
+        "ruoyi-vue-pro:yudao-module-wms/src/test/resources/sql/create_tables.sql"
+      ],
+      "reason": "The current template @TableName set and upstream H2 structure were converted to MySQL. Mapper index coverage, inventory initialization boundaries and consumer business calls still require review before production delivery.",
+      "migration": "template-wms/db/changelog/changelog.yaml",
+      "verification": "Liquibase 4.29.2 + MySQL 8.0.33: 17 changesets applied and rerun clean; tenant-scoped inventory uniqueness accepts the same SKU and warehouse in separate tenants and rejects duplicates in one tenant. Existing-table precondition halted in the earlier schema verification."
+    }
+  }
+}

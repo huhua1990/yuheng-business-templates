@@ -5,6 +5,7 @@ import com.yuheng.platform.framework.apilog.core.annotation.ApiAccessLog;
 import com.yuheng.platform.framework.common.pojo.CommonResult;
 import com.yuheng.platform.framework.common.pojo.PageParam;
 import com.yuheng.platform.framework.common.pojo.PageResult;
+import com.yuheng.platform.framework.common.validation.InEnum;
 import com.yuheng.platform.framework.common.util.collection.MapUtils;
 import com.yuheng.platform.framework.common.util.object.BeanUtils;
 import com.yuheng.platform.framework.excel.core.util.ExcelUtils;
@@ -12,6 +13,8 @@ import com.yuheng.template.erp.controller.admin.product.vo.product.ErpProductRes
 import com.yuheng.template.erp.controller.admin.sale.vo.returns.ErpSaleReturnPageReqVO;
 import com.yuheng.template.erp.controller.admin.sale.vo.returns.ErpSaleReturnRespVO;
 import com.yuheng.template.erp.controller.admin.sale.vo.returns.ErpSaleReturnSaveReqVO;
+import com.yuheng.template.erp.enums.ErpAuditStatus;
+import com.yuheng.template.erp.enums.ErpAuditStatusValidation;
 import com.yuheng.template.erp.dal.dataobject.sale.ErpCustomerDO;
 import com.yuheng.template.erp.dal.dataobject.sale.ErpSaleReturnDO;
 import com.yuheng.template.erp.dal.dataobject.sale.ErpSaleReturnItemDO;
@@ -79,7 +82,8 @@ public class ErpSaleReturnController {
     @Operation(summary = "更新销售退货的状态")
     @PreAuthorize("@ss.hasPermission('erp:sale-return:update-status')")
     public CommonResult<Boolean> updateSaleReturnStatus(@RequestParam("id") Long id,
-                                                      @RequestParam("status") Integer status) {
+                                                      @RequestParam("status") @InEnum(ErpAuditStatus.class) Integer status) {
+        ErpAuditStatusValidation.validate(status);
         saleReturnService.updateSaleReturnStatus(id, status);
         return success(true);
     }

@@ -9,7 +9,7 @@
       v-loading="formLoading"
     >
       <el-form-item label="仓库名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入仓库名称" />
+        <el-input v-model="formData.name" placeholder="请输入仓库名称" maxlength="20" />
       </el-form-item>
       <el-form-item label="仓库地址" prop="address">
         <el-input v-model="formData.address" placeholder="请输入仓库地址" />
@@ -91,7 +91,10 @@ const formData = ref({
   status: undefined as number | undefined
 })
 const formRules = reactive({
-  name: [{ required: true, message: '仓库名称不能为空', trigger: 'blur' }],
+  name: [
+    { required: true, message: '仓库名称不能为空', trigger: 'blur' },
+    { max: 20, message: '仓库名称长度不能超过 20 个字符', trigger: 'blur' }
+  ],
   sort: [{ required: true, message: '排序不能为空', trigger: 'blur' }],
   status: [{ required: true, message: '开启状态不能为空', trigger: 'blur' }]
 })

@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: 001-oa-schema.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 002-oa-query-indexes.sql
+      relativeToChangelogFile: true

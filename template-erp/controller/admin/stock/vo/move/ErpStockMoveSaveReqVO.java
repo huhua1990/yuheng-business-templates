@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.DecimalMin;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -57,6 +58,7 @@ public class ErpStockMoveSaveReqVO {
         private Long productId;
 
         @Schema(description = "产品单价", example = "100.00")
+        @DecimalMin(value = "0", message = "产品单价不能小于 0")
         private BigDecimal productPrice;
 
         @Schema(description = "产品数量", requiredMode = Schema.RequiredMode.REQUIRED, example = "100.00")

@@ -1,6 +1,6 @@
 package com.yuheng.template.erp.dal.dataobject.sale;
 
-import com.yuheng.platform.framework.mybatis.core.dataobject.BaseDO;
+import com.yuheng.platform.framework.tenant.core.db.TenantBaseDO;
 import com.yuheng.template.erp.dal.dataobject.product.ErpProductDO;
 import com.yuheng.template.erp.dal.dataobject.stock.ErpStockOutDO;
 import com.yuheng.template.erp.dal.dataobject.stock.ErpWarehouseDO;
@@ -24,7 +24,7 @@ import java.math.BigDecimal;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ErpSaleOutItemDO extends BaseDO {
+public class ErpSaleOutItemDO extends TenantBaseDO {
 
     /**
      * 编号

@@ -1,6 +1,6 @@
 package com.yuheng.template.erp.dal.dataobject.product;
 
-import com.yuheng.platform.framework.mybatis.core.dataobject.BaseDO;
+import com.yuheng.platform.framework.tenant.core.db.TenantBaseDO;
 import com.baomidou.mybatisplus.annotation.KeySequence;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -19,7 +19,7 @@ import lombok.*;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ErpProductCategoryDO extends BaseDO {
+public class ErpProductCategoryDO extends TenantBaseDO {
 
     public static final Long PARENT_ID_ROOT = 0L;
 

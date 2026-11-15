@@ -3,6 +3,7 @@ package com.yuheng.template.erp.controller.admin.product.vo.product;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.DecimalMin;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -44,15 +45,19 @@ public class ProductSaveReqVO {
     private Integer expiryDay;
 
     @Schema(description = "基础重量（kg）", example = "1.00")
+    @DecimalMin(value = "0", message = "基础重量不能小于 0")
     private BigDecimal weight;
 
     @Schema(description = "采购价格，单位：元", example = "10.30")
+    @DecimalMin(value = "0", message = "采购价格不能小于 0")
     private BigDecimal purchasePrice;
 
     @Schema(description = "销售价格，单位：元", example = "74.32")
+    @DecimalMin(value = "0", message = "销售价格不能小于 0")
     private BigDecimal salePrice;
 
     @Schema(description = "最低价格，单位：元", example = "161.87")
+    @DecimalMin(value = "0", message = "最低价格不能小于 0")
     private BigDecimal minPrice;
 
 }

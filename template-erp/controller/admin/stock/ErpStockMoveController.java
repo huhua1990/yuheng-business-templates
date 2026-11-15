@@ -5,6 +5,7 @@ import com.yuheng.platform.framework.apilog.core.annotation.ApiAccessLog;
 import com.yuheng.platform.framework.common.pojo.CommonResult;
 import com.yuheng.platform.framework.common.pojo.PageParam;
 import com.yuheng.platform.framework.common.pojo.PageResult;
+import com.yuheng.platform.framework.common.validation.InEnum;
 import com.yuheng.platform.framework.common.util.collection.MapUtils;
 import com.yuheng.platform.framework.common.util.object.BeanUtils;
 import com.yuheng.platform.framework.excel.core.util.ExcelUtils;
@@ -12,6 +13,8 @@ import com.yuheng.template.erp.controller.admin.product.vo.product.ErpProductRes
 import com.yuheng.template.erp.controller.admin.stock.vo.move.ErpStockMovePageReqVO;
 import com.yuheng.template.erp.controller.admin.stock.vo.move.ErpStockMoveRespVO;
 import com.yuheng.template.erp.controller.admin.stock.vo.move.ErpStockMoveSaveReqVO;
+import com.yuheng.template.erp.enums.ErpAuditStatus;
+import com.yuheng.template.erp.enums.ErpAuditStatusValidation;
 import com.yuheng.template.erp.dal.dataobject.stock.ErpStockDO;
 import com.yuheng.template.erp.dal.dataobject.stock.ErpStockMoveDO;
 import com.yuheng.template.erp.dal.dataobject.stock.ErpStockMoveItemDO;
@@ -75,7 +78,8 @@ public class ErpStockMoveController {
     @Operation(summary = "更新库存调拨单的状态")
     @PreAuthorize("@ss.hasPermission('erp:stock-move:update-status')")
     public CommonResult<Boolean> updateStockMoveStatus(@RequestParam("id") Long id,
-                                                     @RequestParam("status") Integer status) {
+                                                     @RequestParam("status") @InEnum(ErpAuditStatus.class) Integer status) {
+        ErpAuditStatusValidation.validate(status);
         stockMoveService.updateStockMoveStatus(id, status);
         return success(true);
     }

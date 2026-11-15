@@ -29,8 +29,10 @@ import org.springframework.validation.annotation.Validated;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.yuheng.platform.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static com.yuheng.platform.framework.common.util.collection.CollectionUtils.*;
@@ -68,6 +70,9 @@ public class ErpPurchaseReturnServiceImpl implements ErpPurchaseReturnService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Long createPurchaseReturn(ErpPurchaseReturnSaveReqVO createReqVO) {
+        if (createReqVO.getItems().stream().anyMatch(item -> item.getId() != null)) {
+            throw exception(PURCHASE_RETURN_ITEM_ID_INVALID);
+        }
         // 1.1 校验采购订单已审核
         ErpPurchaseOrderDO purchaseOrder = purchaseOrderService.validatePurchaseOrder(createReqVO.getOrderId());
         // 1.2 校验退货项的有效性
@@ -216,6 +221,13 @@ public class ErpPurchaseReturnServiceImpl implements ErpPurchaseReturnService {
     private void updatePurchaseReturnItemList(Long id, List<ErpPurchaseReturnItemDO> newList) {
         // 第一步，对比新老数据，获得添加、修改、删除的列表
         List<ErpPurchaseReturnItemDO> oldList = purchaseReturnItemMapper.selectListByReturnId(id);
+        Set<Long> oldIds = convertSet(oldList, ErpPurchaseReturnItemDO::getId);
+        Set<Long> seenIds = new HashSet<>();
+        for (ErpPurchaseReturnItemDO item : newList) {
+            if (item.getId() != null && (!oldIds.contains(item.getId()) || !seenIds.add(item.getId()))) {
+                throw exception(PURCHASE_RETURN_ITEM_ID_INVALID);
+            }
+        }
         List<List<ErpPurchaseReturnItemDO>> diffList = diffList(oldList, newList, // id 不同，就认为是不同的记录
                 (oldVal, newVal) -> oldVal.getId().equals(newVal.getId()));
 

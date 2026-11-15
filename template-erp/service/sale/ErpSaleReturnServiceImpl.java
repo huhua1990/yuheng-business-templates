@@ -30,8 +30,10 @@ import org.springframework.validation.annotation.Validated;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.yuheng.platform.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static com.yuheng.platform.framework.common.util.collection.CollectionUtils.*;
@@ -72,6 +74,9 @@ public class ErpSaleReturnServiceImpl implements ErpSaleReturnService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Long createSaleReturn(ErpSaleReturnSaveReqVO createReqVO) {
+        if (createReqVO.getItems().stream().anyMatch(item -> item.getId() != null)) {
+            throw exception(SALE_RETURN_ITEM_ID_INVALID);
+        }
         // 1.1 校验销售订单已审核
         ErpSaleOrderDO saleOrder = saleOrderService.validateSaleOrder(createReqVO.getOrderId());
         // 1.2 校验退货项的有效性
@@ -228,6 +233,13 @@ public class ErpSaleReturnServiceImpl implements ErpSaleReturnService {
     private void updateSaleReturnItemList(Long id, List<ErpSaleReturnItemDO> newList) {
         // 第一步，对比新老数据，获得添加、修改、删除的列表
         List<ErpSaleReturnItemDO> oldList = saleReturnItemMapper.selectListByReturnId(id);
+        Set<Long> oldIds = convertSet(oldList, ErpSaleReturnItemDO::getId);
+        Set<Long> seenIds = new HashSet<>();
+        for (ErpSaleReturnItemDO item : newList) {
+            if (item.getId() != null && (!oldIds.contains(item.getId()) || !seenIds.add(item.getId()))) {
+                throw exception(SALE_RETURN_ITEM_ID_INVALID);
+            }
+        }
         List<List<ErpSaleReturnItemDO>> diffList = diffList(oldList, newList, // id 不同，就认为是不同的记录
                 (oldVal, newVal) -> oldVal.getId().equals(newVal.getId()));
 

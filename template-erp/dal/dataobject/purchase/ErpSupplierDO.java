@@ -1,6 +1,6 @@
 package com.yuheng.template.erp.dal.dataobject.purchase;
 
-import com.yuheng.platform.framework.mybatis.core.dataobject.BaseDO;
+import com.yuheng.platform.framework.tenant.core.db.TenantBaseDO;
 import com.baomidou.mybatisplus.annotation.KeySequence;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -21,7 +21,7 @@ import java.math.BigDecimal;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ErpSupplierDO extends BaseDO {
+public class ErpSupplierDO extends TenantBaseDO {
 
     /**
      * 供应商编号

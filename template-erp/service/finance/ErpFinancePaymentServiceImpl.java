@@ -4,7 +4,6 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.lang.Assert;
 import cn.hutool.core.util.ObjectUtil;
 import com.yuheng.platform.framework.common.pojo.PageResult;
-import com.yuheng.platform.framework.common.util.collection.CollectionUtils;
 import com.yuheng.platform.framework.common.util.object.BeanUtils;
 import com.yuheng.template.erp.controller.admin.finance.vo.payment.ErpFinancePaymentPageReqVO;
 import com.yuheng.template.erp.controller.admin.finance.vo.payment.ErpFinancePaymentSaveReqVO;
@@ -27,9 +26,12 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static com.yuheng.platform.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static com.yuheng.platform.framework.common.util.collection.CollectionUtils.*;
@@ -69,6 +71,9 @@ public class ErpFinancePaymentServiceImpl implements ErpFinancePaymentService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Long createFinancePayment(ErpFinancePaymentSaveReqVO createReqVO) {
+        if (createReqVO.getItems().stream().anyMatch(item -> item.getId() != null)) {
+            throw exception(FINANCE_PAYMENT_ITEM_ID_INVALID);
+        }
         // 1.1 校验订单项的有效性
         List<ErpFinancePaymentItemDO> paymentItems = validateFinancePaymentItems(
                 createReqVO.getSupplierId(), createReqVO.getItems());
@@ -177,6 +182,13 @@ public class ErpFinancePaymentServiceImpl implements ErpFinancePaymentService {
     private void updateFinancePaymentItemList(Long id, List<ErpFinancePaymentItemDO> newList) {
         // 第一步，对比新老数据，获得添加、修改、删除的列表
         List<ErpFinancePaymentItemDO> oldList = financePaymentItemMapper.selectListByPaymentId(id);
+        Set<Long> oldIds = convertSet(oldList, ErpFinancePaymentItemDO::getId);
+        Set<Long> seenIds = new HashSet<>();
+        for (ErpFinancePaymentItemDO item : newList) {
+            if (item.getId() != null && (!oldIds.contains(item.getId()) || !seenIds.add(item.getId()))) {
+                throw exception(FINANCE_PAYMENT_ITEM_ID_INVALID);
+            }
+        }
         List<List<ErpFinancePaymentItemDO>> diffList = diffList(oldList, newList, // id 不同，就认为是不同的记录
                 (oldVal, newVal) -> oldVal.getId().equals(newVal.getId()));
 
@@ -193,7 +205,9 @@ public class ErpFinancePaymentServiceImpl implements ErpFinancePaymentService {
         }
 
         // 第三步，更新采购入库、退货的付款金额情况
-        updatePurchasePrice(CollectionUtils.newArrayList(diffList));
+        List<ErpFinancePaymentItemDO> affectedItems = new ArrayList<>(oldList);
+        affectedItems.addAll(newList);
+        updatePurchasePrice(affectedItems);
     }
 
     private void updatePurchasePrice(List<ErpFinancePaymentItemDO> paymentItems) {

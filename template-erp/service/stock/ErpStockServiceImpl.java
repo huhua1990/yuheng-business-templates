@@ -5,8 +5,11 @@ import com.yuheng.template.erp.controller.admin.stock.vo.stock.ErpStockPageReqVO
 import com.yuheng.template.erp.dal.dataobject.stock.ErpStockDO;
 import com.yuheng.template.erp.dal.mysql.stock.ErpStockMapper;
 import com.yuheng.template.erp.service.product.ErpProductService;
+import com.yuheng.platform.framework.tenant.core.context.TenantContextHolder;
 import jakarta.annotation.Resource;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import java.math.BigDecimal;
@@ -61,12 +64,19 @@ public class ErpStockServiceImpl implements ErpStockService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public BigDecimal updateStockCountIncrement(Long productId, Long warehouseId, BigDecimal count) {
-        // 1.1 查询当前库存
-        ErpStockDO stock = stockMapper.selectByProductIdAndWarehouseId(productId, warehouseId);
+        Long tenantId = TenantContextHolder.getRequiredTenantId();
+        try {
+            stockMapper.insertIfAbsent(tenantId, productId, warehouseId);
+        } catch (DuplicateKeyException ignored) {
+            // A concurrent first insert won; continue with the active row.
+        }
+
+        // Lock and read the current committed row before validating and recording its balance.
+        ErpStockDO stock = stockMapper.selectByProductIdAndWarehouseIdForUpdate(productId, warehouseId);
         if (stock == null) {
-            stock = new ErpStockDO().setProductId(productId).setWarehouseId(warehouseId).setCount(BigDecimal.ZERO);
-            stockMapper.insert(stock);
+            throw new IllegalStateException("Unable to initialize ERP stock row");
         }
         // 1.2 校验库存是否充足
         if (!NEGATIVE_STOCK_COUNT_ENABLE && stock.getCount().add(count).compareTo(BigDecimal.ZERO) < 0) {
@@ -83,7 +93,7 @@ public class ErpStockServiceImpl implements ErpStockService {
         }
 
         // 3. 返回最新库存
-        return stock.getCount().add(count);
+        return stockMapper.selectById(stock.getId()).getCount();
     }
 
 }

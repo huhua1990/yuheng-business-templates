@@ -2,6 +2,7 @@ package com.yuheng.template.erp.controller.admin.stock.vo.in;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -50,10 +51,12 @@ public class ErpStockInSaveReqVO {
         private Long productId;
 
         @Schema(description = "产品单价", example = "100.00")
+        @DecimalMin(value = "0", message = "产品单价不能小于 0")
         private BigDecimal productPrice;
 
         @Schema(description = "产品数量", requiredMode = Schema.RequiredMode.REQUIRED, example = "100.00")
         @NotNull(message = "产品数量不能为空")
+        @DecimalMin(value = "0", inclusive = false, message = "产品数量必须大于 0")
         private BigDecimal count;
 
         @Schema(description = "备注", example = "随便")

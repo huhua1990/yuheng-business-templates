@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: 001-iot-schema.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 002-iot-query-indexes.sql
+      relativeToChangelogFile: true

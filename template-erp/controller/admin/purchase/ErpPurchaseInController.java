@@ -5,6 +5,7 @@ import com.yuheng.platform.framework.apilog.core.annotation.ApiAccessLog;
 import com.yuheng.platform.framework.common.pojo.CommonResult;
 import com.yuheng.platform.framework.common.pojo.PageParam;
 import com.yuheng.platform.framework.common.pojo.PageResult;
+import com.yuheng.platform.framework.common.validation.InEnum;
 import com.yuheng.platform.framework.common.util.collection.MapUtils;
 import com.yuheng.platform.framework.common.util.object.BeanUtils;
 import com.yuheng.platform.framework.excel.core.util.ExcelUtils;
@@ -12,6 +13,8 @@ import com.yuheng.template.erp.controller.admin.product.vo.product.ErpProductRes
 import com.yuheng.template.erp.controller.admin.purchase.vo.in.ErpPurchaseInPageReqVO;
 import com.yuheng.template.erp.controller.admin.purchase.vo.in.ErpPurchaseInRespVO;
 import com.yuheng.template.erp.controller.admin.purchase.vo.in.ErpPurchaseInSaveReqVO;
+import com.yuheng.template.erp.enums.ErpAuditStatus;
+import com.yuheng.template.erp.enums.ErpAuditStatusValidation;
 import com.yuheng.template.erp.dal.dataobject.purchase.ErpPurchaseInDO;
 import com.yuheng.template.erp.dal.dataobject.purchase.ErpPurchaseInItemDO;
 import com.yuheng.template.erp.dal.dataobject.purchase.ErpSupplierDO;
@@ -79,7 +82,8 @@ public class ErpPurchaseInController {
     @Operation(summary = "更新采购入库的状态")
     @PreAuthorize("@ss.hasPermission('erp:purchase-in:update-status')")
     public CommonResult<Boolean> updatePurchaseInStatus(@RequestParam("id") Long id,
-                                                      @RequestParam("status") Integer status) {
+                                                      @RequestParam("status") @InEnum(ErpAuditStatus.class) Integer status) {
+        ErpAuditStatusValidation.validate(status);
         purchaseInService.updatePurchaseInStatus(id, status);
         return success(true);
     }

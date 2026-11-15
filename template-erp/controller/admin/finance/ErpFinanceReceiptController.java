@@ -5,6 +5,7 @@ import com.yuheng.platform.framework.apilog.core.annotation.ApiAccessLog;
 import com.yuheng.platform.framework.common.pojo.CommonResult;
 import com.yuheng.platform.framework.common.pojo.PageParam;
 import com.yuheng.platform.framework.common.pojo.PageResult;
+import com.yuheng.platform.framework.common.validation.InEnum;
 import com.yuheng.platform.framework.common.util.collection.MapUtils;
 import com.yuheng.platform.framework.common.util.number.NumberUtils;
 import com.yuheng.platform.framework.common.util.object.BeanUtils;
@@ -12,6 +13,8 @@ import com.yuheng.platform.framework.excel.core.util.ExcelUtils;
 import com.yuheng.template.erp.controller.admin.finance.vo.receipt.ErpFinanceReceiptPageReqVO;
 import com.yuheng.template.erp.controller.admin.finance.vo.receipt.ErpFinanceReceiptRespVO;
 import com.yuheng.template.erp.controller.admin.finance.vo.receipt.ErpFinanceReceiptSaveReqVO;
+import com.yuheng.template.erp.enums.ErpAuditStatus;
+import com.yuheng.template.erp.enums.ErpAuditStatusValidation;
 import com.yuheng.template.erp.dal.dataobject.finance.ErpAccountDO;
 import com.yuheng.template.erp.dal.dataobject.finance.ErpFinanceReceiptDO;
 import com.yuheng.template.erp.dal.dataobject.finance.ErpFinanceReceiptItemDO;
@@ -75,7 +78,8 @@ public class ErpFinanceReceiptController {
     @Operation(summary = "更新收款单的状态")
     @PreAuthorize("@ss.hasPermission('erp:finance-receipt:update-status')")
     public CommonResult<Boolean> updateFinanceReceiptStatus(@RequestParam("id") Long id,
-                                                           @RequestParam("status") Integer status) {
+                                                           @RequestParam("status") @InEnum(ErpAuditStatus.class) Integer status) {
+        ErpAuditStatusValidation.validate(status);
         financeReceiptService.updateFinanceReceiptStatus(id, status);
         return success(true);
     }

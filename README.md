@@ -24,36 +24,29 @@ cp -r template-member your-project/your-member-module
 
 # 2. 修改包名
 find your-member-module -name "*.java" \
-  -exec sed -i 's/com.yuheng.template.member/com.yourcompany.member/g' {} +
+  -exec sed -i '' 's/com\.yuheng\.template\.member/com.yourcompany.member/g' {} +
 
 # 3. 根据业务需求自由开发
 ```
 
 ## 模板列表
 
-| 模板 | 说明 | 完整度 | 适用场景 |
-|-----|------|-------|---------|
-| **template-member** | 会员管理 | 60% | 需要会员体系的应用 |
-| template-bpm | 工作流 | 50% | 审批流程场景 |
-| template-mall | 电商商城 | 40% | B2C商城起点 |
-| template-crm | 客户管理 | 40% | CRM系统起点 |
+仓库中包含会员、工作流、商城、CRM 等业务源码目录。每个需要数据库的业务模板应随自身源码交付对应的数据库迁移，包括业务表和必要的业务初始化数据，并说明平台数据及其他模块的依赖。所有现有模板均有独立结构迁移及隔离数据库执行证据；多数仍是待复核草稿，详细状态和限制以 [迁移矩阵](docs/migration-matrix.json) 和 [数据库来源审计](docs/verification/2026-11-12-database-source-audit.md) 为准。CRM 因发现字段类型差异已重新列为待验证。
 
-**注**: 目前只实现了 template-member，其他模板待添加。
+模板迁移由消费项目在复制时一并接入其 Liquibase 主入口，复制后由消费项目独立维护，不与模板仓库保持运行时依赖或后续同步。表结构及数据须以可追溯的源码和数据库基线为依据，在隔离数据库验证首次执行、重启及数据兼容；不得将未核实的脚本视为可交付。平台表和平台初始化数据由 core 管理，Flowable、Quartz 等共享资产遵循 core 的归属约定。
 
 ## 模板结构
 
-每个模板包含：
+当前模板按业务领域组织源码，实际目录因模块而异。以会员模板为例：
 
 ```
 template-xxx/
 ├── README.md                         # 模板说明文档
-├── src/main/java/com/yuheng/template/xxx/
-│   ├── controller/                   # API层
-│   ├── service/                      # 业务逻辑
-│   ├── dal/                          # 数据访问
-│   └── vo/                           # 视图对象
-├── src/main/resources/sql/
-│   └── xxx-init.sql                  # 数据库脚本
+├── api/                              # 对外接口
+├── controller/                       # API层
+├── service/                          # 业务逻辑
+├── dal/                              # 数据访问
+├── resources/                        # Mapper XML、预置数据或流程定义（按模块提供）
 └── ui/
     ├── api/xxx.ts                    # 前端API
     └── views/xxx/                    # 前端页面
@@ -63,41 +56,19 @@ template-xxx/
 
 ### 功能清单
 
-已实现（60%）：
-- ✅ 会员基础CRUD
-- ✅ 会员等级管理
-- ✅ 数据库表结构
-- ✅ 基础前端页面
-
-待实现（40%）：
-- ⚠️ 会员注册流程（需集成用户服务）
-- ⚠️ 会员等级升级逻辑
-- ⚠️ 积分管理
-- ⚠️ 短信通知集成
+目录包含会员用户、等级、积分等前后端源码及独立数据库迁移；数据库迁移已完成隔离验证；消费端复制后的构建和业务联调仍由消费项目负责。
 
 ### 使用步骤
 
-1. **拷贝到你的项目**
-   ```bash
-   cp -r template-member ../your-project/src/main/java/com/yourcompany/member
-   ```
+1. **按会员模板说明分别拷贝后端和前端源码**，并将业务包名替换为消费端包名。保留 `com.yuheng.platform` 平台包名。
 
-2. **修改包名**
-   ```bash
-   cd ../your-project
-   find . -name "*.java" -exec sed -i '' \
-     's/com.yuheng.template.member/com.yourcompany.member/g' {} +
-   ```
-
-3. **实现业务逻辑**
+2. **检查并完善业务逻辑**
    - 在 `MemberServiceImpl` 中实现完整的业务逻辑
    - 集成 yuheng-core 的平台服务（AdminUserService、SmsService等）
    - 完善前端页面
 
-4. **运行数据库脚本**
-   ```bash
-   mysql -u root -p your_database < src/main/resources/sql/member-init.sql
-   ```
+3. **接入数据库迁移**
+   复制模板中 `db/changelog/`，并在消费端 Liquibase 主 changelog 中 include `changelog.yaml`。当前迁移只创建会员业务表，不插入示例会员、平台数据或凭据。复制后由消费端独立维护；已有会员表的项目应先核对实际结构及 Liquibase 历史。
 
 ## 模板代码来源
 
@@ -111,8 +82,8 @@ template-xxx/
 
 ## 与 yuheng-demo 的关系
 
-- **yuheng-business-templates**: 提供起点代码（40-60%）
-- **yuheng-demo**: 展示完整实现（100%）
+- **yuheng-business-templates**: 提供业务源码起点
+- **yuheng-demo**: 消费端工程，可复制并完善选中的业务代码；当前尚无会员模板端到端实现。
 
 工作流程：
 ```
@@ -125,11 +96,12 @@ template-xxx/
 
 ### 模板要求
 
-1. **完整度**: 提供 40-60% 的基础代码
+1. **交付状态**: 准确说明源码范围和验证结果
 2. **标注**: 使用 TODO 标注待实现部分
 3. **文档**: 包含详细的 README.md
 4. **规范**: 遵循 yuheng-core 的代码规范
-5. **独立**: 不依赖其他业务模块
+5. **依赖**: 明确列出 core 能力和其他业务模块的实际依赖，不隐藏跨模块依赖
+6. **数据库**: 交付模块自身的 Liquibase 迁移、必要业务初始化数据、来源与验证记录；没有数据库资产时说明原因。不得重复创建 core 或其他模块拥有的表
 
 ### 提交流程
 
@@ -152,10 +124,10 @@ template-xxx/
 ### Q: 如何选择合适的模板？
 
 **A**: 
-1. 查看模板列表的"适用场景"
+1. 查看模板目录和业务范围
 2. 阅读模板的 README.md
 3. 查看模板的功能清单
-4. 参考 yuheng-demo 中的完整实现
+4. 核对消费端对所选功能的构建和运行验证结果
 
 ### Q: 模板支持哪些技术栈？
 

@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: 001-ai-schema.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 002-ai-query-indexes.sql
+      relativeToChangelogFile: true

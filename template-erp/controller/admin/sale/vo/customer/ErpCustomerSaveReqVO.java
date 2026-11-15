@@ -5,6 +5,8 @@ import lombok.*;
 import java.util.*;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.DecimalMax;
 
 @Schema(description = "管理后台 - ERP 客户新增/修改 Request VO")
 @Data
@@ -47,6 +49,8 @@ public class ErpCustomerSaveReqVO {
     private String taxNo;
 
     @Schema(description = "税率", example = "10")
+    @DecimalMin(value = "0", message = "税率不能小于 0")
+    @DecimalMax(value = "100", message = "税率不能大于 100")
     private BigDecimal taxPercent;
 
     @Schema(description = "开户行", example = "芋艿")

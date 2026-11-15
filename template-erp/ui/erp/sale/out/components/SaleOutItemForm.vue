@@ -130,6 +130,7 @@
               v-model="row.taxPercent"
               controls-position="right"
               :min="0"
+              :max="100"
               :precision="2"
               class="!w-100%"
             />

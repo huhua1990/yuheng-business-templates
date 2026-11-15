@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: 001-fms-schema.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 002-fms-active-unique-keys.sql
+      relativeToChangelogFile: true
