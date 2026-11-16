@@ -9,6 +9,7 @@ import com.yuheng.template.erp.dal.dataobject.finance.ErpAccountDO;
 import com.yuheng.template.erp.dal.mysql.finance.ErpAccountMapper;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.Collection;
@@ -48,6 +49,7 @@ public class ErpAccountServiceImpl implements ErpAccountService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateAccountDefaultStatus(Long id, Boolean defaultStatus) {
         // 1. 校验存在
         validateAccountExists(id);

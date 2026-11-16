@@ -184,6 +184,11 @@ class ErpTenantContractTests(unittest.TestCase):
             with self.subTest(endpoint=relative_path):
                 self.assertIn(permission, endpoint)
 
+    def test_default_account_switch_rolls_back_when_new_default_update_fails(self):
+        source = (ROOT / "template-erp/service/finance/ErpAccountServiceImpl.java").read_text(encoding="utf-8")
+        method = source.split("public void updateAccountDefaultStatus", 1)[0].rsplit("@Override", 1)[-1]
+        self.assertRegex(method, r"@Transactional\(rollbackFor = Exception\.class\)\s*$")
+
     def test_audit_status_mutations_validate_the_supported_status_enum(self):
         controllers = sorted(
             (ROOT / "template-erp/controller/admin").rglob("*Controller.java")
