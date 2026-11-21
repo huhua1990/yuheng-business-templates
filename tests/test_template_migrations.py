@@ -26,6 +26,27 @@ class MemberMigrationTests(unittest.TestCase):
         self.assertTrue(entry.is_file(), "member schema must be discoverable by the consumer Liquibase root")
         self.assertIn("001-member-schema.sql", entry.read_text(encoding="utf-8"))
 
+    def test_member_mobile_uniqueness_is_tenant_scoped_and_allows_deleted_reuse(self):
+        changelog = (ROOT / "template-member/db/changelog/changelog.yaml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("002-member-mobile-uniqueness.sql", changelog)
+        migration = ROOT / "template-member/db/changelog/002-member-mobile-uniqueness.sql"
+        self.assertTrue(migration.is_file())
+        text = migration.read_text(encoding="utf-8")
+        self.assertIn("DROP INDEX `uk_mobile`", text)
+        self.assertIn("GROUP BY tenant_id, mobile", text)
+        self.assertIn("deleted = b'0'", text)
+        self.assertIn("active_mobile_marker", text)
+        self.assertIn("UNIQUE KEY `uk_tenant_mobile_active`", text)
+        self.assertIn("MODIFY COLUMN `mobile` varchar(11) NULL", text)
+        self.assertIn("MODIFY COLUMN `email` varchar(50) NULL", text)
+        self.assertIn("onFail:HALT", text)
+        first_ddl = min(position for position in (text.find("DROP INDEX"), text.find("ALTER TABLE")) if position >= 0)
+        self.assertLess(text.find("GROUP BY tenant_id, mobile"), first_ddl)
+        self.assertLess(text.find("CHAR_LENGTH(`mobile`) > 11"), first_ddl)
+        self.assertLess(text.find("CHAR_LENGTH(`email`) > 50"), first_ddl)
+        self.assertNotRegex(text, r"(?im)^\s*(?:DELETE|UPDATE)\s+`?member_user`?")
 
 class ReportMigrationTests(unittest.TestCase):
     def test_report_migration_contains_only_the_source_backed_business_table(self):

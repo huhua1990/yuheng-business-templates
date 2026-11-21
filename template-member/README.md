@@ -32,6 +32,12 @@
 
 ## 使用方式
 
+### 会员页面的可选业务集成
+
+会员列表和详情中的钱包、商品收藏、交易及优惠券入口默认关闭。消费项目在对应业务模块、数据库及权限接入后，可在前端构建环境中分别设置 `VITE_MEMBER_ENABLE_PAY=true`、`VITE_MEMBER_ENABLE_PRODUCT=true`、`VITE_MEMBER_ENABLE_TRADE=true`、`VITE_MEMBER_ENABLE_PROMOTION=true`。变更后需重新构建前端；开关不替代后端权限控制。
+
+当前页面仍静态引用相关模块的前端 API 和组件，因此关闭开关只避免运行时显示和请求，不能保证只复制会员目录即可编译。消费项目须接入这些前端引用或自行移除未使用的集成；真实 Pay/Mall 联调尚需独立验证。
+
 ### 方式 1: 拷贝源码作为开发起点
 
 ```bash

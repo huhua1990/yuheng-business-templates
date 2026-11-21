@@ -20,7 +20,7 @@
           <template #header>
             <CardTitle title="账户信息" />
           </template>
-          <UserAccountInfo :user="user" :wallet="wallet" />
+          <UserAccountInfo :user="user" :wallet="wallet" :show-wallet="integrations.pay" />
         </el-card>
       </el-col>
       <!-- 下边：账户明细 -->
@@ -39,25 +39,25 @@
           <el-tab-pane label="成长值" lazy>
             <UserExperienceRecordList :user-id="id" />
           </el-tab-pane>
-          <el-tab-pane label="余额" lazy>
+          <el-tab-pane v-if="integrations.pay" label="余额" lazy>
             <UserBalanceList v-if="wallet.id" :wallet-id="wallet.id" />
           </el-tab-pane>
           <el-tab-pane label="收货地址" lazy>
             <UserAddressList :user-id="id" />
           </el-tab-pane>
-          <el-tab-pane label="订单管理" lazy>
+          <el-tab-pane v-if="integrations.trade" label="订单管理" lazy>
             <UserOrderList :user-id="id" />
           </el-tab-pane>
-          <el-tab-pane label="售后管理" lazy>
+          <el-tab-pane v-if="integrations.trade" label="售后管理" lazy>
             <UserAfterSaleList :user-id="id" />
           </el-tab-pane>
-          <el-tab-pane label="收藏记录" lazy>
+          <el-tab-pane v-if="integrations.product" label="收藏记录" lazy>
             <UserFavoriteList :user-id="id" />
           </el-tab-pane>
-          <el-tab-pane label="优惠劵" lazy>
+          <el-tab-pane v-if="integrations.promotion" label="优惠劵" lazy>
             <UserCouponList :user-id="id" />
           </el-tab-pane>
-          <el-tab-pane label="推广用户" lazy>
+          <el-tab-pane v-if="integrations.trade" label="推广用户" lazy>
             <UserBrokerageList :bind-user-id="id" />
           </el-tab-pane>
         </el-tabs>
@@ -87,8 +87,11 @@ import UserAfterSaleList from './UserAftersaleList.vue'
 import UserBalanceList from './UserBalanceList.vue'
 import { CardTitle } from '@/components/Card/index'
 import { ElMessage } from 'element-plus'
+import { memberIntegrationConfig, resolveMemberIntegrations } from '../../integrations'
 
 defineOptions({ name: 'MemberDetail' })
+
+const integrations = resolveMemberIntegrations(memberIntegrationConfig)
 
 const loading = ref(true) // 加载中
 const user = ref<UserApi.UserVO>({} as UserApi.UserVO)
@@ -124,6 +127,10 @@ const wallet = ref<WalletApi.WalletVO>(WALLET_INIT_DATA) // 钱包信息
 
 /** 查询用户钱包信息 */
 const getUserWallet = async () => {
+  if (!integrations.pay) {
+    wallet.value = WALLET_INIT_DATA
+    return
+  }
   if (!id) {
     wallet.value = WALLET_INIT_DATA
     return
