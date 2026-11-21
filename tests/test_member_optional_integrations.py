@@ -7,6 +7,16 @@ SOURCE = ROOT / "template-member/ui/member/integrations.ts"
 
 
 class MemberOptionalIntegrationTests(unittest.TestCase):
+    def test_member_core_pages_have_no_static_optional_business_imports(self):
+        for relative in (
+            "template-member/ui/member/user/index.vue",
+            "template-member/ui/member/user/detail/index.vue",
+            "template-member/ui/member/user/detail/UserAccountInfo.vue",
+        ):
+            source = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertNotRegex(source, r"@/(?:api/(?:pay|mall)|views/mall)")
+        self.assertTrue((ROOT / "template-member/ui/member/integration-components.ts").is_file())
+
     def test_member_only_consumer_defaults_optional_modules_to_off(self):
         source = SOURCE.read_text(encoding="utf-8")
         self.assertIn("VITE_MEMBER_ENABLE_PAY", source)

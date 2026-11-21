@@ -47,14 +47,14 @@
 <script lang="ts" setup>
 import { DescriptionsItemLabel } from '@/components/Descriptions'
 import * as UserApi from '@/api/member/user'
-import * as WalletApi from '@/api/pay/wallet/balance'
 import { fenToYuan } from '@/utils'
 import { memberIntegrationConfig, resolveMemberIntegrations } from '../../integrations'
+import type { MemberWallet } from '../../integration-components'
 
 const props = withDefaults(
   defineProps<{
     user: UserApi.UserVO
-    wallet: WalletApi.WalletVO
+    wallet: MemberWallet
     column?: number
     showWallet?: boolean
   }>(),

@@ -211,9 +211,18 @@
   <!-- 修改用户积分弹窗 -->
   <UserPointUpdateForm ref="updatePointFormRef" @success="getList" />
   <!-- 修改用户余额弹窗 -->
-  <UserBalanceUpdateForm v-if="integrations.pay" ref="UpdateBalanceFormRef" @success="getList" />
+  <component
+    :is="payComponents.balanceUpdateForm"
+    v-if="integrations.pay && payComponents?.balanceUpdateForm"
+    ref="UpdateBalanceFormRef"
+    @success="getList"
+  />
   <!-- 发送优惠券弹窗 -->
-  <CouponSendForm v-if="integrations.promotion" ref="couponSendFormRef" />
+  <component
+    :is="promotionComponents.couponSendForm"
+    v-if="integrations.promotion && promotionComponents?.couponSendForm"
+    ref="couponSendFormRef"
+  />
 </template>
 <script lang="ts" setup>
 import { dateFormatter } from '@/utils/formatTime'
@@ -225,14 +234,15 @@ import MemberLevelSelect from '@/views/member/level/components/MemberLevelSelect
 import MemberGroupSelect from '@/views/member/group/components/MemberGroupSelect.vue'
 import UserLevelUpdateForm from './components/UserLevelUpdateForm.vue'
 import UserPointUpdateForm from './components/UserPointUpdateForm.vue'
-import UserBalanceUpdateForm from './components/UserBalanceUpdateForm.vue'
-import { CouponSendForm } from '@/views/mall/promotion/coupon/components'
 import { checkPermi } from '@/utils/permission'
 import { memberIntegrationConfig, resolveMemberIntegrations } from '../integrations'
+import { memberIntegrationComponents } from '../integration-components.adapter'
 
 defineOptions({ name: 'MemberUser' })
 
 const integrations = resolveMemberIntegrations(memberIntegrationConfig)
+const payComponents = memberIntegrationComponents.pay ?? {}
+const promotionComponents = memberIntegrationComponents.promotion ?? {}
 
 const message = useMessage() // 消息弹窗
 
