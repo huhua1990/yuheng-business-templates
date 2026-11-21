@@ -1,0 +1,17 @@
+{
+  "module": "erp",
+  "replacements": [
+    ["com.yuheng.template.erp", "com.yuheng.demo.module.erp"]
+  ],
+  "mappings": [
+    {"source": "template-erp/controller", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/erp/controller"},
+    {"source": "template-erp/dal", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/erp/dal"},
+    {"source": "template-erp/enums", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/erp/enums"},
+    {"source": "template-erp/framework", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/erp/framework"},
+    {"source": "template-erp/service", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/erp/service"},
+    {"source": "template-erp/resources", "target": "yuheng-demo-server/yuheng-demo-business/src/main/resources"},
+    {"source": "template-erp/db/changelog", "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/erp"},
+    {"source": "template-erp/ui/api/erp", "target": "yuheng-demo-ui/src/api/erp"},
+    {"source": "template-erp/ui/erp", "target": "yuheng-demo-ui/src/views/erp"}
+  ]
+}
