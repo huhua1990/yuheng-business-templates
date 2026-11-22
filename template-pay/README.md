@@ -1,6 +1,25 @@
 # Pay 业务模板
 
-本目录提供支付业务源码和独立 Liquibase 数据库迁移。复制模板后，消费项目自行维护代码和迁移；模板不会作为运行时依赖被引入，也不提供后续自动同步。
+本目录提供支付业务源码和独立 Liquibase 数据库迁移。复制模板后，消费项目自行维护代码和迁移；模板不会作为运行时依赖被引入，也不会自动同步。使用者可以明确发起模板更新，先预览差异并选择性合并，保留消费端定制；具体流程见 Core 的 `yuheng-business-template-migration` Skill。
+
+## 消费端编译要求
+
+Pay 模板遵循 `yuheng-core` 的编程规则。消费项目必须从 Core 工程同步根目录的 `lombok.config`，至少保留：
+
+```properties
+lombok.accessors.chain=true
+```
+
+该规则决定 Core 和模板中 Lombok `@Data` 类型的 setter 返回当前对象，模板中的链式 setter 依赖这一统一规则。模板源码不单独声明 Maven 工程，消费项目负责把源码复制到自己的业务模块并继承 Core 的编译配置。
+
+Pay 模板还需要消费项目显式提供支付渠道 SDK，版本应与 Core 的依赖管理保持一致：
+
+```text
+com.alipay.sdk:alipay-sdk-java:4.40.1014.ALL
+com.github.binarywang:weixin-java-pay:4.8.6-20260919.232150
+```
+
+这些依赖属于模板的消费端接入要求，不代表模板成为 Core 的运行时依赖。
 
 ## 数据库迁移
 
