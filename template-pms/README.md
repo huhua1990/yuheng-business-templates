@@ -12,6 +12,8 @@ PMS 页面还调用消费工程提供的共享应用契约：`@/utils/auth`（�
 
 知识文档公开分享需要消费工程在顶层路由中注册 `/pms/kb/document/share/:token`，组件为 `ui/pms/kb/document/share/index.vue`；该路由必须允许匿名访问，并在部署子路径时由服务端将页面请求回退到前端入口。Core 的默认白名单仅控制导航，不会注册业务路由。分享链接使用消费工程 Vue Router 的 history base 生成，不能依赖固定的站点根路径。
 
+如果消费工程的 Vite 配置排除了 `yuheng-ui` 的依赖预构建，开发模式需要在 `optimizeDeps.include` 加入 `yuheng-ui > qs`，使 Core 兼容模块使用的 CommonJS 依赖正确转换；安装或配置变化后重新启动 Vite 并强制预构建。
+
 `tests/ui/pms-share-url.test.ts` 使用 Vue Router 和 Vitest 验证根路径、子路径及令牌编码。Templates 不提供独立前端依赖；可在已安装这两个依赖的隔离消费工程中运行该测试，并将测试中的模板导入路径调整为复制后的实际路径。该测试不替代公开分享的真实浏览器和接口验证。
 
 ## 数据库迁移

@@ -11,7 +11,7 @@ class ConsumerContractTest(unittest.TestCase):
 
     def test_pms_direct_dependencies_are_documented(self):
         text = (ROOT / 'template-pms/README.md').read_text()
-        for dependency in ('`dayjs`', '`vuedraggable`'):
+        for dependency in ('`dayjs`', '`vuedraggable`', 'yuheng-ui > qs'):
             self.assertIn(dependency, text)
 
     def test_pms_lifecycle_hooks_are_explicit(self):
