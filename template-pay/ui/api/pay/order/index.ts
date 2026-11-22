@@ -55,8 +55,14 @@ export interface OrderDetailVO {
   }
 }
 
+export interface OrderSubmitRespVO {
+  status: number
+  displayMode: string
+  displayContent: string
+}
+
 // 查询列表支付订单
-export const getOrderPage = async (params: any) => {
+export const getOrderPage = async (params: PageParam) => {
   return await request.get<PageResult<OrderDetailVO[]>>({
     url: '/pay/order/page',
     params
@@ -80,11 +86,11 @@ export const getOrderDetail = async (id: number) => {
 }
 
 // 提交支付订单
-export const submitOrder = async (data: any) => {
-  return await request.post({ url: '/pay/order/submit', data })
+export const submitOrder = async (data: Record<string, unknown>) => {
+  return await request.post<OrderSubmitRespVO>({ url: '/pay/order/submit', data })
 }
 
 // 导出支付订单
-export const exportOrder = async (params: any) => {
+export const exportOrder = async (params: PageParam) => {
   return await request.download({ url: '/pay/order/export-excel', params })
 }

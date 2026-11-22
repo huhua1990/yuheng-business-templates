@@ -59,7 +59,7 @@ const formRules = {
 const formRef = ref() // 表单 Ref
 
 /** 打开弹窗 */
-const open = async (appId, code) => {
+const open = async (appId: number, code: string) => {
   dialogVisible.value = true
   formLoading.value = true
   resetForm(appId, code)
@@ -106,7 +106,7 @@ const submitForm = async () => {
 }
 
 /** 重置表单 */
-const resetForm = (appId, code) => {
+const resetForm = (appId: number, code: string) => {
   formData.value = {
     appId: appId,
     code: code,

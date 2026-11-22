@@ -328,7 +328,7 @@ const handleDelete = async (id: number) => {
  * @param channels 渠道列表
  * @param channelCode 渠道编码
  */
-const isChannelExists = (channels, channelCode) => {
+const isChannelExists = (channels: string[], channelCode: string) => {
   if (!channels) {
     return false
   }
@@ -342,11 +342,11 @@ const alipayFormRef = ref()
 const weixinFormRef = ref()
 const mockFormRef = ref()
 const walletFormRef = ref()
-const channelParam = reactive({
+const channelParam = reactive<{ appId: number | null; payCode: string | null }>({
   appId: null, // 应用 ID
   payCode: null // 渠道编码
 })
-const openChannelForm = async (row, payCode) => {
+const openChannelForm = async (row: AppApi.AppVO, payCode: string) => {
   channelParam.appId = row.id
   channelParam.payCode = payCode
   if (payCode.indexOf('alipay_') === 0) {

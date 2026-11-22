@@ -201,6 +201,7 @@
 import { CommonStatusEnum } from '@/utils/constants'
 import { DICT_TYPE, getDictOptions } from '@/utils/dict'
 import * as ChannelApi from '@/api/pay/channel'
+import type { UploadRequestHandler, UploadRawFile } from 'element-plus'
 
 defineOptions({ name: 'WeixinChannelForm' })
 
@@ -249,7 +250,7 @@ const formRules = {
 const formRef = ref() // 表单 Ref
 
 /** 打开弹窗 */
-const open = async (appId, code) => {
+const open = async (appId: number, code: string) => {
   dialogVisible.value = true
   formLoading.value = true
   resetForm(appId, code)
@@ -295,7 +296,7 @@ const submitForm = async () => {
 }
 
 /** 重置表单 */
-const resetForm = (appId, code) => {
+const resetForm = (appId: number, code: string) => {
   formData.value = {
     appId: appId,
     code: code,
@@ -321,7 +322,7 @@ const resetForm = (appId, code) => {
 /**
  * apiclient_cert.p12、apiclient_key.pem 上传前的校验
  */
-const fileBeforeUpload = (file, fileAccept) => {
+const fileBeforeUpload = (file: UploadRawFile, fileAccept: string) => {
   let format = '.' + file.name.split('.')[1]
   if (format !== fileAccept) {
     message.error('请上传指定格式"' + fileAccept + '"文件')
@@ -334,21 +335,21 @@ const fileBeforeUpload = (file, fileAccept) => {
   return isRightSize
 }
 
-const p12FileBeforeUpload = (file) => {
+const p12FileBeforeUpload = (file: UploadRawFile) => {
   return fileBeforeUpload(file, '.p12')
 }
 
-const pemFileBeforeUpload = (file) => {
+const pemFileBeforeUpload = (file: UploadRawFile) => {
   return fileBeforeUpload(file, '.pem')
 }
 
 /**
  * 读取 apiclient_key.pem 到 privateKeyContent 字段
  */
-const privateKeyContentUpload = async (event) => {
+const privateKeyContentUpload: UploadRequestHandler = async (event) => {
   const readFile = new FileReader()
-  readFile.onload = (e: any) => {
-    formData.value.config.privateKeyContent = e.target.result
+  readFile.onload = (e: ProgressEvent<FileReader>) => {
+    formData.value.config.privateKeyContent = String(e.target?.result || '')
   }
   readFile.readAsText(event.file)
 }
@@ -356,10 +357,11 @@ const privateKeyContentUpload = async (event) => {
 /**
  * 读取 apiclient_cert.p12 到 keyContent 字段
  */
-const keyContentUpload = async (event) => {
+const keyContentUpload: UploadRequestHandler = async (event) => {
   const readFile = new FileReader()
-  readFile.onload = (e: any) => {
-    formData.value.config.keyContent = e.target.result.split(',')[1]
+  readFile.onload = (e: ProgressEvent<FileReader>) => {
+    const result = String(e.target?.result || '')
+    formData.value.config.keyContent = result.split(',')[1] || ''
   }
   readFile.readAsDataURL(event.file) // 读成 base64
 }
@@ -367,10 +369,10 @@ const keyContentUpload = async (event) => {
 /**
  * 读取 public_key.pem 到 publicKeyContent 字段
  */
-const publicKeyContentUpload = async (event) => {
+const publicKeyContentUpload: UploadRequestHandler = async (event) => {
   const readFile = new FileReader()
-  readFile.onload = (e: any) => {
-    formData.value.config.publicKeyContent = e.target.result
+  readFile.onload = (e: ProgressEvent<FileReader>) => {
+    formData.value.config.publicKeyContent = String(e.target?.result || '')
   }
   readFile.readAsText(event.file)
 }

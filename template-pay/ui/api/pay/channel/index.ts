@@ -17,7 +17,7 @@ export const getChannelPage = (params: PageParam) => {
 }
 
 // 查询详情支付渠道
-export const getChannel = (appId: string, code: string) => {
+export const getChannel = (appId: number, code: string) => {
   const params = {
     appId: appId,
     code: code

@@ -229,6 +229,9 @@ const barCode = ref({
   visible: false
 })
 
+type PayChannelOption = (typeof channelsAlipay)[number]
+type PaySubmitResult = PayOrderApi.OrderSubmitRespVO
+
 /** 获得支付信息 */
 const getDetail = async () => {
   // 1.1 未传递订单编号
@@ -259,7 +262,7 @@ const getDetail = async () => {
 }
 
 /** 提交支付 */
-const submit = (channelCode) => {
+const submit = (channelCode: PayChannelOption['code']) => {
   // 条形码支付，需要特殊处理
   if (channelCode === PayChannelEnum.ALIPAY_BAR.code) {
     barCode.value = {
@@ -294,7 +297,7 @@ const submit = (channelCode) => {
   submit0(channelCode)
 }
 
-const submit0 = async (channelCode) => {
+const submit0 = async (channelCode: string) => {
   submitLoading.value = true
   try {
     const formData = {
@@ -329,7 +332,7 @@ const submit0 = async (channelCode) => {
 }
 
 /** 构建提交支付的额外参数 */
-const buildSubmitParam = (channelCode) => {
+const buildSubmitParam = (channelCode: string): Record<string, unknown> => {
   // ① 支付宝 BarCode 支付时，需要传递 authCode 条形码
   if (channelCode === PayChannelEnum.ALIPAY_BAR.code) {
     return {
@@ -350,13 +353,13 @@ const buildSubmitParam = (channelCode) => {
 }
 
 /** 提交支付后，URL 的展示形式 */
-const displayUrl = (_channelCode, data) => {
+const displayUrl = (_channelCode: string, data: PaySubmitResult) => {
   location.href = data.displayContent
   submitLoading.value = false
 }
 
 /** 提交支付后（扫码支付） */
-const displayQrCode = (channelCode, data) => {
+const displayQrCode = (channelCode: string, data: PaySubmitResult) => {
   let title = '请使用手机浏览器“扫一扫”'
   if (channelCode === PayChannelEnum.ALIPAY_WAP.code) {
     // 考虑到 WAP 测试，所以引导手机浏览器搞
@@ -374,7 +377,7 @@ const displayQrCode = (channelCode, data) => {
 }
 
 /** 提交支付后（App） */
-const displayApp = (channelCode) => {
+const displayApp = (channelCode: string) => {
   if (channelCode === PayChannelEnum.ALIPAY_APP.code) {
     message.error('支付宝 App 支付：无法在网页支付！')
   }
@@ -430,7 +433,7 @@ const clearQueryInterval = () => {
  *                  ② cancel：取消支付
  *                  ③ close：支付已关闭
  */
-const goReturnUrl = (payResult) => {
+const goReturnUrl = (payResult: 'success' | 'cancel' | 'close') => {
   // 清理任务
   clearQueryInterval()
 
