@@ -144,6 +144,7 @@
 </template>
 
 <script lang="ts" setup>
+import { onDeactivated } from 'vue'
 import { dateFormatter } from '@/utils/formatTime'
 import * as IterationApi from '@/api/pms/pm/iteration'
 import { PmsIterationStatus } from '@/views/pms/pm/utils/constants'

@@ -204,6 +204,7 @@
 </template>
 
 <script lang="ts" setup>
+import { onDeactivated } from 'vue'
 import { dateFormatter } from '@/utils/formatTime'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import download from '@/utils/download'

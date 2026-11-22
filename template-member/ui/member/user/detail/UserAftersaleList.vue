@@ -170,7 +170,7 @@
 </template>
 <script lang="ts" setup>
 import * as AfterSaleApi from '@/api/mall/trade/afterSale/index'
-import { DICT_TYPE, getDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getDictOptions, getStrDictOptions } from '@/utils/dict'
 import { formatDate } from '@/utils/formatTime'
 import { createImageViewer } from '@/components/ImageViewer'
 import { TabsPaneContext } from 'element-plus'
@@ -264,7 +264,7 @@ const imagePreview = (imgUrl: string) => {
 onMounted(async () => {
   await getList()
   // 设置 statuses 过滤
-  for (const dict of getDictOptions(DICT_TYPE.TRADE_AFTER_SALE_STATUS)) {
+  for (const dict of getStrDictOptions(DICT_TYPE.TRADE_AFTER_SALE_STATUS)) {
     statusTabs.value.push({
       label: dict.label,
       value: dict.value

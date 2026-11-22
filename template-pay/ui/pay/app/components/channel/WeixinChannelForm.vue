@@ -46,9 +46,9 @@
         <el-form-item label="渠道状态" label-width="180px" prop="status">
           <el-radio-group v-model="formData.status">
             <el-radio
-              v-for="dict in getDictOptions(DICT_TYPE.COMMON_STATUS)"
-              :key="parseInt(dict.value)"
-              :value="parseInt(dict.value)"
+              v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
+              :key="dict.value"
+              :value="dict.value"
             >
               {{ dict.label }}
             </el-radio>
@@ -199,7 +199,7 @@
 </template>
 <script lang="ts" setup>
 import { CommonStatusEnum } from '@/utils/constants'
-import { DICT_TYPE, getDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as ChannelApi from '@/api/pay/channel'
 import type { UploadRequestHandler, UploadRawFile } from 'element-plus'
 

@@ -407,6 +407,7 @@
 </template>
 
 <script lang="ts" setup>
+import { onDeactivated } from 'vue'
 import dayjs from 'dayjs'
 import draggable from 'vuedraggable'
 import { dateFormatter, formatDate } from '@/utils/formatTime'
