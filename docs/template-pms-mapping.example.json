@@ -1,0 +1,47 @@
+{
+  "module": "pms",
+  "replacements": [
+    [
+      "com.yuheng.template.pms",
+      "com.yuheng.demo.module.pms"
+    ]
+  ],
+  "mappings": [
+    {
+      "source": "template-pms/controller",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pms/controller"
+    },
+    {
+      "source": "template-pms/dal",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pms/dal"
+    },
+    {
+      "source": "template-pms/enums",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pms/enums"
+    },
+    {
+      "source": "template-pms/framework",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pms/framework"
+    },
+    {
+      "source": "template-pms/job",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pms/job"
+    },
+    {
+      "source": "template-pms/service",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pms/service"
+    },
+    {
+      "source": "template-pms/db/changelog",
+      "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/pms"
+    },
+    {
+      "source": "template-pms/ui/api/pms",
+      "target": "yuheng-demo-ui/src/api/pms"
+    },
+    {
+      "source": "template-pms/ui/pms",
+      "target": "yuheng-demo-ui/src/views/pms"
+    }
+  ]
+}

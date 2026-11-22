@@ -1,0 +1,55 @@
+{
+  "module": "pay",
+  "replacements": [
+    [
+      "com.yuheng.template.pay",
+      "com.yuheng.demo.module.pay"
+    ]
+  ],
+  "mappings": [
+    {
+      "source": "template-pay/api",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pay/api"
+    },
+    {
+      "source": "template-pay/controller",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pay/controller"
+    },
+    {
+      "source": "template-pay/convert",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pay/convert"
+    },
+    {
+      "source": "template-pay/dal",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pay/dal"
+    },
+    {
+      "source": "template-pay/enums",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pay/enums"
+    },
+    {
+      "source": "template-pay/framework",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pay/framework"
+    },
+    {
+      "source": "template-pay/job",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pay/job"
+    },
+    {
+      "source": "template-pay/service",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/pay/service"
+    },
+    {
+      "source": "template-pay/db/changelog",
+      "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/pay"
+    },
+    {
+      "source": "template-pay/ui/api/pay",
+      "target": "yuheng-demo-ui/src/api/pay"
+    },
+    {
+      "source": "template-pay/ui/pay",
+      "target": "yuheng-demo-ui/src/views/pay"
+    }
+  ]
+}

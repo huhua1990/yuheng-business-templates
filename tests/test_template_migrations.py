@@ -387,6 +387,20 @@ class PayMigrationTests(unittest.TestCase):
         self.assertTrue(entry.is_file(), "pay schema must be discoverable by the consumer Liquibase")
         self.assertIn("001-pay-schema.sql", entry.read_text(encoding="utf-8"))
 
+    def test_pay_optional_transfer_callback_is_nullable_and_has_forward_fix(self):
+        source = (ROOT / "template-pay/controller/admin/app/vo/PayAppBaseVO.java").read_text(
+            encoding="utf-8"
+        )
+        migration = (ROOT / "template-pay/db/changelog/001-pay-schema.sql").read_text(encoding="utf-8")
+        changelog = (ROOT / "template-pay/db/changelog/changelog.yaml").read_text(encoding="utf-8")
+        self.assertIn("private String transferNotifyUrl;", source)
+        self.assertRegex(migration, r"`transfer_notify_url` varchar\(1024\) NOT NULL")
+        self.assertIn("002-pay-transfer-notify-nullable.sql", changelog)
+        forward = (ROOT / "template-pay/db/changelog/002-pay-transfer-notify-nullable.sql").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("MODIFY COLUMN `transfer_notify_url` varchar(1024) NULL DEFAULT NULL", forward)
+
 
 class MpMigrationTests(unittest.TestCase):
     EXPECTED_TABLES = {
