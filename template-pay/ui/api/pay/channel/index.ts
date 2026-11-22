@@ -41,6 +41,6 @@ export const deleteChannel = (id: number) => {
 }
 
 // 导出支付渠道
-export const exportChannel = (params) => {
+export const exportChannel = (params: PageParam) => {
   return request.download({ url: '/pay/channel/export-excel', params })
 }

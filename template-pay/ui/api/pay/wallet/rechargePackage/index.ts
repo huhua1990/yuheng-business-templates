@@ -9,7 +9,7 @@ export interface WalletRechargePackageVO {
 }
 
 // 查询套餐充值列表
-export const getWalletRechargePackagePage = async (params) => {
+export const getWalletRechargePackagePage = async (params: PageParam) => {
   return await request.get({ url: '/pay/wallet-recharge-package/page', params })
 }
 
