@@ -403,7 +403,7 @@ function initStatusSortable() {
     const tableBody = statusTableRefs.value[group.value]?.querySelector(
       '.el-table__body-wrapper tbody'
     )
-    if (!tableBody) return
+    if (!(tableBody instanceof HTMLElement)) return
     const sortable = Sortable.create(tableBody, {
       animation: 150,
       handle: '.status-drag-handle',

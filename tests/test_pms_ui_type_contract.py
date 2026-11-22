@@ -31,9 +31,11 @@ class PmsUiTypeContractTests(unittest.TestCase):
         readme = (ROOT / "template-pms/README.md").read_text(encoding="utf-8")
         self.assertIn("`sortablejs`", readme)
         self.assertIn("`@types/sortablejs`", readme)
-        self.assertIn(
-            "if (!(tableBody instanceof HTMLElement)) return",
-            self.read("pm/project/template/ProjectTemplateForm.vue"),
+        self.assertEqual(
+            2,
+            self.read("pm/project/template/ProjectTemplateForm.vue").count(
+                "if (!(tableBody instanceof HTMLElement)) return"
+            ),
         )
         for relative in (
             "kb/library/KnowledgeGroupManageDialog.vue",
