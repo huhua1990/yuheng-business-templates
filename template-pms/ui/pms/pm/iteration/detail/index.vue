@@ -263,6 +263,12 @@ import { getIterationStatusName, getIterationStatusTagType } from '@/views/pms/p
 
 defineOptions({ name: 'PmsIterationDetail' })
 
+type DictOption = { value: number; label: string }
+
+function getPmsDictOptions(dictType: string): DictOption[] {
+  return getIntDictOptions(dictType) as DictOption[]
+}
+
 const { push } = useRouter() // 路由操作
 const route = useRoute() // 当前路由
 const message = useMessage() // 消息弹窗
@@ -296,7 +302,7 @@ const cards = computed(() =>
   }))
 ) // 状态统计卡片
 const typeDistribution = computed(() =>
-  getIntDictOptions(DICT_TYPE.PMS_WORK_ITEM_TYPE).map((option) => ({
+  getPmsDictOptions(DICT_TYPE.PMS_WORK_ITEM_TYPE).map((option: DictOption) => ({
     type: option.value,
     name: option.label,
     count: overview.value.typeCountMap[option.value] || 0
@@ -372,12 +378,12 @@ const distributionChartOptions = computed<EChartsOption>(() => ({
   ]
 })) // 事项类型和状态交叉分布
 const statusDistribution = computed(() => {
-  const statusCountMap = {
+  const statusCountMap: Record<number, number> = {
     [PmsWorkItemStatusType.PENDING]: overview.value.pendingCount,
     [PmsWorkItemStatusType.PROCESSING]: overview.value.processingCount,
     [PmsWorkItemStatusType.COMPLETED]: overview.value.completedCount
   }
-  return getIntDictOptions(DICT_TYPE.PMS_WORK_ITEM_STATUS_TYPE).map((option) => ({
+  return getPmsDictOptions(DICT_TYPE.PMS_WORK_ITEM_STATUS_TYPE).map((option: DictOption) => ({
     name: option.label,
     count: statusCountMap[option.value],
     progressStatus:

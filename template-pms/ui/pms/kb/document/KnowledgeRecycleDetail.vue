@@ -167,7 +167,7 @@ const breadcrumbs = computed(() => {
   let node: DetailNode | undefined = currentNode.value
   while (node) {
     result.unshift(node)
-    const parentId = node.parentId || node.folderId
+    const parentId: number | undefined = node.parentId || node.folderId
     node = parentId ? nodes.value.find((item) => item.id === parentId) : undefined
   }
   if (result[0]?.key !== nodes.value[0]?.key) result.unshift(nodes.value[0])

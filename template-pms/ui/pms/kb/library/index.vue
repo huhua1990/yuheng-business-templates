@@ -100,7 +100,7 @@
               v-if="scope.row.writeStatus"
               v-hasPermi="['pms:kb:library:update']"
               trigger="click"
-              @command="(groupId) => handleMoveGroup(scope.row.id, groupId)"
+              @command="(groupId: number) => handleMoveGroup(scope.row.id, groupId)"
             >
               <el-button class="!m-0" link type="primary">移动分组</el-button>
               <template #dropdown>

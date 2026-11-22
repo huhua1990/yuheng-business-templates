@@ -50,6 +50,8 @@ import { PmsProjectMemberLevel } from '@/views/pms/pm/utils/constants'
 
 defineOptions({ name: 'PmsProjectMemberForm' })
 
+type DictOption = { value: number; label: string }
+
 const message = useMessage() // 消息弹窗
 
 const dialogVisible = ref(false) // 弹窗的是否展示
@@ -68,8 +70,10 @@ const formRules = reactive<FormRules>({
   level: [{ required: true, message: '请选择权限级别', trigger: 'change' }]
 })
 const formRef = ref<FormInstance>() // 表单 Ref
-const assignableLevelOptions = getIntDictOptions(DICT_TYPE.PMS_PROJECT_MEMBER_LEVEL).filter(
-  (option) => option.value !== PmsProjectMemberLevel.OWNER
+const assignableLevelOptions = (getIntDictOptions(
+  DICT_TYPE.PMS_PROJECT_MEMBER_LEVEL
+) as DictOption[]).filter(
+  (option: DictOption) => option.value !== PmsProjectMemberLevel.OWNER
 ) // 可以分配的成员权限级别
 
 /** 打开弹窗 */

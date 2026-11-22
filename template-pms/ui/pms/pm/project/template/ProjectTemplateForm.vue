@@ -112,7 +112,7 @@
                 >
               </div>
               <el-table
-                :ref="(table) => setStatusTableRef(group.value, table)"
+                :ref="(table: Element | ComponentPublicInstance | null) => setStatusTableRef(group.value, table)"
                 :data="group.statuses"
                 max-height="430px"
                 row-key="code"
@@ -286,6 +286,7 @@ import { getWorkItemTypeCode } from '@/views/pms/pm/utils/format'
 defineOptions({ name: 'PmsProjectTemplateForm' })
 
 type ProjectTemplateTab = 'basic' | 'itemType' | 'status' | 'board'
+type DictOption = { value: number; label: string }
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -310,7 +311,7 @@ const statusSortables = new Map<number, Sortable>() // 状态分组拖拽实例
 let boardSortable: Sortable | undefined // 看板拖拽实例
 const emit = defineEmits<{ success: [] }>() // 操作成功事件
 const enabledWorkItemTypeOptions = computed(() =>
-  getIntDictOptions(DICT_TYPE.PMS_WORK_ITEM_TYPE).filter((item) =>
+  (getIntDictOptions(DICT_TYPE.PMS_WORK_ITEM_TYPE) as DictOption[]).filter((item) =>
     formData.value.itemTypes.includes(item.value)
   )
 ) // 已启用的事项类型选项
@@ -438,7 +439,7 @@ async function handleStatusTypeChange() {
 function initBoardSortable() {
   boardSortable?.destroy()
   const tableBody = boardTableRef.value?.$el.querySelector('.el-table__body-wrapper tbody')
-  if (!tableBody) return
+  if (!(tableBody instanceof HTMLElement)) return
   boardSortable = Sortable.create(tableBody, {
     animation: 150,
     handle: '.board-drag-handle',
@@ -617,10 +618,10 @@ function warnAndSwitchTab(tab: ProjectTemplateTab, text: string) {
 function buildSubmitData() {
   const data = cloneDeep(formData.value)
   const statusBoardMap = new Map<string, string>()
-  data.boards.forEach((board) => {
-    board.statusCodes.forEach((statusCode) => statusBoardMap.set(statusCode, board.code))
+  data.boards.forEach((board: ProjectTemplateApi.PmsProjectTemplateBoardVO) => {
+    board.statusCodes.forEach((statusCode: string) => statusBoardMap.set(statusCode, board.code))
   })
-  data.statuses.forEach((status) => {
+  data.statuses.forEach((status: ProjectTemplateApi.PmsProjectTemplateStatusVO) => {
     status.boardCode = statusBoardMap.get(status.code) || ''
   })
   return data

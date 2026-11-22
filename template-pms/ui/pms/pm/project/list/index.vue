@@ -56,7 +56,7 @@
           </el-button>
         </el-tooltip>
         <div class="absolute bottom-8px right-12px" @click.stop>
-          <el-dropdown @command="(command) => handleProjectCommand(command, project)">
+          <el-dropdown @command="(command: string) => handleProjectCommand(command, project)">
             <el-button aria-label="更多操作" link>
               <Icon :size="18" icon="ep:more-filled" />
             </el-button>
@@ -256,7 +256,7 @@
       </el-table-column>
       <el-table-column align="center" fixed="right" label="操作" width="76">
         <template #default="scope">
-          <el-dropdown @command="(command) => handleProjectCommand(command, scope.row)">
+          <el-dropdown @command="(command: string) => handleProjectCommand(command, scope.row)">
             <el-button link type="primary">更多</el-button>
             <template #dropdown>
               <el-dropdown-menu>

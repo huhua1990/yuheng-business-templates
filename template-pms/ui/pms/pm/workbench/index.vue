@@ -379,7 +379,10 @@ async function getCount() {
 }
 
 /** 获得当前页签的工作项类型 */
-function getWorkItemType() {
+function getWorkItemType(): number | undefined {
+  if (activeTab.value === PmsWorkbenchTab.ALL || activeTab.value === PmsWorkbenchTab.ITERATION) {
+    return undefined
+  }
   return {
     [PmsWorkbenchTab.REQUIREMENT]: PmsWorkItemType.REQUIREMENT,
     [PmsWorkbenchTab.TASK]: PmsWorkItemType.TASK,
