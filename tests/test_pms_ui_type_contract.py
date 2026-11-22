@@ -52,6 +52,20 @@ class PmsUiTypeContractTests(unittest.TestCase):
         self.assertIn("(board: ProjectTemplateApi.PmsProjectTemplateBoardVO)", source)
         self.assertIn("(status: ProjectTemplateApi.PmsProjectTemplateStatusVO)", source)
 
+    def test_readme_declares_consumer_shared_ui_contract(self):
+        readme = (ROOT / "template-pms/README.md").read_text(encoding="utf-8")
+        for contract in (
+            "@/utils/auth",
+            "@/utils/page",
+            "@/utils/file",
+            "@/utils/dict",
+            "@/utils/formatTime",
+            "@/store/modules/user",
+            "@/components/Echart/src/Echart.vue",
+        ):
+            with self.subTest(contract=contract):
+                self.assertIn(contract, readme)
+
 
 if __name__ == "__main__":
     unittest.main()

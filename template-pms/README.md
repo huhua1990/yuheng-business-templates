@@ -4,6 +4,8 @@
 
 前端接入时，消费工程需直接声明 `sortablejs` 运行时依赖和 `@types/sortablejs` 开发依赖；项目模板表单还使用 `lodash-es` 及其类型声明 `@types/lodash-es`。不要依赖其他包的传递依赖，安装后执行消费工程的类型检查和构建。
 
+PMS 页面还调用消费工程提供的共享应用契约：`@/utils/auth`（当前用户和令牌）、`@/utils/page`（分页聚合）、`@/utils/file`（文件名和大小）、`@/utils/dict`（字典读取）、`@/utils/formatTime`（日期格式化和日期快捷选项）、`@/store/modules/user`（当前用户状态）以及 `@/components/Echart/src/Echart.vue`。这些路径属于消费工程的共享 UI 资产，不由 PMS 模板复制，也不应通过空实现或 `any` 绕过类型检查。消费工程应先按自己的 Core UI 版本提供这些契约，再运行 PMS 类型检查。
+
 ## 公开分享页面接入
 
 知识文档公开分享需要消费工程在顶层路由中注册 `/pms/kb/document/share/:token`，组件为 `ui/pms/kb/document/share/index.vue`；该路由必须允许匿名访问，并在部署子路径时由服务端将页面请求回退到前端入口。Core 的默认白名单仅控制导航，不会注册业务路由。分享链接使用消费工程 Vue Router 的 history base 生成，不能依赖固定的站点根路径。
