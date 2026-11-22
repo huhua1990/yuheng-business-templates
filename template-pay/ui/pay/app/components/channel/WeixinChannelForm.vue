@@ -335,11 +335,11 @@ const fileBeforeUpload = (file, fileAccept) => {
 }
 
 const p12FileBeforeUpload = (file) => {
-  fileBeforeUpload(file, '.p12')
+  return fileBeforeUpload(file, '.p12')
 }
 
 const pemFileBeforeUpload = (file) => {
-  fileBeforeUpload(file, '.pem')
+  return fileBeforeUpload(file, '.pem')
 }
 
 /**
