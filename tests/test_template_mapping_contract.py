@@ -13,6 +13,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class TemplateMappingContractTests(unittest.TestCase):
     CASES = {
+        "member": {
+            "mapping": ROOT / "docs/template-member-mapping.example.json",
+            "sources": {
+                "template-member/controller",
+                "template-member/convert",
+                "template-member/dal",
+                "template-member/enums",
+                "template-member/framework",
+                "template-member/service",
+                "template-member/db/changelog",
+                "template-member/mq",
+                "template-member/api",
+                "template-member/package-info.java",
+                "template-member/ui/api",
+                "template-member/ui/member",
+            },
+            "package": "com.yuheng.template.member",
+        },
         "pay": {
             "mapping": ROOT / "docs/template-pay-mapping.example.json",
             "sources": {
@@ -47,7 +65,7 @@ class TemplateMappingContractTests(unittest.TestCase):
         },
     }
 
-    def test_pay_and_pms_examples_are_complete_and_renderable(self):
+    def test_module_examples_are_complete_and_renderable(self):
         for module, case in self.CASES.items():
             with self.subTest(module=module):
                 mapping = load_mapping(case["mapping"])

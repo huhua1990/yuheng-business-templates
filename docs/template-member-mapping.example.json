@@ -1,0 +1,20 @@
+{
+  "module": "member",
+  "replacements": [
+    ["com.yuheng.template.member", "com.yuheng.demo.module.member"]
+  ],
+  "mappings": [
+    {"source": "template-member/package-info.java", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/member"},
+    {"source": "template-member/api", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/member/api"},
+    {"source": "template-member/controller", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/member/controller"},
+    {"source": "template-member/convert", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/member/convert"},
+    {"source": "template-member/dal", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/member/dal"},
+    {"source": "template-member/enums", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/member/enums"},
+    {"source": "template-member/framework", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/member/framework"},
+    {"source": "template-member/mq", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/member/mq"},
+    {"source": "template-member/service", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/member/service"},
+    {"source": "template-member/db/changelog", "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/member"},
+    {"source": "template-member/ui/api", "target": "yuheng-demo-ui/src/api/member"},
+    {"source": "template-member/ui/member", "target": "yuheng-demo-ui/src/views/member"}
+  ]
+}
