@@ -50,10 +50,12 @@ import * as KnowledgeDocumentShareApi from '@/api/pms/kb/interaction/share'
 import { Qrcode } from '@/components/Qrcode'
 import download from '@/utils/download'
 import UserSelectV2 from '@/views/system/user/components/UserSelectV2.vue'
+import { buildKnowledgeShareUrl } from './share-url'
 
 defineOptions({ name: 'PmsKnowledgeDocumentShareDialog' })
 
 const message = useMessage() // 消息弹窗
+const router = useRouter()
 const dialogVisible = ref(false) // 弹窗是否显示
 const formLoading = ref(false) // 表单提交中
 const documentId = ref<number>() // 文档编号
@@ -67,7 +69,7 @@ const qrCodeOptions = {
 
 const shareUrl = computed(() => {
   if (!share.value) return ''
-  return `${window.location.origin}/pms/kb/document/share/${share.value.token}`
+  return buildKnowledgeShareUrl(router, window.location.origin, share.value.token)
 }) // 文档分享地址
 
 /** 打开弹窗 */

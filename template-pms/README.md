@@ -2,6 +2,12 @@
 
 本目录提供项目管理、工作项和知识库业务源码，以及独立 Liquibase 数据库迁移。复制模板后，消费项目自行维护代码和迁移；模板不会作为运行时依赖被引入，也不会自动同步。使用者可以明确发起模板更新，先预览差异并选择性合并，保留消费端定制；具体流程见 Core 的 `yuheng-business-template-migration` Skill。
 
+## 公开分享页面接入
+
+知识文档公开分享需要消费工程在顶层路由中注册 `/pms/kb/document/share/:token`，组件为 `ui/pms/kb/document/share/index.vue`；该路由必须允许匿名访问，并在部署子路径时由服务端将页面请求回退到前端入口。Core 的默认白名单仅控制导航，不会注册业务路由。分享链接使用消费工程 Vue Router 的 history base 生成，不能依赖固定的站点根路径。
+
+`tests/ui/pms-share-url.test.ts` 使用 Vue Router 和 Vitest 验证根路径、子路径及令牌编码。Templates 不提供独立前端依赖；可在已安装这两个依赖的隔离消费工程中运行该测试，并将测试中的模板导入路径调整为复制后的实际路径。该测试不替代公开分享的真实浏览器和接口验证。
+
 ## 数据库迁移
 
 入口是 `db/changelog/changelog.yaml`，包含 33 个 PMS 业务表 changeset。脚本目标为 MySQL 8.0+，只创建当前模板 DO、Mapper 和 service 使用的业务表，不创建 yuheng-core 平台表、Flowable 表、Quartz 表或 `yudao_demo*` 示例表。
