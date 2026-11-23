@@ -43,7 +43,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useTagsViewStore } from '@/store/modules/tagsView'
+import { useTagsViewStore } from 'yuheng-ui/compat/store/modules/tagsView'
 import * as ProjectApi from '@/api/pms/pm/project'
 import { PmsProjectStatus } from '@/views/pms/pm/utils/constants'
 import ProjectAnnouncementList from './ProjectAnnouncementList.vue'

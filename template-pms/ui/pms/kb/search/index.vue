@@ -96,7 +96,7 @@ import * as KnowledgeDocumentApi from '@/api/pms/kb/content/document'
 import { DICT_TYPE } from '@/utils/dict'
 import { dateFormatter, defaultShortcuts } from '@/utils/formatTime'
 import KnowledgeLibrarySelect from '@/views/pms/kb/library/components/KnowledgeLibrarySelect.vue'
-import UserSelect from '@/views/system/user/components/UserSelect.vue'
+import UserSelect from 'yuheng-ui/compat/views/system/user/components/UserSelect.vue'
 import { formatKnowledgeFileSize } from '@/views/pms/kb/utils/format'
 
 defineOptions({ name: 'PmsKnowledgeSearch' })

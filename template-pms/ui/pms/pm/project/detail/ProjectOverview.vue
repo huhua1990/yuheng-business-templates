@@ -151,7 +151,7 @@
 
 <script lang="ts" setup>
 import type { EChartsOption } from 'echarts'
-import { useUserStore } from '@/store/modules/user'
+import { useUserStore } from 'yuheng-ui/compat/store/modules/user'
 import * as ProjectApi from '@/api/pms/pm/project'
 import * as ProjectAnnouncementApi from '@/api/pms/pm/project/announcement'
 import * as IterationApi from '@/api/pms/pm/iteration'

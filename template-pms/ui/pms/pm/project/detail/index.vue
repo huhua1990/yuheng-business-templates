@@ -104,7 +104,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useTagsViewStore } from '@/store/modules/tagsView'
+import { useTagsViewStore } from 'yuheng-ui/compat/store/modules/tagsView'
 import * as ProjectApi from '@/api/pms/pm/project'
 import * as ProjectFavoriteApi from '@/api/pms/pm/project/favorite'
 import * as ProjectMemberApi from '@/api/pms/pm/project/member'

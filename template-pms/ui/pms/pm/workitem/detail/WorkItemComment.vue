@@ -169,7 +169,7 @@
 
 <script lang="ts" setup>
 import * as WorkItemCommentApi from '@/api/pms/pm/workitem/comment'
-import { useUserStore } from '@/store/modules/user'
+import { useUserStore } from 'yuheng-ui/compat/store/modules/user'
 import { formatDate } from '@/utils/formatTime'
 
 defineOptions({ name: 'PmsWorkItemComment' })

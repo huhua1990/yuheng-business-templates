@@ -127,8 +127,8 @@
 import * as KnowledgeContentPermissionApi from '@/api/pms/kb/content/permission'
 import * as KnowledgeLibraryApi from '@/api/pms/kb/library'
 import * as KnowledgeLibraryMemberApi from '@/api/pms/kb/library/member'
-import DeptSelect from '@/views/system/dept/components/DeptSelect.vue'
-import UserSelectV2 from '@/views/system/user/components/UserSelectV2.vue'
+import DeptSelect from 'yuheng-ui/compat/components/DeptSelectForm/index.vue'
+import UserSelectV2 from 'yuheng-ui/compat/views/system/user/components/UserSelectV2.vue'
 import {
   PmsKnowledgeContentIdentityType,
   PmsKnowledgeContentLevel

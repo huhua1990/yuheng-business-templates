@@ -5,6 +5,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ConsumerContractTest(unittest.TestCase):
+    def test_pay_pms_use_core_exports_for_platform_stores_and_selectors(self):
+        forbidden = ("@/store/modules/", "@/views/system/")
+        for module in ("template-pay/ui", "template-pms/ui"):
+            for path in (ROOT / module).rglob("*.vue"):
+                for alias in forbidden:
+                    with self.subTest(path=path.relative_to(ROOT), alias=alias):
+                        self.assertNotIn(alias, path.read_text())
+
     def test_member_after_sale_status_tabs_use_strings(self):
         text = (ROOT / 'template-member/ui/member/user/detail/UserAftersaleList.vue').read_text()
         self.assertIn('for (const dict of getStrDictOptions(DICT_TYPE.TRADE_AFTER_SALE_STATUS))', text)

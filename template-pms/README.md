@@ -6,7 +6,7 @@
 
 项目看板和工作项状态使用 `vuedraggable`，项目时间线、工时和日期工具使用 `dayjs`；这两个包也需在消费工程中直接声明为运行时依赖。
 
-PMS 页面还调用消费工程提供的共享应用契约：`@/utils/auth`（当前用户和令牌）、`@/utils/page`（分页聚合）、`@/utils/file`（文件名和大小）、`@/utils/dict`（字典读取）、`@/utils/formatTime`（日期格式化和日期快捷选项）、`@/store/modules/user`（当前用户状态）以及 `@/components/Echart/src/Echart.vue`。这些路径属于消费工程的共享 UI 资产，不由 PMS 模板复制，也不应通过空实现或 `any` 绕过类型检查。消费工程应先按自己的 Core UI 版本提供这些契约，再运行 PMS 类型检查。
+PMS 页面还调用消费工程提供的共享应用契约：`@/utils/auth`（当前用户和令牌）、`@/utils/page`（分页聚合）、`@/utils/file`（文件名和大小）、`@/utils/dict`（字典读取）、`@/utils/formatTime`（日期格式化和日期快捷选项）以及 `@/components/Echart/src/Echart.vue`。这些路径属于消费工程的共享 UI 资产，不由 PMS 模板复制，也不应通过空实现或 `any` 绕过类型检查。用户状态使用 Core 的 `yuheng-ui/compat/store/modules/user`，用户和部门选择器使用 Core 的公开 compat 入口。消费工程应先按自己的 Core UI 版本提供这些契约，再运行 PMS 类型检查。
 
 ## 公开分享页面接入
 

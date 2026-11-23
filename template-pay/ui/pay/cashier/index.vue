@@ -119,7 +119,7 @@ import { Qrcode } from '@/components/Qrcode'
 import * as PayOrderApi from '@/api/pay/order'
 import { PayChannelEnum, PayDisplayModeEnum, PayOrderStatusEnum } from '@/utils/constants'
 import { formatDate } from '@/utils/formatTime'
-import { useTagsViewStore } from '@/store/modules/tagsView'
+import { useTagsViewStore } from 'yuheng-ui/compat/store/modules/tagsView'
 
 // 导入图标
 import svg_alipay_pc from '@/assets/svgs/pay/icon/alipay_pc.svg'

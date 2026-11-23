@@ -212,7 +212,7 @@
 <script lang="ts" setup>
 import * as KnowledgeLibraryApi from '@/api/pms/kb/library'
 import { getCurrentUserId } from '@/utils/auth'
-import UserSelectV2 from '@/views/system/user/components/UserSelectV2.vue'
+import UserSelectV2 from 'yuheng-ui/compat/views/system/user/components/UserSelectV2.vue'
 import type { FormRules } from 'element-plus'
 import KnowledgeMemberForm from './KnowledgeMemberForm.vue'
 

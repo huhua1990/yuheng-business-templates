@@ -101,7 +101,7 @@
 <script lang="ts" setup>
 import * as ProjectApi from '@/api/pms/pm/project'
 import { PmsProjectLevel, PmsProjectType } from '@/views/pms/pm/utils/constants'
-import UserSelectV2 from '@/views/system/user/components/UserSelectV2.vue'
+import UserSelectV2 from 'yuheng-ui/compat/views/system/user/components/UserSelectV2.vue'
 import type { FormRules } from 'element-plus'
 
 defineOptions({ name: 'PmsProjectForm' })

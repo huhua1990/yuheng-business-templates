@@ -60,7 +60,7 @@ class PmsUiTypeContractTests(unittest.TestCase):
             "@/utils/file",
             "@/utils/dict",
             "@/utils/formatTime",
-            "@/store/modules/user",
+            "yuheng-ui/compat/store/modules/user",
             "@/components/Echart/src/Echart.vue",
         ):
             with self.subTest(contract=contract):

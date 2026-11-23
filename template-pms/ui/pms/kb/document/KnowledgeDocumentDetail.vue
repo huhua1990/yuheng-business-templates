@@ -159,7 +159,7 @@
 import * as KnowledgeDocumentApi from '@/api/pms/kb/content/document'
 import type { PmsKnowledgeDocumentLabelVO } from '@/api/pms/kb/content/document/label'
 import { FilePreview } from '@/components/FilePreview'
-import { useUserStore } from '@/store/modules/user'
+import { useUserStore } from 'yuheng-ui/compat/store/modules/user'
 import { formatDate } from '@/utils/formatTime'
 import KnowledgeDocumentComment from './KnowledgeDocumentComment.vue'
 import { PmsKnowledgeContentLevel, PmsKnowledgeDocumentType } from '@/views/pms/kb/utils/constants'

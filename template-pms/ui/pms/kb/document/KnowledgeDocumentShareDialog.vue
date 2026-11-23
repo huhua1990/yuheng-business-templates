@@ -49,7 +49,7 @@
 import * as KnowledgeDocumentShareApi from '@/api/pms/kb/interaction/share'
 import { Qrcode } from '@/components/Qrcode'
 import download from '@/utils/download'
-import UserSelectV2 from '@/views/system/user/components/UserSelectV2.vue'
+import UserSelectV2 from 'yuheng-ui/compat/views/system/user/components/UserSelectV2.vue'
 import { buildKnowledgeShareUrl } from './share-url'
 
 defineOptions({ name: 'PmsKnowledgeDocumentShareDialog' })
