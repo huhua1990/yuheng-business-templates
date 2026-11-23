@@ -1,0 +1,63 @@
+{
+  "module": "crm",
+  "replacements": [
+    [
+      "com.yuheng.template.crm",
+      "com.yuheng.demo.module.crm"
+    ]
+  ],
+  "mappings": [
+    {
+      "source": "template-crm/controller",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/crm/controller"
+    },
+    {
+      "source": "template-crm/convert",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/crm/convert"
+    },
+    {
+      "source": "template-crm/dal",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/crm/dal"
+    },
+    {
+      "source": "template-crm/enums",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/crm/enums"
+    },
+    {
+      "source": "template-crm/framework",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/crm/framework"
+    },
+    {
+      "source": "template-crm/job",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/crm/job"
+    },
+    {
+      "source": "template-crm/resources",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/resources"
+    },
+    {
+      "source": "template-crm/service",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/crm/service"
+    },
+    {
+      "source": "template-crm/util",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/crm/util"
+    },
+    {
+      "source": "template-crm/package-info.java",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/crm"
+    },
+    {
+      "source": "template-crm/db/changelog",
+      "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/crm"
+    },
+    {
+      "source": "template-crm/ui/api/crm",
+      "target": "yuheng-demo-ui/src/api/crm"
+    },
+    {
+      "source": "template-crm/ui/crm",
+      "target": "yuheng-demo-ui/src/views/crm"
+    }
+  ]
+}

@@ -63,6 +63,25 @@ class TemplateMappingContractTests(unittest.TestCase):
             },
             "package": "com.yuheng.template.pms",
         },
+        "crm": {
+            "mapping": ROOT / "docs/template-crm-mapping.example.json",
+            "sources": {
+                "template-crm/controller",
+                "template-crm/convert",
+                "template-crm/dal",
+                "template-crm/enums",
+                "template-crm/framework",
+                "template-crm/job",
+                "template-crm/resources",
+                "template-crm/service",
+                "template-crm/util",
+                "template-crm/db/changelog",
+                "template-crm/package-info.java",
+                "template-crm/ui/api/crm",
+                "template-crm/ui/crm",
+            },
+            "package": "com.yuheng.template.crm",
+        },
     }
 
     def test_module_examples_are_complete_and_renderable(self):
