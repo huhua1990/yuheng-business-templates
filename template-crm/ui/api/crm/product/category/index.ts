@@ -1,4 +1,4 @@
-import request from '@/config/axios'
+import request from 'yuheng-ui/compat/config/axios'
 
 // TODO @zange：挪到 product 下，建个 category 包，挪进去哈；
 export interface ProductCategoryVO {
@@ -28,6 +28,6 @@ export const deleteProductCategory = async (id: number) => {
 }
 
 // 产品分类列表
-export const getProductCategoryList = async (params) => {
+export const getProductCategoryList = async (params: Record<string, unknown>) => {
   return await request.get({ url: `/crm/product-category/list`, params })
 }

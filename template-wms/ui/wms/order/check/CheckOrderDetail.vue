@@ -103,8 +103,8 @@
 
 <script lang="ts" setup>
 import { h } from 'vue'
-import { formatNullableDate } from '@/utils/formatTime'
-import { DICT_TYPE } from '@/utils/dict'
+import { formatNullableDate } from 'yuheng-ui/compat/utils/formatTime'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 import { CheckOrderApi, CheckOrderVO } from '@/api/wms/order/check'
 import { CheckOrderDetailVO } from '@/api/wms/order/check/detail'
 import {

@@ -321,7 +321,7 @@
           <el-dropdown
             v-if="getEmployeeMoreActions(row).length"
             class="!align-middle ml-12px"
-            @command="(command) => handleMoreCommand(command, row)"
+            @command="(command: string) => handleMoreCommand(command, row)"
           >
             <el-button link type="primary">更多</el-button>
             <template #dropdown>

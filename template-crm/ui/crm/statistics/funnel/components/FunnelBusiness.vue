@@ -43,8 +43,21 @@ import {
   CrmStatisticsBusinessSummaryByStatusRespVO,
   StatisticFunnelApi
 } from '@/api/crm/statistics/funnel'
-import { EChartsOption } from 'echarts'
-import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
+
+type FunnelChartOption = {
+  title: { text: string }
+  tooltip: { trigger: string; formatter: (params: any) => string }
+  toolbox: { feature: Record<string, object> }
+  legend: { data: string[] }
+  series: Array<{
+    [key: string]: unknown
+    name?: string
+    type?: string
+    max: number
+    data: Array<Record<string, unknown>>
+  }>
+}
 
 defineOptions({ name: 'FunnelBusiness' })
 const props = defineProps<{ queryParams: any }>() // 搜索参数
@@ -54,7 +67,7 @@ const loading = ref(false) // 加载中
 const list = ref<CrmStatisticsBusinessSummaryByStatusRespVO[]>([]) // 列表的数据
 
 /** 销售漏斗 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive<FunnelChartOption>({
   title: {
     text: '销售漏斗'
   },
@@ -117,7 +130,7 @@ const echartsOption = reactive<EChartsOption>({
       data: []
     }
   ]
-}) as EChartsOption
+})
 
 const handleActive = async (val: boolean) => {
   active.value = val

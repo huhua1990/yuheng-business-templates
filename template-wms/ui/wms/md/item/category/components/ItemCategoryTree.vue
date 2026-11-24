@@ -24,7 +24,7 @@
 
 <script lang="ts" setup>
 import { ElTree } from 'element-plus'
-import { defaultProps, handleTree } from '@/utils/tree'
+import { defaultProps, handleTree } from 'yuheng-ui/compat/utils/tree'
 import { ItemCategoryApi, ItemCategoryVO } from '@/api/wms/md/item/category'
 
 /** WMS 商品分类树组件 */

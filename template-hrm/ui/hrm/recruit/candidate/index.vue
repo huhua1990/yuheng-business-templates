@@ -384,7 +384,7 @@
             <el-dropdown
               v-if="actions.more.length"
               class="!align-middle ml-12px"
-              @command="(command) => handleMoreCommand(command, scope.row)"
+              @command="(command: string) => handleMoreCommand(command, scope.row)"
             >
               <el-button link type="primary">更多</el-button>
               <template #dropdown>

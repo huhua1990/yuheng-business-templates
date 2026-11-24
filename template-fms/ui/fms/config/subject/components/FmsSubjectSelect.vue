@@ -20,7 +20,7 @@
 <script lang="ts" setup>
 import * as FmsSubjectApi from '@/api/fms/config/subject'
 import type { FmsSubjectVO } from '@/api/fms/config/subject'
-import { treeToList } from '@/utils/tree'
+import { treeToList } from 'yuheng-ui/compat/utils/tree'
 import { useFmsStore } from '@/views/fms/store/fms'
 import { FMS_SUBJECT_STATUS } from '@/views/fms/utils/constants'
 
@@ -53,7 +53,7 @@ const accountSetId = computed(() => fmsStore.getAccountSetId) // 当前账套编
 const loading = ref(false) // 会计科目列表的加载中
 const subjectList = ref<FmsSubjectVO[]>([]) // 自动加载的会计科目列表
 const subjectOptions = computed(() =>
-  treeToList<FmsSubjectVO[]>(props.options || subjectList.value)
+  treeToList<FmsSubjectVO>(props.options || subjectList.value)
 ) // 平铺会计科目列表
 
 /** 格式化会计科目选项 */

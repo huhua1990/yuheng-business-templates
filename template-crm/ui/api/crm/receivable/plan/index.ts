@@ -1,4 +1,4 @@
-import request from '@/config/axios'
+import request from 'yuheng-ui/compat/config/axios'
 
 export interface ReceivablePlanVO {
   id: number
@@ -27,12 +27,12 @@ export interface ReceivablePlanVO {
 }
 
 // 查询回款计划列表
-export const getReceivablePlanPage = async (params) => {
+export const getReceivablePlanPage = async (params: Record<string, unknown>) => {
   return await request.get({ url: `/crm/receivable-plan/page`, params })
 }
 
 // 查询回款计划列表
-export const getReceivablePlanPageByCustomer = async (params) => {
+export const getReceivablePlanPageByCustomer = async (params: Record<string, unknown>) => {
   return await request.get({ url: `/crm/receivable-plan/page-by-customer`, params })
 }
 
@@ -64,7 +64,7 @@ export const deleteReceivablePlan = async (id: number) => {
 }
 
 // 导出回款计划 Excel
-export const exportReceivablePlan = async (params) => {
+export const exportReceivablePlan = async (params: Record<string, unknown>) => {
   return await request.download({ url: `/crm/receivable-plan/export-excel`, params })
 }
 

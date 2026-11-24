@@ -43,12 +43,12 @@
   <CrmPermissionForm ref="formRef" @success="getList" />
 </template>
 <script lang="ts" setup>
-import { dateFormatter } from '@/utils/formatTime'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
 import { ElTable } from 'element-plus'
 import * as PermissionApi from '@/api/crm/permission'
-import { getCurrentUserId } from '@/utils/auth'
+import { getCurrentUserId } from 'yuheng-ui/compat/utils/auth'
 import CrmPermissionForm from './PermissionForm.vue'
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 
 defineOptions({ name: 'CrmPermissionList' })
 

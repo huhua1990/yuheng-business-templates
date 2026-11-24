@@ -1,4 +1,4 @@
-import request from '@/config/axios'
+import request from 'yuheng-ui/compat/config/axios'
 
 export interface ProductVO {
   id: number
@@ -14,7 +14,7 @@ export interface ProductVO {
 }
 
 // 查询产品列表
-export const getProductPage = async (params) => {
+export const getProductPage = async (params: Record<string, unknown>) => {
   return await request.get({ url: `/crm/product/page`, params })
 }
 
@@ -44,6 +44,6 @@ export const deleteProduct = async (id: number) => {
 }
 
 // 导出产品 Excel
-export const exportProduct = async (params) => {
+export const exportProduct = async (params: Record<string, unknown>) => {
   return await request.download({ url: `/crm/product/export-excel`, params })
 }

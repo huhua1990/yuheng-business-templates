@@ -1,4 +1,4 @@
-import request from '@/config/axios'
+import request from 'yuheng-ui/compat/config/axios'
 
 export interface StatisticsRankRespVO {
   count: number

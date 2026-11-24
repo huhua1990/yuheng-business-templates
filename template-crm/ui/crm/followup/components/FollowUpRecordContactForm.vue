@@ -24,7 +24,7 @@
 </template>
 
 <script lang="ts" setup>
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 
 type FollowUpContact = {
   id: number

@@ -94,8 +94,8 @@
 </template>
 
 <script lang="ts" setup>
-import { formatNullableDate } from '@/utils/formatTime'
-import { DICT_TYPE, getDictLabel } from '@/utils/dict'
+import { formatNullableDate } from 'yuheng-ui/compat/utils/formatTime'
+import { DICT_TYPE, getDictLabel } from 'yuheng-ui/compat/utils/dict'
 import { ShipmentOrderApi, ShipmentOrderVO } from '@/api/wms/order/shipment'
 import { ShipmentOrderDetailVO } from '@/api/wms/order/shipment/detail'
 import {
@@ -105,8 +105,8 @@ import {
   formatSumQuantity,
   multiplyPrice
 } from '@/views/wms/utils/format'
-import Barcode from '@/views/mes/wm/barcode/components/Barcode.vue'
-import { BarcodeFormatEnum } from '@/views/mes/utils/constants'
+import Barcode from '@/views/wms/components/Barcode.vue'
+import { BarcodeFormatEnum } from '@/views/wms/utils/barcode'
 
 /** WMS 出库单打印 */
 defineOptions({ name: 'WmsShipmentOrderPrint' })

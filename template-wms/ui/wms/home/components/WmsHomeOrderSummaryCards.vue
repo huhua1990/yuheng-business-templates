@@ -63,7 +63,7 @@
 <script lang="ts" setup>
 import { useRouter } from 'vue-router'
 import { WmsHomeStatisticsApi } from '@/api/wms/home'
-import { DICT_TYPE, getDictLabel } from '@/utils/dict'
+import { DICT_TYPE, getDictLabel } from 'yuheng-ui/compat/utils/dict'
 import { OrderStatusEnum, OrderTypeEnum } from '@/views/wms/utils/constants'
 
 defineOptions({ name: 'WmsHomeOrderSummaryCards' })

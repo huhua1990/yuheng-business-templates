@@ -37,7 +37,7 @@ export const getUserGroup = async (id: number) => {
 }
 
 // 获得用户组分页
-export const getUserGroupPage = async (params) => {
+export const getUserGroupPage = async (params: PageParam & { name?: string; status?: number }) => {
   return await request.get({ url: '/bpm/user-group/page', params })
 }
 

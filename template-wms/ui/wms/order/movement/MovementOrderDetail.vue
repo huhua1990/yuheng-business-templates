@@ -78,8 +78,8 @@
 </template>
 
 <script lang="ts" setup>
-import { formatNullableDate } from '@/utils/formatTime'
-import { DICT_TYPE } from '@/utils/dict'
+import { formatNullableDate } from 'yuheng-ui/compat/utils/formatTime'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 import { MovementOrderApi, MovementOrderVO } from '@/api/wms/order/movement'
 import { MovementOrderDetailVO } from '@/api/wms/order/movement/detail'
 import {

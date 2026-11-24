@@ -26,7 +26,7 @@
 </template>
 <script lang="ts" setup>
 import * as CustomerApi from '@/api/crm/customer'
-import * as UserApi from '@/api/system/user'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
 
 const message = useMessage() // 消息弹窗
 

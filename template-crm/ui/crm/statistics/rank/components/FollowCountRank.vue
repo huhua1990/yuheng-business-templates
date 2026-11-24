@@ -19,7 +19,6 @@
 </template>
 <script setup lang="ts">
 import { StatisticsRankApi, StatisticsRankRespVO } from '@/api/crm/statistics/rank'
-import { EChartsOption } from 'echarts'
 import { clone } from 'lodash-es'
 
 defineOptions({ name: 'FollowCountRank' })
@@ -29,7 +28,7 @@ const loading = ref(false) // 加载中
 const list = ref<StatisticsRankRespVO[]>([]) // 列表的数据
 
 /** 柱状图配置：横向 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   dataset: {
     dimensions: ['nickname', 'count'],
     source: []
@@ -74,7 +73,7 @@ const echartsOption = reactive<EChartsOption>({
     type: 'category',
     name: '员工'
   }
-}) as EChartsOption
+})
 
 /** 获取跟进次数排行 */
 const loadData = async () => {

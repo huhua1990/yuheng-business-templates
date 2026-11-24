@@ -1,4 +1,4 @@
-import { escapeHtml as escapeHtmlText } from '@/utils'
+import { escapeHtml as escapeHtmlText } from 'yuheng-ui/compat/utils'
 import { formatDate } from '@/utils/formatTime'
 
 export interface FmsTablePrintOptions {

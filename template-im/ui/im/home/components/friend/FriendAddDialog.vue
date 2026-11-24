@@ -137,13 +137,14 @@ import { useFriendStore } from '../../store/friendStore'
 import { getCurrentUserId } from '@/utils/auth'
 import { ImFriendAddSource } from '../../../utils/constants'
 import { getGenderColor, getGenderIcon } from '../../../utils/user'
+import type { User } from '../../types'
 import { getSimpleUserListByNickname, type UserVO } from '@/api/system/user'
 
 defineOptions({ name: 'ImFriendAddDialog' })
 
 const visible = ref(false)
 /** 预填目标用户：非 null 时跳过搜索步骤，直接进入申请表单（群成员加好友 / 名片加好友等场景） */
-const presetUser = ref<UserVO | null>(null)
+const presetUser = ref<User | null>(null)
 /** 添加来源；参见 ImFriendAddSourceEnum，默认 SEARCH */
 const addSource = ref<number>(ImFriendAddSource.SEARCH)
 /** 来源附带信息：addSource=ImFriendAddSource.GROUP 时传群名，话术拼为「我是 XX 群的 YY」 */
@@ -151,7 +152,7 @@ const addSourceExtra = ref<string>('')
 
 defineExpose({
   /** 打开加好友弹窗：reset → 灌参 → visible=true；不传 opts 走搜索模式 */
-  open(opts?: { presetUser?: UserVO | null; addSource?: number; addSourceExtra?: string }) {
+  open(opts?: { presetUser?: User | null; addSource?: number; addSourceExtra?: string }) {
     presetUser.value = opts?.presetUser ?? null
     addSource.value = opts?.addSource ?? ImFriendAddSource.SEARCH
     addSourceExtra.value = opts?.addSourceExtra ?? ''
@@ -170,14 +171,14 @@ const currentUserId = computed(() => getCurrentUserId())
 /** 搜索结果过滤掉自己；用 v-if 而非 v-show，避免 DOM 占位 + 头像无效请求 */
 const visibleUsers = computed(() => users.value.filter((user) => user.id !== currentUserId.value))
 const keyword = ref('')
-const users = ref<UserVO[]>([])
+const users = ref<User[]>([])
 const searched = ref(false)
 const loading = ref(false)
 
 /** 当前步骤：search=搜索列表；apply=申请表单 */
 const step = ref<'search' | 'apply'>('search')
 /** 申请目标用户 */
-const targetUser = ref<UserVO | null>(null)
+const targetUser = ref<User | null>(null)
 /** 申请理由（默认填「我是 ${当前昵称}」，对齐微信交互） */
 const applyContent = ref('')
 /** 对接收方的备注（仅自己可见） */
@@ -233,7 +234,7 @@ async function handleSearch() {
   }
   loading.value = true
   try {
-    users.value = (await getSimpleUserListByNickname(query)) || []
+    users.value = ((await getSimpleUserListByNickname(query)) || []) as User[]
   } catch (error) {
     console.warn('[IM FriendAddDialog] 搜索用户失败', error)
   } finally {
@@ -242,7 +243,7 @@ async function handleSearch() {
 }
 
 /** 进入申请步骤：预填申请理由「我是 ${当前用户昵称}」（对齐微信交互） */
-function enterApply(user: UserVO) {
+function enterApply(user: User) {
   targetUser.value = user
   const myNickname = userStore.getUser?.nickname || ''
   applyContent.value = myNickname ? `我是${myNickname}` : ''
@@ -259,16 +260,17 @@ function backToSearch() {
 /** 提交好友申请：返回 requestId 走「等待验证」；返回 null 表示后端命中「单向好友静默重启」分支，已直接成为好友 */
 async function handleSubmitApply() {
   const target = targetUser.value
-  if (!target) {
+  const targetUserId = target?.id
+  if (targetUserId === undefined) {
     return
   }
   // 预校验：不能加自己（搜索列表已过滤，这里兜底 presetUser / 名片入口等场景）
-  if (target.id === currentUserId.value) {
+  if (targetUserId === currentUserId.value) {
     message.warning('不能添加自己为好友')
     return
   }
   const payload = {
-    toUserId: target.id,
+    toUserId: targetUserId,
     applyContent: applyContent.value.trim() || undefined,
     displayName: displayName.value.trim() || undefined,
     addSource: addSource.value
@@ -278,7 +280,7 @@ async function handleSubmitApply() {
     const requestId = await friendStore.applyFriendRequest(payload)
     // silent 分支（已是单向好友被静默重启）：主动 fetchFriendInfo 入库，不依赖 WS FRIEND_ADD 推送，避免丢推时列表看不到
     if (requestId === null) {
-      await friendStore.fetchFriendInfo(target.id)
+      await friendStore.fetchFriendInfo(targetUserId)
     }
     message.success(requestId ? '申请已发送，等待对方验证' : '已添加为好友')
     visible.value = false

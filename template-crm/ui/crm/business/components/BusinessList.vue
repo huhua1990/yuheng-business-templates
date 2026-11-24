@@ -72,7 +72,7 @@ import * as ContactApi from '@/api/crm/contact'
 import BusinessForm from './../BusinessForm.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
 import BusinessListModal from './BusinessListModal.vue'
-import { erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 
 const message = useMessage() // 消息
 

@@ -54,9 +54,9 @@
   </Dialog>
 </template>
 <script lang="ts" setup>
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
-import { defaultProps, handleTree } from '@/utils/tree'
-import { CommonStatusEnum } from '@/utils/constants'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
+import { defaultProps, handleTree } from 'yuheng-ui/compat/utils/tree'
+import { CommonStatusEnum } from 'yuheng-ui/compat/utils/constants'
 import { FormRules } from 'element-plus'
 import { ItemCategoryApi, ItemCategoryVO } from '@/api/wms/md/item/category'
 import { generateWmsCode } from '@/views/wms/utils/constants'

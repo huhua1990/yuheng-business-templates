@@ -168,11 +168,11 @@
 </template>
 
 <script lang="ts" setup>
-import { dateFormatter } from '@/utils/formatTime'
-import download from '@/utils/download'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
+import download from 'yuheng-ui/compat/utils/download'
 import * as BusinessApi from '@/api/crm/business'
 import BusinessForm from './BusinessForm.vue'
-import { erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 import { TabsPaneContext } from 'element-plus'
 
 defineOptions({ name: 'CrmBusiness' })

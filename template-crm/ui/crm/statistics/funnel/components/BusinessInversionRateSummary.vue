@@ -104,9 +104,8 @@ import {
   CrmStatisticsBusinessInversionRateSummaryByDateRespVO,
   StatisticFunnelApi
 } from '@/api/crm/statistics/funnel'
-import { EChartsOption } from 'echarts'
-import { erpCalculatePercentage, erpPriceTableColumnFormatter } from '@/utils'
-import { dateFormatter } from '@/utils/formatTime'
+import { erpCalculatePercentage, erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
 
 defineOptions({ name: 'BusinessSummary' })
 
@@ -125,7 +124,7 @@ const syncQueryParams = () => {
 }
 
 /** 柱状图配置：纵向 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   color: ['#6ca2ff', '#6ac9d7', '#ff7474'],
   tooltip: {
     trigger: 'axis',
@@ -227,7 +226,7 @@ const echartsOption = reactive<EChartsOption>({
       data: []
     }
   ]
-}) as EChartsOption
+})
 
 /** 获取数据并填充图表 */
 const fetchAndFill = async () => {

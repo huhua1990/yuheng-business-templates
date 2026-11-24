@@ -61,9 +61,9 @@
 import * as ContractApi from '@/api/crm/contract'
 import ContractForm from './../ContractForm.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
-import { dateFormatter } from '@/utils/formatTime'
-import { DICT_TYPE } from '@/utils/dict'
-import { erpPriceTableColumnFormatter } from '@/utils'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'CrmContractList' })
 const props = defineProps<{

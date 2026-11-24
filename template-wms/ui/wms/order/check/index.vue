@@ -390,8 +390,8 @@
 </template>
 
 <script lang="ts" setup>
-import { defaultShortcuts, formatNullableDate } from '@/utils/formatTime'
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { defaultShortcuts, formatNullableDate } from 'yuheng-ui/compat/utils/formatTime'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 import { CheckOrderApi, CheckOrderVO } from '@/api/wms/order/check'
 import { CheckOrderDetailVO } from '@/api/wms/order/check/detail'
 import WarehouseSelect from '@/views/wms/md/warehouse/components/WarehouseSelect.vue'
@@ -408,11 +408,11 @@ import {
   QUANTITY_PRECISION,
   roundPrice
 } from '@/views/wms/utils/format'
-import UserSelectV2 from '@/views/system/user/components/UserSelectV2.vue'
+import UserSelectV2 from 'yuheng-ui/compat/views/system/user/components/UserSelectV2.vue'
 import CheckOrderDetail from './CheckOrderDetail.vue'
 import CheckOrderForm from './CheckOrderForm.vue'
 import CheckOrderPrint from './CheckOrderPrint.vue'
-import download from '@/utils/download'
+import download from 'yuheng-ui/compat/utils/download'
 
 /** WMS 盘库单 */
 defineOptions({ name: 'WmsCheckOrder' })

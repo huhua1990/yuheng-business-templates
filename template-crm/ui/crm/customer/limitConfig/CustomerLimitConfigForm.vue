@@ -55,9 +55,9 @@
 </template>
 <script setup lang="ts">
 import * as CustomerLimitConfigApi from '@/api/crm/customer/limitConfig'
-import * as DeptApi from '@/api/system/dept'
-import { defaultProps, handleTree } from '@/utils/tree'
-import * as UserApi from '@/api/system/user'
+import * as DeptApi from 'yuheng-ui/compat/api/system/dept'
+import { defaultProps, handleTree } from 'yuheng-ui/compat/utils/tree'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
 import { LimitConfType } from '@/api/crm/customer/limitConfig'
 
 const { t } = useI18n() // 国际化

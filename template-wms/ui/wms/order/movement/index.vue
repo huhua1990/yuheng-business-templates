@@ -356,8 +356,8 @@
 </template>
 
 <script lang="ts" setup>
-import { defaultShortcuts, formatNullableDate } from '@/utils/formatTime'
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { defaultShortcuts, formatNullableDate } from 'yuheng-ui/compat/utils/formatTime'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 import { MovementOrderApi, MovementOrderVO } from '@/api/wms/order/movement'
 import { MovementOrderDetailVO } from '@/api/wms/order/movement/detail'
 import WarehouseSelect from '@/views/wms/md/warehouse/components/WarehouseSelect.vue'
@@ -373,11 +373,11 @@ import {
   PRICE_PRECISION,
   QUANTITY_PRECISION
 } from '@/views/wms/utils/format'
-import UserSelectV2 from '@/views/system/user/components/UserSelectV2.vue'
+import UserSelectV2 from 'yuheng-ui/compat/views/system/user/components/UserSelectV2.vue'
 import MovementOrderDetail from './MovementOrderDetail.vue'
 import MovementOrderForm from './MovementOrderForm.vue'
 import MovementOrderPrint from './MovementOrderPrint.vue'
-import download from '@/utils/download'
+import download from 'yuheng-ui/compat/utils/download'
 
 /** WMS 移库单 */
 defineOptions({ name: 'WmsMovementOrder' })

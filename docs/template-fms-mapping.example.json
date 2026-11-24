@@ -1,0 +1,141 @@
+{
+  "module": "fms",
+  "consumerDependencies": {
+    "maven": [
+      {
+        "groupId": "com.googlecode.aviator",
+        "artifactId": "aviator",
+        "versionSource": "yuheng-core BOM",
+        "reason": "FMS cash-flow formula evaluation uses AviatorEvaluator."
+      },
+      {
+        "file": "lombok.config",
+        "setting": "lombok.accessors.chain=true",
+        "versionSource": "yuheng-core/lombok.config",
+        "reason": "FMS Java DTOs and entities use chained Lombok setters; mirror the Core compiler convention in an isolated consumer."
+      }
+    ],
+    "npm": [
+      {
+        "name": "dayjs",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "FMS accounting periods, voucher dates, and report formatting use dayjs."
+      },
+      {
+        "name": "@element-plus/icons-vue",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "FMS voucher import screen uses the Loading icon."
+      }
+    ],
+    "yuhengUiSubpaths": [
+      "compat/hooks/web/useCache",
+      "compat/store",
+      "compat/store/modules/tagsView",
+      "compat/store/modules/user",
+      "compat/utils",
+      "compat/utils/filt",
+      "compat/views/system/user/components/UserSelect",
+      "compat/views/system/user/components/UserSelectV2"
+    ],
+    "reason": "These dependencies are required by the selected FMS source and are managed by the consumer."
+  },
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/fms/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const fmsViewComponents = import.meta.glob('../views/fms/**/*.{vue,tsx}')",
+      "registration": "...fmsViewComponents"
+    }
+  },
+  "replacements": [
+    [
+      "com.yuheng.template.fms",
+      "com.yuheng.demo.module.fms"
+    ],
+    [
+      "@/config/axios",
+      "yuheng-ui/compat/config/axios"
+    ],
+    [
+      "@/hooks/web/useCache",
+      "yuheng-ui/compat/hooks/web/useCache"
+    ],
+    [
+      "@/store/modules/tagsView",
+      "yuheng-ui/compat/store/modules/tagsView"
+    ],
+    [
+      "@/store/modules/user",
+      "yuheng-ui/compat/store/modules/user"
+    ],
+    [
+      "@/store",
+      "yuheng-ui/compat/store"
+    ],
+    [
+      "@/utils/filt",
+      "yuheng-ui/compat/utils/filt"
+    ],
+    [
+      "@/utils",
+      "yuheng-ui/compat/utils"
+    ],
+    [
+      "@/views/system/user/components/UserSelectV2.vue",
+      "yuheng-ui/compat/views/system/user/components/UserSelectV2.vue"
+    ],
+    [
+      "@/views/system/user/components/UserSelect.vue",
+      "yuheng-ui/compat/views/system/user/components/UserSelect.vue"
+    ]
+  ],
+  "mappings": [
+    {
+      "source": "template-fms/controller",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller"
+    },
+    {
+      "source": "template-fms/dal",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal"
+    },
+    {
+      "source": "template-fms/enums",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums"
+    },
+    {
+      "source": "template-fms/framework",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/framework"
+    },
+    {
+      "source": "template-fms/service",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service"
+    },
+    {
+      "source": "template-fms/util",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/util"
+    },
+    {
+      "source": "template-fms/resources",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/resources"
+    },
+    {
+      "source": "template-fms/package-info.java",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms"
+    },
+    {
+      "source": "template-fms/db/changelog",
+      "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/fms"
+    },
+    {
+      "source": "template-fms/ui/api/fms",
+      "target": "yuheng-demo-ui/src/api/fms"
+    },
+    {
+      "source": "template-fms/ui/fms",
+      "target": "yuheng-demo-ui/src/views/fms"
+    }
+  ]
+}

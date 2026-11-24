@@ -1,7 +1,7 @@
 package com.yuheng.template.crm.service.contract.listener;
 
-import cn.iocoder.yudao.module.bpm.api.event.BpmProcessInstanceStatusEvent;
-import cn.iocoder.yudao.module.bpm.api.event.BpmProcessInstanceStatusEventListener;
+import com.yuheng.template.bpm.api.event.BpmProcessInstanceStatusEvent;
+import com.yuheng.template.bpm.api.event.BpmProcessInstanceStatusEventListener;
 import com.yuheng.template.crm.service.contract.CrmContractService;
 import com.yuheng.template.crm.service.contract.CrmContractServiceImpl;
 import jakarta.annotation.Resource;

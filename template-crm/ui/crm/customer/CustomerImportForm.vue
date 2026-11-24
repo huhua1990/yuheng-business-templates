@@ -51,10 +51,10 @@
 </template>
 <script lang="ts" setup>
 import * as CustomerApi from '@/api/crm/customer'
-import download from '@/utils/download'
+import download from 'yuheng-ui/compat/utils/download'
 import type { UploadUserFile } from 'element-plus'
-import * as UserApi from '@/api/system/user'
-import { getCurrentUserId } from '@/utils/auth'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
+import { getCurrentUserId } from 'yuheng-ui/compat/utils/auth'
 
 defineOptions({ name: 'CrmCustomerImportForm' })
 

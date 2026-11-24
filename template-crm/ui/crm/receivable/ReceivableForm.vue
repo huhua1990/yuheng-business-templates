@@ -147,11 +147,11 @@
 import * as ReceivablePlanApi from '@/api/crm/receivable/plan'
 import * as ReceivableApi from '@/api/crm/receivable'
 import { ReceivableVO } from '@/api/crm/receivable'
-import * as UserApi from '@/api/system/user'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
 import * as CustomerApi from '@/api/crm/customer'
 import * as ContractApi from '@/api/crm/contract'
-import { getCurrentUserId } from '@/utils/auth'
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { getCurrentUserId } from 'yuheng-ui/compat/utils/auth'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗

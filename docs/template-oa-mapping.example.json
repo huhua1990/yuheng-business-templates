@@ -1,0 +1,149 @@
+{
+  "module": "oa",
+  "consumerDependencies": {
+    "mavenBoms": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-dependencies",
+        "versionSource": "same yuheng-core release manifest as yuheng-server",
+        "reason": "OA approval services use Flowable types managed by the Core BOM."
+      }
+    ],
+    "maven": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-server",
+        "versionSource": "same yuheng-core release manifest as yuheng-dependencies",
+        "reason": "OA uses Core platform framework, infra file APIs, system APIs and persistence services."
+      },
+      {
+        "groupId": "org.flowable",
+        "artifactId": "flowable-spring-boot-starter-process",
+        "versionSource": "yuheng-core BOM",
+        "reason": "OA approval and reimbursement flows consume BPM and Flowable APIs."
+      },
+      {
+        "groupId": "org.flowable",
+        "artifactId": "flowable-bpmn-layout",
+        "versionSource": "yuheng-core BOM",
+        "reason": "Keep the optional BPM consumer dependencies aligned with the published BPM mapping."
+      }
+    ],
+    "npm": [
+      {
+        "name": "@element-plus/icons-vue",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "OA pages import Element Plus icons directly."
+      },
+      {
+        "name": "@vueuse/core",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "OA pages use Core-compatible VueUse composables."
+      },
+      {
+        "name": "dayjs",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "OA scheduling, attendance and reporting pages format dates directly."
+      },
+      {
+        "name": "echarts",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "OA attendance pages render charts directly."
+      },
+      {
+        "name": "@wangeditor-next/editor",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "OA mail composition imports the editor instance type directly."
+      }
+    ],
+    "yuhengUiSubpaths": [
+      "compat/api/infra/file",
+      "compat/api/system/area",
+      "compat/api/system/dept",
+      "compat/api/system/user",
+      "compat/components/Echart",
+      "compat/components/FilePreview",
+      "compat/config/axios",
+      "compat/store/modules/user",
+      "compat/utils",
+      "compat/utils/constants",
+      "compat/utils/dict",
+      "compat/utils/file",
+      "compat/utils/filt",
+      "compat/utils/formatTime",
+      "compat/utils/is",
+      "compat/utils/page",
+      "compat/utils/permission",
+      "compat/utils/tree",
+      "compat/views/system/area/components/AreaSelect.vue",
+      "compat/views/system/dept/components/DeptSelect.vue",
+      "compat/views/system/dept/components/DeptTreeSelect.vue",
+      "compat/views/system/user/components/UserSelect.vue",
+      "compat/views/system/user/components/UserSelectV2.vue"
+    ],
+    "businessTemplates": [
+      {
+        "module": "bpm",
+        "requiredFor": ["OA approval, leave, reimbursement and other process-linked applications"],
+        "reason": "OA Java services and selected pages use BPM process APIs and status contracts; initialize BPM and its Flowable dependencies when enabling approval-linked OA features."
+      }
+    ],
+    "reason": "OA business sources are copied into the consumer. BPM is an explicit optional template dependency for approval-linked workflows; external mail providers remain consumer-configured integrations."
+  },
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/oa/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const oaViewComponents = import.meta.glob('../views/oa/**/*.{vue,tsx}')",
+      "registration": "...oaViewComponents"
+    },
+    "disabledRoutesToRemove": [
+      {
+        "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+        "mapping": "/admin-api/oa/**",
+        "handler": "oa404"
+      }
+    ]
+  },
+  "replacements": [
+    ["com.yuheng.template.oa", "com.yuheng.demo.module.oa"],
+    ["cn.iocoder.yudao.module.bpm", "com.yuheng.demo.module.bpm"],
+    ["@/api/infra/file", "yuheng-ui/compat/api/infra/file"],
+    ["@/api/system/dept", "yuheng-ui/compat/api/system/dept"],
+    ["@/views/system/area/components/AreaSelect.vue", "yuheng-ui/compat/views/system/area/components/AreaSelect.vue"],
+    ["@/views/system/dept/components/DeptTreeSelect.vue", "yuheng-ui/compat/views/system/dept/components/DeptTreeSelect.vue"],
+    ["@/views/system/dept/components/DeptSelect.vue", "yuheng-ui/compat/views/system/dept/components/DeptSelect.vue"],
+    ["@/views/system/user/components/UserSelectV2.vue", "yuheng-ui/compat/views/system/user/components/UserSelectV2.vue"],
+    ["@/views/system/user/components/UserSelect.vue", "yuheng-ui/compat/views/system/user/components/UserSelect.vue"],
+    ["@/components/Echart", "yuheng-ui/compat/components/Echart"],
+    ["@/components/FilePreview", "yuheng-ui/compat/components/FilePreview"],
+    ["@/config/axios", "yuheng-ui/compat/config/axios"],
+    ["@/store/modules/user", "yuheng-ui/compat/store/modules/user"],
+    ["@/utils/constants", "yuheng-ui/compat/utils/constants"],
+    ["@/utils/formatTime", "yuheng-ui/compat/utils/formatTime"],
+    ["@/utils/permission", "yuheng-ui/compat/utils/permission"],
+    ["@/utils/dict", "yuheng-ui/compat/utils/dict"],
+    ["@/utils/file", "yuheng-ui/compat/utils/file"],
+    ["@/utils/filt", "yuheng-ui/compat/utils/filt"],
+    ["@/utils/page", "yuheng-ui/compat/utils/page"],
+    ["@/utils/tree", "yuheng-ui/compat/utils/tree"],
+    ["@/utils/is", "yuheng-ui/compat/utils/is"],
+    ["@/utils", "yuheng-ui/compat/utils"]
+  ],
+  "mappings": [
+    {"source": "template-oa/controller", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/oa/controller"},
+    {"source": "template-oa/dal", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/oa/dal"},
+    {"source": "template-oa/enums", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/oa/enums"},
+    {"source": "template-oa/framework", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/oa/framework"},
+    {"source": "template-oa/job", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/oa/job"},
+    {"source": "template-oa/service", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/oa/service"},
+    {"source": "template-oa/package-info.java", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/oa"},
+    {"source": "template-oa/resources/bpm", "target": "yuheng-demo-server/yuheng-demo-business/src/main/resources/bpm"},
+    {"source": "template-oa/db/changelog", "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/oa"},
+    {"source": "template-oa/ui/api/oa", "target": "yuheng-demo-ui/src/api/oa"},
+    {"source": "template-oa/ui/oa", "target": "yuheng-demo-ui/src/views/oa"}
+  ]
+}

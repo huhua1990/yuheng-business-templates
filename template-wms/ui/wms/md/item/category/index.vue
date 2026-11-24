@@ -130,9 +130,9 @@
 </template>
 
 <script lang="ts" setup>
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
-import { dateFormatter } from '@/utils/formatTime'
-import { handleTree } from '@/utils/tree'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
+import { handleTree } from 'yuheng-ui/compat/utils/tree'
 import { ItemCategoryApi, ItemCategoryVO } from '@/api/wms/md/item/category'
 import ItemCategoryForm from './ItemCategoryForm.vue'
 

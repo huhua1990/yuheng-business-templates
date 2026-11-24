@@ -26,10 +26,9 @@ import {
   StatisticsCustomerApi,
   CrmStatisticsFollowUpSummaryByTypeRespVO
 } from '@/api/crm/statistics/customer'
-import { EChartsOption } from 'echarts'
 import { sumBy } from 'lodash-es'
-import { DICT_TYPE, getDictLabel } from '@/utils/dict'
-import { erpCalculatePercentage } from '@/utils'
+import { DICT_TYPE, getDictLabel } from 'yuheng-ui/compat/utils/dict'
+import { erpCalculatePercentage } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'CustomerFollowupType' })
 
@@ -39,7 +38,7 @@ const loading = ref(false) // 加载中
 const list = ref<CrmStatisticsFollowUpSummaryByTypeRespVO[]>([]) // 列表的数据
 
 /** 饼图配置 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   title: {
     text: '客户跟进方式分析',
     left: 'center'
@@ -72,7 +71,7 @@ const echartsOption = reactive<EChartsOption>({
       }
     }
   ]
-}) as EChartsOption
+})
 
 /** 获取数据并填充图表 */
 const fetchAndFill = async () => {

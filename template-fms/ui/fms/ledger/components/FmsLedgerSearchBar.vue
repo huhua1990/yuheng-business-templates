@@ -92,7 +92,7 @@
 import type { FmsSubjectVO } from '@/api/fms/config/subject'
 import type { FmsLedgerListReqVO } from '@/api/fms/ledger/types'
 import { formatDate } from '@/utils/formatTime'
-import { findNode } from '@/utils/tree'
+import { findNode } from 'yuheng-ui/compat/utils/tree'
 import FmsSubjectSelect from '@/views/fms/config/subject/components/FmsSubjectSelect.vue'
 import { useFmsStore } from '@/views/fms/store/fms'
 import FmsLedgerMonthRangePicker from '@/views/fms/ledger/components/FmsLedgerMonthRangePicker.vue'

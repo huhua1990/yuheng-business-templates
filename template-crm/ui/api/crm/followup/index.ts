@@ -1,4 +1,4 @@
-import request from '@/config/axios'
+import request from 'yuheng-ui/compat/config/axios'
 
 // 跟进记录 VO
 export interface FollowUpRecordVO {

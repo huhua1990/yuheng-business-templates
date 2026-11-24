@@ -98,12 +98,12 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 import * as ProductApi from '@/api/crm/product'
 import * as ProductCategoryApi from '@/api/crm/product/category'
-import { defaultProps, handleTree } from '@/utils/tree'
-import { getSimpleUserList, UserVO } from '@/api/system/user'
-import { getCurrentUserId } from '@/utils/auth'
+import { defaultProps, handleTree } from 'yuheng-ui/compat/utils/tree'
+import { getSimpleUserList, UserVO } from 'yuheng-ui/compat/api/system/user'
+import { getCurrentUserId } from 'yuheng-ui/compat/utils/auth'
 
 defineOptions({ name: 'CrmProductForm' })
 

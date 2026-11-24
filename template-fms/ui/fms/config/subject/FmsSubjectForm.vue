@@ -170,7 +170,7 @@ import {
   FMS_SUBJECT_PARENT_ID_ROOT,
   FMS_SUBJECT_TYPE
 } from '@/views/fms/utils/constants'
-import { DICT_TYPE, getIntDictOptions, getStrDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions, getStrDictOptions } from 'yuheng-ui/compat/utils/dict'
 import FmsAuxiliaryTypeSelect from '@/views/fms/config/auxiliary/components/FmsAuxiliaryTypeSelect.vue'
 import FmsAuxiliaryItemSelect from '@/views/fms/config/auxiliary/components/FmsAuxiliaryItemSelect.vue'
 import FmsCurrencySelect from '@/views/fms/config/currency/components/FmsCurrencySelect.vue'

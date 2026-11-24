@@ -1,6 +1,8 @@
 import request from '@/config/axios'
 import { ProcessDefinitionVO } from '@/api/bpm/model'
-import { NodeType, CandidateStrategy } from '@/components/SimpleProcessDesignerV2/src/consts'
+
+export type NodeType = number
+export type CandidateStrategy = number
 export type Task = {
   id: string
   name: string
@@ -62,7 +64,7 @@ export const getProcessInstanceManagerPage = async (params: any) => {
   return await request.get({ url: '/bpm/process-instance/manager-page', params })
 }
 
-export const createProcessInstance = async (data) => {
+export const createProcessInstance = async (data: Record<string, unknown>) => {
   return await request.post({ url: '/bpm/process-instance/create', data: data })
 }
 

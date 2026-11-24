@@ -33,8 +33,8 @@
 </template>
 <script setup lang="ts">
 import ProductForm from '@/views/crm/product/ProductForm.vue'
-import { DICT_TYPE } from '@/utils/dict'
-import { erpPriceInputFormatter } from '@/utils'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { erpPriceInputFormatter } from 'yuheng-ui/compat/utils'
 import * as ProductApi from '@/api/crm/product'
 
 // 操作修改

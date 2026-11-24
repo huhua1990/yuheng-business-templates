@@ -114,16 +114,16 @@
 </template>
 
 <script lang="ts" setup>
-import * as DeptApi from '@/api/system/dept'
-import * as UserApi from '@/api/system/user'
+import * as DeptApi from 'yuheng-ui/compat/api/system/dept'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
 import * as BusinessStatusApi from '@/api/crm/business/status'
-import { useUserStore } from '@/store/modules/user'
-import { beginOfDay, defaultShortcuts, endOfDay, formatDate } from '@/utils/formatTime'
-import { defaultProps, handleTree } from '@/utils/tree'
+import { useUserStore } from 'yuheng-ui/compat/store/modules/user'
+import { beginOfDay, defaultShortcuts, endOfDay, formatDate } from 'yuheng-ui/compat/utils/formatTime'
+import { defaultProps, handleTree } from 'yuheng-ui/compat/utils/tree'
 import FunnelBusiness from './components/FunnelBusiness.vue'
 import BusinessSummary from './components/BusinessSummary.vue'
 import BusinessInversionRateSummary from './components/BusinessInversionRateSummary.vue'
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 
 defineOptions({ name: 'CrmStatisticsFunnel' })
 

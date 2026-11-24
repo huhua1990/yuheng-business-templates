@@ -104,7 +104,7 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { useFmsStore } from '@/views/fms/store/fms'
 import { FMS_FORMULA_RULE, FMS_SUBJECT_STATUS } from '@/views/fms/utils/constants'
 import { formatMoney } from '@/views/fms/utils/format'
-import { treeToList } from '@/utils/tree'
+import { treeToList } from 'yuheng-ui/compat/utils/tree'
 
 defineOptions({ name: 'FmsReportFormulaForm' })
 

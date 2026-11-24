@@ -686,12 +686,12 @@ function buildSubmitData() {
   if (!visibleFields) {
     return formData.value
   }
-  const submitData: Partial<EmployeeApi.HrmEmployeeVO> = {}
-  Object.entries(formData.value).forEach(([name, value]) => {
-    if (visibleFields.has(name)) {
-      submitData[name] = value
+  const submitData: Partial<EmployeeApi.HrmEmployeeVO> = { ...formData.value }
+  for (const name of Object.keys(submitData) as (keyof EmployeeApi.HrmEmployeeVO)[]) {
+    if (!visibleFields.has(name)) {
+      delete submitData[name]
     }
-  })
+  }
   if (formType.value === 'confirm' || formType.value === 'rehire') {
     submitData.id = formData.value.id
   } else if (formType.value === 'candidate') {

@@ -36,7 +36,7 @@ export const ProcessExpressionApi = {
   },
 
   // 导出BPM 流程表达式 Excel
-  exportProcessExpression: async (params) => {
+  exportProcessExpression: async (params: Record<string, unknown>) => {
     return await request.download({ url: `/bpm/process-expression/export-excel`, params })
   }
 }

@@ -2,7 +2,11 @@
 
 本目录提供财务业务源码和独立 Liquibase 数据库迁移。复制模板后，消费项目自行维护代码和迁移；模板不会作为运行时依赖被引入，也不提供后续自动同步。
 
+消费端需按 `docs/template-fms-mapping.example.json` 声明的依赖接入 Core BOM 管理的 Aviator，以及由 `yuheng-ui` 提供版本基线的 `dayjs`。FMS DTO 和实体使用链式 Lombok setter；独立消费工程应将 Core 的 `lombok.config` 规则纳入业务源码根目录，至少保留 `lombok.accessors.chain=true`。用户选择性消费模板时，还需在业务工程加入 FMS Liquibase changelog 并注册 FMS 前端动态路由；映射文件记录了这些接线要求。
+
 账套初始化读取 `resources/fms/` 下三个预置 JSON。复制源码时应将 `resources/` 的内容放入消费模块的 `src/main/resources/`，并确保构建后可通过 classpath 读取；预置内容由服务在初始化账套时使用，不会由 Liquibase 自动插入。
+
+**P2 消费验证阻塞（2026-11-24）：** 当前模板及上游 `ruoyi-vue-pro` 工作树没有 `fms_subject_template` 的标准科目数据。`FmsSubjectServiceImpl.initializeDefaultSubjects` 在查询结果为空时直接返回，但后续结账模板初始化需要这些科目；例如 `daily-travel-reimbursement` 引用 `560107`。因此，Liquibase 仅建表后，账套创建可用，账套初始化会失败并回滚。不可把某一条临时科目或消费端验证夹具当作完整标准科目初始化数据。取得有来源依据、可说明授权的科目模板数据后，应把独立数据脚本随 FMS 模板维护，并验证编码规则转换与全部预置结账模板；在此之前 FMS 模板保持待验证状态。
 
 ## 数据库迁移
 

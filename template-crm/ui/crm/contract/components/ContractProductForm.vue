@@ -95,8 +95,8 @@
 </template>
 <script setup lang="ts">
 import * as ProductApi from '@/api/crm/product'
-import { erpPriceInputFormatter, erpPriceMultiply } from '@/utils'
-import { DICT_TYPE } from '@/utils/dict'
+import { erpPriceInputFormatter, erpPriceMultiply } from 'yuheng-ui/compat/utils'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 
 type ContractProduct = {
   id?: number

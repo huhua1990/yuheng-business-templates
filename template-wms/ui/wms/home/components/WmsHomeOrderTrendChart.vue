@@ -26,8 +26,8 @@
 <script lang="ts" setup>
 import type { EChartsOption } from 'echarts'
 import { WmsHomeStatisticsApi, type WmsHomeOrderTrendVO } from '@/api/wms/home'
-import { DICT_TYPE, getDictLabel } from '@/utils/dict'
-import { formatDate } from '@/utils/formatTime'
+import { DICT_TYPE, getDictLabel } from 'yuheng-ui/compat/utils/dict'
+import { formatDate } from 'yuheng-ui/compat/utils/formatTime'
 import { OrderTypeEnum } from '@/views/wms/utils/constants'
 
 defineOptions({ name: 'WmsHomeOrderTrendChart' })

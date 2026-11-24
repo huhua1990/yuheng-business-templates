@@ -240,7 +240,18 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Recorded baseline state: {args.record_state.resolve()}")
             return 0
         report = classify(template_root, consumer_root, mapping, state)
-        print(json.dumps({"module": mapping["module"], "report": report}, ensure_ascii=False, indent=2))
+        print(
+            json.dumps(
+                {
+                    "module": mapping["module"],
+                    "consumerDependencies": mapping.get("consumerDependencies", {}),
+                    "consumerIntegration": mapping.get("consumerIntegration", {}),
+                    "report": report,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
         if not args.apply:
             print("Preview only; consumer files were not modified.")
             return 0

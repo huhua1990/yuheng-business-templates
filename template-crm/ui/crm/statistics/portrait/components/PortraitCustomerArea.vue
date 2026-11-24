@@ -17,14 +17,35 @@
   </el-card>
 </template>
 <script lang="ts" setup>
-import { EChartsOption } from 'echarts'
 import china from '@/assets/map/json/china.json'
-import echarts from '@/plugins/echarts'
+import echarts from 'yuheng-ui/compat/plugins/echarts'
 import {
   CrmStatisticCustomerAreaRespVO,
   StatisticsPortraitApi
 } from '@/api/crm/statistics/portrait'
-import { areaReplace } from '@/utils'
+import { areaReplace } from 'yuheng-ui/compat/utils'
+
+type CustomerAreaChartOption = {
+  title: { text: string; left: string }
+  tooltip: { trigger: string; showDelay: number; transitionDuration: number }
+  visualMap: {
+    text: string[]
+    realtime: boolean
+    calculable: boolean
+    top: string
+    inRange: { color: string[] }
+    min?: number
+    max?: number
+  }
+  series: Array<{
+    name: string
+    type: string
+    map: string
+    roam: boolean
+    selectedMode: boolean
+    data: Array<Record<string, unknown>>
+  }>
+}
 
 defineOptions({ name: 'PortraitCustomerArea' })
 const props = defineProps<{ queryParams: any }>() // 搜索参数
@@ -36,7 +57,7 @@ const loading = ref(false) // 加载中
 const areaStatisticsList = ref<CrmStatisticCustomerAreaRespVO[]>([]) // 列表的数据
 
 /** 地图配置（全部客户） */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive<CustomerAreaChartOption>({
   title: {
     text: '全部客户',
     left: 'center'
@@ -65,10 +86,10 @@ const echartsOption = reactive<EChartsOption>({
       data: []
     }
   ]
-}) as EChartsOption
+})
 
 /** 地图配置（成交客户） */
-const echartsOption2 = reactive<EChartsOption>({
+const echartsOption2 = reactive<CustomerAreaChartOption>({
   title: {
     text: '成交客户',
     left: 'center'
@@ -97,7 +118,7 @@ const echartsOption2 = reactive<EChartsOption>({
       data: []
     }
   ]
-}) as EChartsOption
+})
 
 /** 获取统计数据 */
 const loadData = async () => {

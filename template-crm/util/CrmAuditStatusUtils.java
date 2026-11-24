@@ -1,7 +1,7 @@
 package com.yuheng.template.crm.util;
 
 import cn.hutool.core.lang.Assert;
-import cn.iocoder.yudao.module.bpm.enums.task.BpmTaskStatusEnum;
+import com.yuheng.template.bpm.enums.task.BpmTaskStatusEnum;
 import com.yuheng.template.crm.enums.common.CrmAuditStatusEnum;
 
 /**

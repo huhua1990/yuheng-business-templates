@@ -41,7 +41,7 @@ export const getForm = async (id: number) => {
 }
 
 // 获得工作流的表单定义分页
-export const getFormPage = async (params) => {
+export const getFormPage = async (params: PageParam & { name?: string; status?: number }) => {
   return await request.get({
     url: '/bpm/form/page',
     params

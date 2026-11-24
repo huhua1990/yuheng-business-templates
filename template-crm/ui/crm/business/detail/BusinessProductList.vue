@@ -57,8 +57,8 @@
 </template>
 <script setup lang="ts">
 import * as BusinessApi from '@/api/crm/business'
-import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
-import { DICT_TYPE } from '@/utils/dict'
+import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 
 const { business } = defineProps<{
   business: BusinessApi.BusinessVO

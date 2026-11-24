@@ -104,9 +104,8 @@ import {
   CrmStatisticsBusinessSummaryByDateRespVO,
   StatisticFunnelApi
 } from '@/api/crm/statistics/funnel'
-import { EChartsOption } from 'echarts'
-import { erpPriceTableColumnFormatter } from '@/utils'
-import { dateFormatter } from '@/utils/formatTime'
+import { erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
 
 defineOptions({ name: 'BusinessSummary' })
 
@@ -125,7 +124,7 @@ const syncQueryParams = () => {
 }
 
 /** 柱状图配置：纵向 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   grid: {
     left: 30,
     right: 30, // 让 X 轴右侧显示完整
@@ -189,7 +188,7 @@ const echartsOption = reactive<EChartsOption>({
     name: '日期',
     data: []
   }
-}) as EChartsOption
+})
 
 /** 获取数据并填充图表 */
 const fetchAndFill = async () => {

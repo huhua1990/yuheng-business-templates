@@ -1,0 +1,90 @@
+{
+  "module": "bpm",
+  "consumerDependencies": {
+    "mavenBoms": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-dependencies",
+        "versionSource": "same yuheng-core release manifest as yuheng-server",
+        "reason": "Import this BOM in the consumer root dependencyManagement to resolve Core-managed Flowable versions. The yuheng-server dependency alone does not expose the BOM to consumer dependency management."
+      }
+    ],
+    "maven": [
+      {
+        "groupId": "org.flowable",
+        "artifactId": "flowable-spring-boot-starter-process",
+        "versionSource": "yuheng-core BOM"
+      },
+      {
+        "groupId": "org.flowable",
+        "artifactId": "flowable-bpmn-layout",
+        "versionSource": "yuheng-core BOM",
+        "reason": "BPM simple model conversion uses BpmnAutoLayout."
+      }
+    ],
+    "reason": "Optional BPM consumers need the Flowable engine; Core manages its version without adding it to every consumer."
+  },
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/bpm/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const bpmViewComponents = import.meta.glob('../views/bpm/**/*.{vue,tsx}')",
+      "registration": "...bpmViewComponents"
+    }
+  },
+  "replacements": [
+    [
+      "com.yuheng.template.bpm",
+      "com.yuheng.demo.module.bpm"
+    ]
+  ],
+  "mappings": [
+    {
+      "source": "template-bpm/api",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/bpm/api"
+    },
+    {
+      "source": "template-bpm/controller",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/bpm/controller"
+    },
+    {
+      "source": "template-bpm/convert",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/bpm/convert"
+    },
+    {
+      "source": "template-bpm/dal",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/bpm/dal"
+    },
+    {
+      "source": "template-bpm/enums",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/bpm/enums"
+    },
+    {
+      "source": "template-bpm/framework",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/bpm/framework"
+    },
+    {
+      "source": "template-bpm/service",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/bpm/service"
+    },
+    {
+      "source": "template-bpm/package-info.java",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/bpm"
+    },
+    {
+      "source": "template-bpm/db/changelog",
+      "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/bpm"
+    },
+    {
+      "source": "template-bpm/ui/api/bpm",
+      "target": "yuheng-demo-ui/src/api/bpm"
+    },
+    {
+      "source": "template-bpm/ui/bpm",
+      "target": "yuheng-demo-ui/src/views/bpm"
+    }
+  ]
+}

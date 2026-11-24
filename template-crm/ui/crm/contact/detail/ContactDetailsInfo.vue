@@ -57,8 +57,8 @@
 </template>
 <script setup lang="ts">
 import * as ContactApi from '@/api/crm/contact'
-import { DICT_TYPE } from '@/utils/dict'
-import { formatDate } from '@/utils/formatTime'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { formatDate } from 'yuheng-ui/compat/utils/formatTime'
 
 const { contact } = defineProps<{
   contact: ContactApi.ContactVO

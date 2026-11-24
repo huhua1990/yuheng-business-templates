@@ -175,7 +175,9 @@ function resetQuery() {
 
 /** 表格排序操作 */
 function handleSortChange(params: { prop: string; order: string | null }) {
-  queryParams.sortingFields = params.order ? [buildSortingField(params)] : []
+  queryParams.sortingFields = params.order
+    ? [buildSortingField({ prop: params.prop, order: params.order })]
+    : []
   handleQuery()
 }
 

@@ -86,10 +86,10 @@ import CustomerCountRank from './components/CustomerCountRank.vue'
 import ContactCountRank from './components/ContactCountRank.vue'
 import FollowCountRank from './components/FollowCountRank.vue'
 import FollowCustomerCountRank from './components/FollowCustomerCountRank.vue'
-import { defaultProps, handleTree } from '@/utils/tree'
-import * as DeptApi from '@/api/system/dept'
-import { beginOfDay, defaultShortcuts, endOfDay, formatDate } from '@/utils/formatTime'
-import { useUserStore } from '@/store/modules/user'
+import { defaultProps, handleTree } from 'yuheng-ui/compat/utils/tree'
+import * as DeptApi from 'yuheng-ui/compat/api/system/dept'
+import { beginOfDay, defaultShortcuts, endOfDay, formatDate } from 'yuheng-ui/compat/utils/formatTime'
+import { useUserStore } from 'yuheng-ui/compat/store/modules/user'
 
 defineOptions({ name: 'CrmStatisticsRank' })
 

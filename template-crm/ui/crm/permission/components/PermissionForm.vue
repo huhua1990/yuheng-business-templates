@@ -47,10 +47,10 @@
   </Dialog>
 </template>
 <script lang="ts" setup>
-import * as UserApi from '@/api/system/user'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
 import * as PermissionApi from '@/api/crm/permission'
 import { BizTypeEnum, PermissionLevelEnum } from '@/api/crm/permission'
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 
 defineOptions({ name: 'CrmPermissionForm' })
 

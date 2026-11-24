@@ -190,7 +190,7 @@
                   <el-dropdown
                     trigger="click"
                     class="flex items-center"
-                    @command="(command) => handleCommand(command, row)"
+                    @command="(command: unknown) => handleCommand(command, row)"
                   >
                     <el-button link type="primary">更多</el-button>
                     <template #dropdown>
@@ -432,7 +432,8 @@ function isOwner(row: NodeApi.OaFileNodeVO) {
 }
 
 /** 执行更多操作 */
-function handleCommand(command: string, row: NodeApi.OaFileNodeVO) {
+function handleCommand(command: unknown, row: NodeApi.OaFileNodeVO) {
+  if (typeof command !== 'string') return
   switch (command) {
     case 'favorite':
       handleFavorite(row)

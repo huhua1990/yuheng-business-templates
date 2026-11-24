@@ -1,7 +1,7 @@
 package com.yuheng.template.crm.service.receivable.listener;
 
-import cn.iocoder.yudao.module.bpm.api.event.BpmProcessInstanceStatusEvent;
-import cn.iocoder.yudao.module.bpm.api.event.BpmProcessInstanceStatusEventListener;
+import com.yuheng.template.bpm.api.event.BpmProcessInstanceStatusEvent;
+import com.yuheng.template.bpm.api.event.BpmProcessInstanceStatusEventListener;
 import com.yuheng.template.crm.service.receivable.CrmReceivableService;
 import com.yuheng.template.crm.service.receivable.CrmReceivableServiceImpl;
 import jakarta.annotation.Resource;

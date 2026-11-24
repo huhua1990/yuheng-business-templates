@@ -30,8 +30,8 @@
 </template>
 <script lang="ts" setup>
 import * as BusinessApi from '@/api/crm/business'
-import { formatDate } from '@/utils/formatTime'
-import { erpPriceInputFormatter } from '@/utils'
+import { formatDate } from 'yuheng-ui/compat/utils/formatTime'
+import { erpPriceInputFormatter } from 'yuheng-ui/compat/utils'
 
 const { business } = defineProps<{ business: BusinessApi.BusinessVO }>()
 </script>

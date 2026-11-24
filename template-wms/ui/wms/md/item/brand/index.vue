@@ -106,10 +106,10 @@
 </template>
 
 <script lang="ts" setup>
-import { dateFormatter } from '@/utils/formatTime'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
 import { ItemBrandApi, ItemBrandVO } from '@/api/wms/md/item/brand'
 import ItemBrandForm from './ItemBrandForm.vue'
-import download from '@/utils/download'
+import download from 'yuheng-ui/compat/utils/download'
 
 /** WMS 商品品牌管理 */
 defineOptions({ name: 'WmsItemBrand' })

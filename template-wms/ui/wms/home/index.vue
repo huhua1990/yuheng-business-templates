@@ -43,7 +43,7 @@
 </template>
 
 <script lang="ts" setup>
-import { formatDate } from '@/utils/formatTime'
+import { formatDate } from 'yuheng-ui/compat/utils/formatTime'
 import WarehouseSelect from '@/views/wms/md/warehouse/components/WarehouseSelect.vue'
 import WmsHomeInventoryCharts from './components/WmsHomeInventoryCharts.vue'
 import WmsHomeOrderSummaryCards from './components/WmsHomeOrderSummaryCards.vue'

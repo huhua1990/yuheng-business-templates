@@ -139,10 +139,10 @@
 import * as BusinessApi from '@/api/crm/business'
 import * as BusinessStatusApi from '@/api/crm/business/status'
 import * as CustomerApi from '@/api/crm/customer'
-import * as UserApi from '@/api/system/user'
-import { getCurrentUserId } from '@/utils/auth'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
+import { getCurrentUserId } from 'yuheng-ui/compat/utils/auth'
 import BusinessProductForm from './components/BusinessProductForm.vue'
-import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
+import { erpPriceMultiply, erpPriceInputFormatter } from 'yuheng-ui/compat/utils'
 
 type BusinessProduct = NonNullable<BusinessApi.BusinessVO['products']>[number]
 

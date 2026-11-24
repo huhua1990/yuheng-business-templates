@@ -59,8 +59,8 @@
 </template>
 <script lang="ts" setup>
 import * as CustomerApi from '@/api/crm/customer'
-import { DICT_TYPE } from '@/utils/dict'
-import { formatDate } from '@/utils/formatTime'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { formatDate } from 'yuheng-ui/compat/utils/formatTime'
 
 defineOptions({ name: 'CrmCustomerDetailsInfo' })
 const { customer } = defineProps<{

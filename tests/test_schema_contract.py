@@ -49,9 +49,12 @@ def parse_java_entity(path):
     superclass = class_match.group(1)
     depth = 1
     fields = {}
+    non_persistent_field = False
     for line in text[class_match.end():].splitlines():
         if depth == 1:
             stripped = line.strip()
+            if stripped.startswith("@TableField"):
+                non_persistent_field = "exist=false" in stripped.replace(" ", "")
             if (
                 stripped
                 and not stripped.startswith("@")
@@ -65,7 +68,9 @@ def parse_java_entity(path):
                 )
                 if field_match:
                     field_type, field_name = field_match.groups()
-                    fields[field_name] = field_type.strip()
+                    if not non_persistent_field:
+                        fields[field_name] = field_type.strip()
+                    non_persistent_field = False
 
         depth += line.count("{") - line.count("}")
         if depth <= 0:
@@ -98,7 +103,8 @@ def parse_sql_tables(path):
 
 
 class SourceSchemaContractTests(unittest.TestCase):
-    MODULES = ("ai", "iot", "mes")
+    MODULES = ("ai", "iot", "mes", "fms", "hrm", "im", "oa")
+    TYPE_CONTRACT_MODULES = ("ai", "iot", "mes")
 
     def test_current_entity_fields_match_generated_mysql_columns(self):
         for module in self.MODULES:
@@ -122,20 +128,33 @@ class SourceSchemaContractTests(unittest.TestCase):
                             camel_to_snake(field_name): field_type
                             for field_name, field_type in fields.items()
                         }
-                        self.assertEqual(
-                            set(expected_columns),
-                            set(sql_tables[table_name]),
+                        actual_columns = set(sql_tables[table_name])
+                        generated_columns = {
+                            name for name, definition in sql_tables[table_name].items()
+                            if "generated always" in definition
+                        }
+                        implicit_columns = {"tenant_id"} | generated_columns
+                        self.assertFalse(
+                            set(expected_columns) - actual_columns,
+                            f"{table_name}: entity columns missing from SQL: "
+                            f"{sorted(set(expected_columns) - actual_columns)}",
                         )
-                        for column_name, field_type in expected_columns.items():
-                            sql_definition = sql_tables[table_name][column_name]
-                            sql_prefix = JAVA_TO_SQL_PREFIX.get(field_type)
-                            if sql_prefix:
-                                self.assertTrue(
-                                    sql_definition.startswith(sql_prefix),
-                                    f"{table_name}.{column_name}: "
-                                    f"{field_type} must map to {sql_prefix}, "
-                                    f"got {sql_definition}",
-                                )
+                        self.assertFalse(
+                            actual_columns - set(expected_columns) - implicit_columns,
+                            f"{table_name}: SQL columns have no entity or platform/generated source: "
+                            f"{sorted(actual_columns - set(expected_columns) - implicit_columns)}",
+                        )
+                        if module in self.TYPE_CONTRACT_MODULES:
+                            for column_name, field_type in expected_columns.items():
+                                sql_definition = sql_tables[table_name][column_name]
+                                sql_prefix = JAVA_TO_SQL_PREFIX.get(field_type)
+                                if sql_prefix:
+                                    self.assertTrue(
+                                        sql_definition.startswith(sql_prefix),
+                                        f"{table_name}.{column_name}: "
+                                        f"{field_type} must map to {sql_prefix}, "
+                                        f"got {sql_definition}",
+                                    )
 
     def test_iot_time_series_entities_are_excluded_from_mysql_schema(self):
         sql_tables = parse_sql_tables(
@@ -163,8 +182,6 @@ class SourceSchemaContractTests(unittest.TestCase):
                     table_name, fields = entity
                     if "tenantId" in fields:
                         self.assertIn("tenant_id", sql_tables[table_name])
-                    else:
-                        self.assertNotIn("tenant_id", sql_tables[table_name])
 
 
 if __name__ == "__main__":

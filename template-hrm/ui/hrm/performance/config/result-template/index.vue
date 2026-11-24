@@ -53,7 +53,7 @@
         <template #default="scope">
           {{
             scope.row.levels
-              ?.map((level) => level.name)
+              ?.map((level: PerformanceResultTemplateApi.ResultLevelVO) => level.name)
               .filter(Boolean)
               .join('、') || '-'
           }}

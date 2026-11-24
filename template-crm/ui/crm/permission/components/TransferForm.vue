@@ -51,13 +51,13 @@
   </Dialog>
 </template>
 <script lang="ts" setup>
-import * as UserApi from '@/api/system/user'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
 import * as BusinessApi from '@/api/crm/business'
 import * as ClueApi from '@/api/crm/clue'
 import * as ContactApi from '@/api/crm/contact'
 import * as CustomerApi from '@/api/crm/customer'
 import * as ContractApi from '@/api/crm/contract'
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 import { BizTypeEnum, PermissionLevelEnum, TransferReqVO } from '@/api/crm/permission'
 
 defineOptions({ name: 'CrmTransferForm' })

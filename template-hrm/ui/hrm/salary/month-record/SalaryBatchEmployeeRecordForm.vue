@@ -28,7 +28,7 @@
             :min="0"
             :precision="2"
             class="!w-1/1"
-            @update:model-value="(value) => updateSalaryOptionValue(scope.row, option.code, value)"
+            @update:model-value="(value: number | null | undefined) => updateSalaryOptionValue(scope.row, option.code, value)"
           />
         </template>
       </el-table-column>

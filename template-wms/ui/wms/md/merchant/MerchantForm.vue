@@ -90,7 +90,7 @@
 </template>
 
 <script lang="ts" setup>
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 import { MerchantApi, MerchantVO } from '@/api/wms/md/merchant'
 import { generateWmsCode } from '@/views/wms/utils/constants'
 

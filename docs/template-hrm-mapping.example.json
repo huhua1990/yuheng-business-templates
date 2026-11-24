@@ -1,0 +1,116 @@
+{
+  "module": "hrm",
+  "consumerDependencies": {
+    "mavenBoms": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-dependencies",
+        "versionSource": "same yuheng-core release manifest as yuheng-server",
+        "reason": "Import this BOM in the consumer root dependencyManagement to resolve Core-managed Flowable versions. The yuheng-server dependency alone does not expose the BOM to consumer dependency management."
+      }
+    ],
+    "maven": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-dependencies",
+        "versionSource": "same yuheng-core release manifest as yuheng-server",
+        "usage": "import as the consumer root dependencyManagement BOM when the selected module has BOM-managed dependencies"
+      }
+    ],
+    "npm": [
+      {
+        "name": "@element-plus/icons-vue",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "HRM pages use Element Plus icon components directly."
+      },
+      {
+        "name": "@vueuse/core",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "HRM performance review pages use VueUse composables directly."
+      },
+      {
+        "name": "dayjs",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "HRM attendance, employment, payroll, and reporting pages format dates with dayjs."
+      },
+      {
+        "name": "tyme4ts",
+        "versionSource": "yudao-ui-admin-vue3/package.json (^1.4.6)",
+        "reason": "HRM calendar utilities convert Chinese calendar dates with tyme4ts."
+      }
+    ],
+    "yuhengUiSubpaths": [
+      "compat/api/system/dept",
+      "compat/api/system/operatelog",
+      "compat/api/system/user",
+      "compat/utils"
+    ],
+    "businessTemplates": [
+      {
+        "module": "bpm",
+        "requiredFor": ["attendance leave approval"],
+        "reason": "HRM leave creation, cancellation, and approval status depend on BPM business APIs and events. Initialize the BPM template and its Flowable dependencies when enabling leave approval."
+      }
+    ],
+    "reason": "HRM requires BPM only for leave approval; consumers that do not enable this HRM capability must explicitly isolate it before initialization."
+  },
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/hrm/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const hrmViewComponents = import.meta.glob('../views/hrm/**/*.{vue,tsx}')",
+      "registration": "...hrmViewComponents"
+    },
+    "disabledRoutesToRemove": [
+      {
+        "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+        "mapping": "/admin-api/hrm/**",
+        "handler": "hrm404"
+      }
+    ]
+  },
+  "replacements": [
+    ["com.yuheng.template.hrm", "com.yuheng.demo.module.hrm"],
+    ["com.yuheng.template.bpm", "com.yuheng.demo.module.bpm"],
+    ["cn.iocoder.yudao.module.bpm", "com.yuheng.demo.module.bpm"],
+    ["@/config/axios", "yuheng-ui/compat/config/axios"],
+    ["@/components/Map", "yuheng-ui/compat/components/Map"],
+    ["@/hooks/web/useMessage", "yuheng-ui/compat/hooks/web/useMessage"],
+    ["@/store/modules/tagsView", "yuheng-ui/compat/store/modules/tagsView"],
+    ["@/utils/auth", "yuheng-ui/compat/utils/auth"],
+    ["@/utils/constants", "yuheng-ui/compat/utils/constants"],
+    ["@/store/modules/dict", "yuheng-ui/compat/store/modules/dict"],
+    ["@/utils/dict", "yuheng-ui/compat/utils/dict"],
+    ["@/utils/download", "yuheng-ui/compat/utils/download"],
+    ["@/utils/file", "yuheng-ui/compat/utils/file"],
+    ["@/utils/filt", "yuheng-ui/compat/utils/filt"],
+    ["@/utils/formatTime", "yuheng-ui/compat/utils/formatTime"],
+    ["@/utils/permission", "yuheng-ui/compat/utils/permission"],
+    ["@/utils/tree", "yuheng-ui/compat/utils/tree"],
+    ["@/utils/url", "yuheng-ui/compat/utils/url"],
+    ["@/utils", "yuheng-ui/compat/utils"],
+    ["@/api/system/dept", "yuheng-ui/compat/api/system/dept"],
+    ["@/api/system/user", "yuheng-ui/compat/api/system/user"],
+    ["@/api/system/operatelog", "yuheng-ui/compat/api/system/operatelog"],
+    ["@/views/system/area/components/AreaSelect.vue", "yuheng-ui/compat/views/system/area/components/AreaSelect.vue"],
+    ["@/views/system/dept/components/DeptSelect.vue", "yuheng-ui/compat/views/system/dept/components/DeptSelect.vue"],
+    ["@/views/system/user/components/UserSelectV2.vue", "yuheng-ui/compat/views/system/user/components/UserSelectV2.vue"],
+    ["@/views/system/user/components/UserSelect.vue", "yuheng-ui/compat/views/system/user/components/UserSelect.vue"]
+  ],
+  "mappings": [
+    {"source": "template-hrm/controller", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/hrm/controller"},
+    {"source": "template-hrm/dal", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/hrm/dal"},
+    {"source": "template-hrm/enums", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/hrm/enums"},
+    {"source": "template-hrm/framework", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/hrm/framework"},
+    {"source": "template-hrm/job", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/hrm/job"},
+    {"source": "template-hrm/service", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/hrm/service"},
+    {"source": "template-hrm/util", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/hrm/util"},
+    {"source": "template-hrm/package-info.java", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/hrm"},
+    {"source": "template-hrm/db/changelog", "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/hrm"},
+    {"source": "template-hrm/ui/api/hrm", "target": "yuheng-demo-ui/src/api/hrm"},
+    {"source": "template-hrm/ui/hrm", "target": "yuheng-demo-ui/src/views/hrm"}
+  ]
+}

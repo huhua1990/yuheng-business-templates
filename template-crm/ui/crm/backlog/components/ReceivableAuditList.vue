@@ -132,11 +132,11 @@
 </template>
 
 <script setup lang="ts">
-import { DICT_TYPE } from '@/utils/dict'
-import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { dateFormatter, dateFormatter2 } from 'yuheng-ui/compat/utils/formatTime'
 import * as ReceivableApi from '@/api/crm/receivable'
 import { AUDIT_STATUS } from './common'
-import { erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'CrmReceivableAuditList' })
 

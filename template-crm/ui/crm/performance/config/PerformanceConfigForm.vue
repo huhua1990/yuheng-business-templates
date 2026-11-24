@@ -102,16 +102,16 @@
 </template>
 
 <script setup lang="ts">
-import * as DeptApi from '@/api/system/dept'
-import * as UserApi from '@/api/system/user'
+import * as DeptApi from 'yuheng-ui/compat/api/system/dept'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
 import {
   PerformanceConfigObjectTypeEnum,
   PerformanceConfigApi,
   CrmPerformanceConfigVO
 } from '@/api/crm/performance/config'
 import { BizTypeEnum } from '@/api/crm/permission'
-import { defaultProps, handleTree } from '@/utils/tree'
-import { erpPriceInputFormatter } from '@/utils'
+import { defaultProps, handleTree } from 'yuheng-ui/compat/utils/tree'
+import { erpPriceInputFormatter } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'CrmPerformanceConfigForm' })
 

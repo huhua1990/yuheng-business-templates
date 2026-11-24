@@ -74,10 +74,10 @@
 </template>
 
 <script setup lang="ts">
-import { dateFormatter } from '@/utils/formatTime'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
 import * as ProductCategoryApi from '@/api/crm/product/category'
 import ProductCategoryForm from './ProductCategoryForm.vue'
-import { handleTree } from '@/utils/tree'
+import { handleTree } from 'yuheng-ui/compat/utils/tree'
 
 defineOptions({ name: 'CrmProductCategory' })
 

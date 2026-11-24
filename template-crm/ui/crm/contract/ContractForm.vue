@@ -196,11 +196,11 @@
 <script lang="ts" setup>
 import * as CustomerApi from '@/api/crm/customer'
 import * as ContractApi from '@/api/crm/contract'
-import * as UserApi from '@/api/system/user'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
 import * as ContactApi from '@/api/crm/contact'
 import * as BusinessApi from '@/api/crm/business'
-import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
-import { getCurrentUserId } from '@/utils/auth'
+import { erpPriceMultiply, erpPriceInputFormatter } from 'yuheng-ui/compat/utils'
+import { getCurrentUserId } from 'yuheng-ui/compat/utils/auth'
 import ContractProductForm from '@/views/crm/contract/components/ContractProductForm.vue'
 
 type ContractProduct = NonNullable<ContractApi.ContractVO['products']>[number]
@@ -361,10 +361,10 @@ const handleBusinessChange = async (businessId?: number) => {
     return
   }
   const business = await BusinessApi.getBusiness(businessId)
-  business.products.forEach((item) => {
-    item.contractPrice = item.businessPrice
-  })
-  formData.value.products = business.products as unknown as ContractProduct[]
+  formData.value.products = (business.products || []).map((item: NonNullable<BusinessApi.BusinessVO['products']>[number]) => ({
+    ...item,
+    contractPrice: item.businessPrice
+  }))
 }
 
 /** 动态获取客户联系人 */

@@ -165,9 +165,9 @@
 </template>
 
 <script setup lang="ts">
-import { DICT_TYPE } from '@/utils/dict'
-import { dateFormatter } from '@/utils/formatTime'
-import download from '@/utils/download'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
+import download from 'yuheng-ui/compat/utils/download'
 import * as ClueApi from '@/api/crm/clue'
 import ClueForm from './ClueForm.vue'
 import { TabsPaneContext } from 'element-plus'

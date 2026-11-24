@@ -81,7 +81,7 @@
 <script lang="ts" setup>
 import * as ContactApi from '@/api/crm/contact'
 import ContactForm from '../ContactForm.vue'
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 
 const message = useMessage() // 消息弹窗
 const props = defineProps<{

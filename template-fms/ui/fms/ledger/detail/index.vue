@@ -84,7 +84,7 @@ import { FmsLedgerApi } from '@/api/fms/ledger'
 import type { FmsLedgerDetailVO, FmsLedgerListReqVO } from '@/api/fms/ledger/types'
 import * as FmsSubjectApi from '@/api/fms/config/subject'
 import type { FmsSubjectVO } from '@/api/fms/config/subject'
-import { handleTree, treeToList } from '@/utils/tree'
+import { handleTree, treeToList } from 'yuheng-ui/compat/utils/tree'
 import FmsLedgerSearchBar from '@/views/fms/ledger/components/FmsLedgerSearchBar.vue'
 import { useFmsStore } from '@/views/fms/store/fms'
 import { buildPeriodFilename, formatMoney } from '@/views/fms/utils/format'
@@ -138,7 +138,7 @@ async function loadSubjectTree() {
     endMonth: queryParams.endMonth
   })
   subjects.value = handleTree(subjectList)
-  const subjectIds = treeToList<FmsSubjectVO[]>(subjects.value).map((subject) => subject.id)
+  const subjectIds = treeToList<FmsSubjectVO>(subjects.value).map((subject) => subject.id)
   if (!queryParams.subjectId || !subjectIds.includes(queryParams.subjectId)) {
     queryParams.subjectId = subjectIds[0] || 0
   }

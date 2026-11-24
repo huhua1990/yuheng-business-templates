@@ -57,8 +57,8 @@
 </template>
 <script setup lang="ts">
 import * as ContractApi from '@/api/crm/contract'
-import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
-import { DICT_TYPE } from '@/utils/dict'
+import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 
 const { contract } = defineProps<{
   contract: ContractApi.ContractVO

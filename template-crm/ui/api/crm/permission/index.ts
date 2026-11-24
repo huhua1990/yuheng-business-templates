@@ -1,4 +1,4 @@
-import request from '@/config/axios'
+import request from 'yuheng-ui/compat/config/axios'
 
 export interface PermissionVO {
   id?: number // 数据权限编号
@@ -47,7 +47,7 @@ export enum PermissionLevelEnum {
 }
 
 // 获得数据权限列表（查询团队成员列表）
-export const getPermissionList = async (params) => {
+export const getPermissionList = async (params: Record<string, unknown>) => {
   return await request.get({ url: `/crm/permission/list`, params })
 }
 
@@ -57,7 +57,7 @@ export const createPermission = async (data: PermissionVO) => {
 }
 
 // 编辑数据权限（修改团队成员权限级别）
-export const updatePermission = async (data) => {
+export const updatePermission = async (data: PermissionVO) => {
   return await request.put({ url: `/crm/permission/update`, data })
 }
 

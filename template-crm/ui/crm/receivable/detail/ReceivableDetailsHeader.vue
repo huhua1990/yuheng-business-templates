@@ -36,8 +36,8 @@
 </template>
 <script lang="ts" setup>
 import * as ReceivableApi from '@/api/crm/receivable'
-import { formatDate } from '@/utils/formatTime'
-import { erpPriceInputFormatter } from '@/utils'
+import { formatDate } from 'yuheng-ui/compat/utils/formatTime'
+import { erpPriceInputFormatter } from 'yuheng-ui/compat/utils'
 
 const { receivable } = defineProps<{ receivable: ReceivableApi.ReceivableVO }>()
 </script>

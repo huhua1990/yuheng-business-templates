@@ -110,10 +110,10 @@
 </template>
 
 <script lang="ts" setup>
-import { dateFormatter } from '@/utils/formatTime'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
 import { WarehouseApi, WarehouseVO } from '@/api/wms/md/warehouse'
 import WarehouseForm from './WarehouseForm.vue'
-import download from '@/utils/download'
+import download from 'yuheng-ui/compat/utils/download'
 
 /** WMS 仓库管理 */
 defineOptions({ name: 'WmsWarehouse' })

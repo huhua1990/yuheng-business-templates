@@ -62,9 +62,9 @@
 </template>
 <script lang="ts" setup>
 import * as ContractApi from '@/api/crm/contract'
-import { formatDate } from '@/utils/formatTime'
-import { DICT_TYPE } from '@/utils/dict'
-import { erpPriceInputFormatter } from '@/utils'
+import { formatDate } from 'yuheng-ui/compat/utils/formatTime'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { erpPriceInputFormatter } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'ContractDetailsInfo' })
 defineProps<{

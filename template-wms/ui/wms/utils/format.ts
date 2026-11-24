@@ -2,7 +2,7 @@
  * WMS 展示格式化和表单配置
  */
 
-import { isNullOrUnDef } from '@/utils/is'
+import { isNullOrUnDef } from 'yuheng-ui/compat/utils/is'
 
 type DecimalValue = number | string | null | undefined
 

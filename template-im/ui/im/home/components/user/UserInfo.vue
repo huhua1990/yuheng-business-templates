@@ -180,14 +180,14 @@
 
 <script lang="ts" setup>
 import { computed, h, nextTick, ref, watch } from 'vue'
-import { ElCheckbox, ElMessageBox, type InputInstance } from 'element-plus'
+import { ElCheckbox, ElMessageBox, type CheckboxValueType, type InputInstance } from 'element-plus'
 import Icon from '@/components/Icon/src/Icon.vue'
 import { useMessage } from '@/hooks/web/useMessage'
 
 import UserAvatar from './UserAvatar.vue'
 import FriendAddDialog from '../friend/FriendAddDialog.vue'
 import RecommendCardDialog from './RecommendCardDialog.vue'
-import { getSimpleUser, type UserVO } from '@/api/system/user'
+import { getSimpleUser } from '@/api/system/user'
 import { useFriendStore } from '../../store/friendStore'
 import { ImFriendAddSource } from '../../../utils/constants'
 import { toUserCardTarget } from '../../../utils/message'
@@ -361,14 +361,14 @@ function handleAddFriend() {
   if (!props.user?.id) {
     return
   }
-  const presetUser: UserVO = {
+  const presetUser: User = {
     id: props.user.id,
     nickname: props.user.nickname,
     avatar: props.user.avatar,
     sex: props.user.sex,
     deptId: props.user.deptId,
     deptName: props.user.deptName
-  } as UserVO
+  }
   friendAddDialogRef.value?.open({
     presetUser,
     addSource: props.addSource,
@@ -418,8 +418,8 @@ async function handleDeleteFriend() {
             ElCheckbox,
             {
               modelValue: clearConversation.value,
-              'onUpdate:modelValue': (value: boolean) => {
-                clearConversation.value = value
+              'onUpdate:modelValue': (value: CheckboxValueType) => {
+                clearConversation.value = value === true
               }
             },
             () => '同时清空聊天记录'

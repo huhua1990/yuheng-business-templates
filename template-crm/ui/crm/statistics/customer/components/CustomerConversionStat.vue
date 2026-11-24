@@ -68,10 +68,9 @@ import {
   StatisticsCustomerApi,
   CrmStatisticsCustomerSummaryByDateRespVO
 } from '@/api/crm/statistics/customer'
-import { EChartsOption } from 'echarts'
-import { dateFormatter } from '@/utils/formatTime'
-import { erpPriceTableColumnFormatter } from '@/utils'
-import { DICT_TYPE } from '@/utils/dict'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
+import { erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 
 defineOptions({ name: 'CustomerConversionStat' })
 
@@ -81,7 +80,7 @@ const loading = ref(false) // 加载中
 const list = ref<CrmStatisticsCustomerSummaryByDateRespVO[]>([]) // 列表的数据
 
 /** 柱状图配置：纵向 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   grid: {
     left: 20,
     right: 40, // 让 X 轴右侧显示完整
@@ -122,7 +121,7 @@ const echartsOption = reactive<EChartsOption>({
     name: '日期',
     data: []
   }
-}) as EChartsOption
+})
 
 /** 获取数据并填充图表 */
 const fetchAndFill = async () => {

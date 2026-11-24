@@ -1,0 +1,36 @@
+{
+  "module": "wms",
+  "consumerDependencies": {
+    "npm": [
+      { "name": "qrcode", "version": "^1.5.4" },
+      { "name": "@types/qrcode", "version": "^1.5.6" },
+      { "name": "jsbarcode", "version": "^3.11.6" },
+      { "name": "@types/jsbarcode", "version": "^3.11.4" }
+    ],
+    "reason": "WMS document printing directly imports qrcode for QR codes and jsbarcode for one-dimensional barcodes. Consumers must declare both direct dependencies."
+  },
+  "consumerIntegration": {
+    "disabledRoutesToRemove": [
+      {
+        "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+        "mapping": "/admin-api/wms/**",
+        "handler": "wms404"
+      }
+    ]
+  },
+  "replacements": [
+    ["com.yuheng.template.wms", "com.yuheng.demo.module.wms"],
+    ["@/config/axios", "yuheng-ui/compat/config/axios"]
+  ],
+  "mappings": [
+    { "source": "template-wms/controller", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/wms/controller" },
+    { "source": "template-wms/dal", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/wms/dal" },
+    { "source": "template-wms/enums", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/wms/enums" },
+    { "source": "template-wms/framework", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/wms/framework" },
+    { "source": "template-wms/service", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/wms/service" },
+    { "source": "template-wms/package-info.java", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/wms" },
+    { "source": "template-wms/db/changelog", "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/wms" },
+    { "source": "template-wms/ui/api/wms", "target": "yuheng-demo-ui/src/api/wms" },
+    { "source": "template-wms/ui/wms", "target": "yuheng-demo-ui/src/views/wms" }
+  ]
+}

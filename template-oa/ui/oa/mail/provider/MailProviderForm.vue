@@ -22,7 +22,7 @@
         <el-form-item label="连接加密">
           <el-radio-group
             :model-value="formData[protocol.key].sslEnable"
-            @change="(value) => handleSecurityChange(protocol.key, Boolean(value))"
+            @change="(value: boolean | string | number) => handleSecurityChange(protocol.key, Boolean(value))"
           >
             <el-radio :value="true">SSL</el-radio>
             <el-radio :value="false">STARTTLS</el-radio>

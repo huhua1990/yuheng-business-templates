@@ -14,12 +14,11 @@ export interface ImChannelMessageRespVO {
 // 拉取当前用户应收的频道消息（离线增量）；按 minId 游标分页
 export const pullChannelMessageList = (
   params: { minId: number; size?: number },
-  signal?: AbortSignal
+  _signal?: AbortSignal
 ) => {
   return request.get<ImChannelMessageRespVO[]>({
     url: '/im/channel/message/pull',
-    params,
-    signal
+    params
   })
 }
 

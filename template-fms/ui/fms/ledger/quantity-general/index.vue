@@ -93,7 +93,7 @@ import download from '@/utils/download'
 import { formatDate } from '@/utils/formatTime'
 import { FmsLedgerApi } from '@/api/fms/ledger'
 import type { FmsLedgerListReqVO, FmsSubjectBalanceVO } from '@/api/fms/ledger/types'
-import { treeToList } from '@/utils/tree'
+import { treeToList } from 'yuheng-ui/compat/utils/tree'
 import FmsLedgerSearchBar from '@/views/fms/ledger/components/FmsLedgerSearchBar.vue'
 import { useFmsStore } from '@/views/fms/store/fms'
 import { FMS_SUBJECT_LEVEL_MAX, FMS_SUBJECT_LEVEL_MIN } from '@/views/fms/utils/constants'
@@ -136,7 +136,7 @@ async function getList() {
   if (!accountSetId.value) return
   loading.value = true
   try {
-    list.value = treeToList<FmsSubjectBalanceVO[]>(
+    list.value = treeToList<FmsSubjectBalanceVO>(
       await FmsLedgerApi.getQuantityGeneralList(queryParams)
     )
   } finally {

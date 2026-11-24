@@ -43,7 +43,7 @@ export const WarehouseApi = {
   },
 
   // 导出仓库
-  exportWarehouse: async (params) => {
+  exportWarehouse: async (params: any) => {
     return await request.download({ url: '/wms/warehouse/export-excel', params })
   }
 }

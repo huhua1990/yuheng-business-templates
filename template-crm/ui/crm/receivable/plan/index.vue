@@ -210,13 +210,13 @@
 </template>
 
 <script lang="ts" setup>
-import { DICT_TYPE } from '@/utils/dict'
-import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
-import download from '@/utils/download'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { dateFormatter, dateFormatter2 } from 'yuheng-ui/compat/utils/formatTime'
+import download from 'yuheng-ui/compat/utils/download'
 import * as ReceivablePlanApi from '@/api/crm/receivable/plan'
 import ReceivablePlanForm from './ReceivablePlanForm.vue'
 import * as CustomerApi from '@/api/crm/customer'
-import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 import { TabsPaneContext } from 'element-plus'
 import ReceivableForm from '@/views/crm/receivable/ReceivableForm.vue'
 

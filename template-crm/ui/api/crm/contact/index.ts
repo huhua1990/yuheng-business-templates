@@ -1,4 +1,4 @@
-import request from '@/config/axios'
+import request from 'yuheng-ui/compat/config/axios'
 import { TransferReqVO } from '@/api/crm/permission'
 
 export interface ContactVO {
@@ -43,7 +43,7 @@ export interface ContactBusiness2ReqVO {
 }
 
 // 查询 CRM 联系人列表
-export const getContactPage = async (params) => {
+export const getContactPage = async (params: Record<string, unknown>) => {
   return await request.get({ url: `/crm/contact/page`, params })
 }
 
@@ -78,7 +78,7 @@ export const deleteContact = async (id: number) => {
 }
 
 // 导出 CRM 联系人 Excel
-export const exportContact = async (params) => {
+export const exportContact = async (params: Record<string, unknown>) => {
   return await request.download({ url: `/crm/contact/export-excel`, params })
 }
 

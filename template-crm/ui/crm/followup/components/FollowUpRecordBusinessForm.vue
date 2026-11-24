@@ -19,7 +19,7 @@
 </template>
 
 <script lang="ts" setup>
-import { erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 
 type FollowUpBusiness = {
   id: number

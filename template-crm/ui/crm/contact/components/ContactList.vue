@@ -71,7 +71,7 @@
 <script lang="ts" setup>
 import * as ContactApi from '@/api/crm/contact'
 import ContactForm from './../ContactForm.vue'
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 import { BizTypeEnum } from '@/api/crm/permission'
 import ContactListModal from './ContactListModal.vue'
 

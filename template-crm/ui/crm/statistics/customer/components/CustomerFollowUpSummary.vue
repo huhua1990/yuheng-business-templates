@@ -28,9 +28,7 @@ import {
   CrmStatisticsFollowUpSummaryByDateRespVO,
   CrmStatisticsFollowUpSummaryByUserRespVO
 } from '@/api/crm/statistics/customer'
-import Echart from '@/components/Echart/src/Echart.vue'
-import { EChartsOption } from 'echarts'
-
+import Echart from 'yuheng-ui/compat/components/Echart/src/Echart.vue'
 defineOptions({ name: 'CustomerFollowupSummary' })
 
 const props = defineProps<{ queryParams: any }>() // 搜索参数
@@ -39,7 +37,7 @@ const loading = ref(false) // 加载中
 const list = ref<CrmStatisticsFollowUpSummaryByUserRespVO[]>([]) // 列表的数据
 
 /** 柱状图配置：纵向 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   grid: {
     left: 20,
     right: 30, // 让 X 轴右侧显示完整
@@ -106,7 +104,7 @@ const echartsOption = reactive<EChartsOption>({
     },
     data: []
   }
-}) as EChartsOption
+})
 
 /** 获取数据并填充图表 */
 const fetchAndFill = async () => {

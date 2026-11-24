@@ -27,8 +27,6 @@ import {
   StatisticsCustomerApi,
   CrmStatisticsCustomerDealCycleByAreaRespVO
 } from '@/api/crm/statistics/customer'
-import { EChartsOption } from 'echarts'
-
 defineOptions({ name: 'CustomerDealCycleByArea' })
 
 const props = defineProps<{ queryParams: any }>() // 搜索参数
@@ -37,7 +35,7 @@ const loading = ref(false) // 加载中
 const list = ref<CrmStatisticsCustomerDealCycleByAreaRespVO[]>([]) // 列表的数据
 
 /** 柱状图配置：纵向 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   grid: {
     left: 20,
     right: 40, // 让 X 轴右侧显示完整
@@ -101,7 +99,7 @@ const echartsOption = reactive<EChartsOption>({
     name: '区域',
     data: []
   }
-}) as EChartsOption
+})
 
 /** 获取数据并填充图表 */
 const fetchAndFill = async () => {

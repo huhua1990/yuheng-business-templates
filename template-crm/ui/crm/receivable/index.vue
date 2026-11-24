@@ -205,14 +205,14 @@
   <ReceivableForm ref="formRef" @success="getList" />
 </template>
 <script lang="ts" setup>
-import { DICT_TYPE } from '@/utils/dict'
-import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
-import download from '@/utils/download'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { dateFormatter, dateFormatter2 } from 'yuheng-ui/compat/utils/formatTime'
+import download from 'yuheng-ui/compat/utils/download'
 import * as ReceivableApi from '@/api/crm/receivable'
 import ReceivableForm from './ReceivableForm.vue'
 import * as CustomerApi from '@/api/crm/customer'
 import { TabsPaneContext } from 'element-plus'
-import { erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'Receivable' })
 

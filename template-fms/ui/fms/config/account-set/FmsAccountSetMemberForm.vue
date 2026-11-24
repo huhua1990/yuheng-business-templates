@@ -108,11 +108,11 @@
 <script lang="ts" setup>
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { CommonStatusEnum } from '@/utils/constants'
-import type { UserVO } from '@/api/system/user'
 import type { FmsAccountSetVO } from '@/api/fms/config/account-set'
 import { FmsAccountUserApi } from '@/api/fms/config/account-user'
 import type { FmsAccountUserVO } from '@/api/fms/config/account-user'
 import UserSelectV2 from '@/views/system/user/components/UserSelectV2.vue'
+import type * as UserApi from 'yuheng-ui/compat/api/system/user'
 import type { FormInstance, FormRules } from 'element-plus'
 
 defineOptions({ name: 'FmsAccountSetMemberForm' })
@@ -179,7 +179,7 @@ const addFormRules = reactive<FormRules>({
   level: [{ required: true, message: '请选择权限级别', trigger: 'change' }]
 })
 const addFormRef = ref<FormInstance>() // 添加成员表单 Ref
-const addUserList = ref<UserVO[]>([]) // 待添加的用户列表
+const addUserList = ref<UserApi.UserVO[]>([]) // 待添加的用户列表
 const memberUserIds = computed(() => memberList.value.map((member) => member.userId)) // 已授权用户编号
 
 /** 打开添加成员弹窗 */
@@ -189,7 +189,7 @@ function openAddForm() {
 }
 
 /** 记录用户选择器返回的用户信息 */
-function handleAddUserChange(users: UserVO | UserVO[] | undefined) {
+function handleAddUserChange(users: UserApi.UserVO | UserApi.UserVO[] | undefined) {
   addUserList.value = Array.isArray(users) ? users : users ? [users] : []
 }
 
@@ -199,16 +199,19 @@ async function submitAddForm() {
   if (!addFormRef.value) return
   const valid = await addFormRef.value.validate()
   if (!valid) return
+  const level = addFormData.value.level
+  if (level === undefined) return
   // 添加成员
   addUserList.value.forEach((user) => {
+    if (user.id === undefined) return
     memberList.value.push({
       userId: user.id,
       nickname: user.nickname,
-      deptName: user.deptName,
+      deptName: user.deptName ?? '',
       status: CommonStatusEnum.ENABLE,
       defaultStatus: false,
       founder: false,
-      level: addFormData.value.level!
+      level
     })
   })
   addDialogVisible.value = false

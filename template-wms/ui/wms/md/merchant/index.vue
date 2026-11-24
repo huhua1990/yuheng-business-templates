@@ -127,10 +127,10 @@
 </template>
 
 <script lang="ts" setup>
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 import { MerchantApi, MerchantVO } from '@/api/wms/md/merchant'
 import MerchantForm from './MerchantForm.vue'
-import download from '@/utils/download'
+import download from 'yuheng-ui/compat/utils/download'
 
 /** WMS 往来企业 */
 defineOptions({ name: 'WmsMerchant' })

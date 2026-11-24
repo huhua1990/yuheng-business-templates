@@ -172,11 +172,11 @@
 </template>
 
 <script setup lang="ts" name="CheckContract">
-import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
+import { dateFormatter, dateFormatter2 } from 'yuheng-ui/compat/utils/formatTime'
 import * as ContractApi from '@/api/crm/contract'
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 import { AUDIT_STATUS } from './common'
-import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数

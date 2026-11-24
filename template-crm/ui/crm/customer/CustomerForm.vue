@@ -145,12 +145,12 @@
   </Dialog>
 </template>
 <script lang="ts" setup>
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 import * as CustomerApi from '@/api/crm/customer'
-import * as AreaApi from '@/api/system/area'
-import { defaultProps } from '@/utils/tree'
-import * as UserApi from '@/api/system/user'
-import { getCurrentUserId } from '@/utils/auth'
+import * as AreaApi from 'yuheng-ui/compat/api/system/area'
+import { defaultProps } from 'yuheng-ui/compat/utils/tree'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
+import { getCurrentUserId } from 'yuheng-ui/compat/utils/auth'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗

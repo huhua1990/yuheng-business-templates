@@ -41,7 +41,7 @@ export const ItemBrandApi = {
   },
 
   // 导出商品品牌
-  exportItemBrand: async (params) => {
+  exportItemBrand: async (params: any) => {
     return await request.download({ url: '/wms/item-brand/export-excel', params })
   }
 }

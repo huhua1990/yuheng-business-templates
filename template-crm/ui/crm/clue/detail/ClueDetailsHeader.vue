@@ -31,9 +31,9 @@
   </ContentWrap>
 </template>
 <script lang="ts" setup>
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 import * as ClueApi from '@/api/crm/clue'
-import { formatDate } from '@/utils/formatTime'
+import { formatDate } from 'yuheng-ui/compat/utils/formatTime'
 
 defineOptions({ name: 'CrmClueDetailsHeader' })
 defineProps<{

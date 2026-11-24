@@ -70,9 +70,9 @@
 import * as ReceivablePlanApi from '@/api/crm/receivable/plan'
 import * as ReceivableApi from '@/api/crm/receivable'
 import ReceivableForm from './../ReceivableForm.vue'
-import { dateFormatter2 } from '@/utils/formatTime'
-import { DICT_TYPE } from '@/utils/dict'
-import { erpPriceTableColumnFormatter } from '@/utils'
+import { dateFormatter2 } from 'yuheng-ui/compat/utils/formatTime'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'CrmReceivableList' })
 const props = defineProps<{

@@ -182,7 +182,7 @@
     >
       <el-table-column
         v-if="fmsStore.isAccountSetWritable"
-        :selectable="(row) => !row.closingGenerated"
+        :selectable="(row: FmsVoucherVO) => !row.closingGenerated"
         type="selection"
         width="46"
       />
@@ -353,7 +353,7 @@ import type { FmsVoucherPageReqVO, FmsVoucherVO } from '@/api/fms/voucher'
 import { useFmsStore } from '@/views/fms/store/fms'
 import download from '@/utils/download'
 import { checkPermi } from '@/utils/permission'
-import { dateFormatter2, getMonthRange } from '@/utils/formatTime'
+import { dateFormatter2, getMonthRange } from 'yuheng-ui/compat/utils/formatTime'
 import FmsSubjectSelect from '@/views/fms/config/subject/components/FmsSubjectSelect.vue'
 import FmsVoucherWordSelect from '@/views/fms/config/voucher-word/components/FmsVoucherWordSelect.vue'
 import FmsVoucherPrintForm from '../components/FmsVoucherPrintForm.vue'

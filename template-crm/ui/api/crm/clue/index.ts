@@ -1,4 +1,4 @@
-import request from '@/config/axios'
+import request from 'yuheng-ui/compat/config/axios'
 import { TransferReqVO } from '@/api/crm/permission'
 
 export interface ClueVO {
@@ -58,7 +58,7 @@ export const deleteClue = async (id: number) => {
 }
 
 // 导出线索 Excel
-export const exportClue = async (params) => {
+export const exportClue = async (params: Record<string, unknown>) => {
   return await request.download({ url: `/crm/clue/export-excel`, params })
 }
 

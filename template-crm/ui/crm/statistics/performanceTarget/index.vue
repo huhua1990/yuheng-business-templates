@@ -111,17 +111,16 @@
 </template>
 
 <script lang="ts" setup>
-import { EChartsOption } from 'echarts'
-import * as DeptApi from '@/api/system/dept'
-import * as UserApi from '@/api/system/user'
+import * as DeptApi from 'yuheng-ui/compat/api/system/dept'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
 import {
   CrmStatisticsPerformanceTargetRespVO,
   StatisticsPerformanceTargetApi
 } from '@/api/crm/statistics/performanceTarget'
 import { BizTypeEnum } from '@/api/crm/permission'
-import { useUserStore } from '@/store/modules/user'
-import { defaultProps, handleTree } from '@/utils/tree'
-import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
+import { useUserStore } from 'yuheng-ui/compat/store/modules/user'
+import { defaultProps, handleTree } from 'yuheng-ui/compat/utils/tree'
+import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'CrmStatisticsPerformanceTarget' })
 
@@ -152,7 +151,7 @@ const userListByDeptId = computed(() =>
 )
 
 /** 柱状图配置：纵向 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   grid: {
     left: 20,
     right: 40,
@@ -215,7 +214,7 @@ const echartsOption = reactive<EChartsOption>({
       data: []
     }
   ]
-}) as EChartsOption
+})
 
 /** 获取接口参数 */
 const getApiParams = () => ({

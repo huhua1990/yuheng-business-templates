@@ -162,7 +162,7 @@ async function open(type: string, id?: number) {
       const task = await TaskApi.getTask(id)
       formData.value = {
         ...task,
-        receiverUserIds: task.receivers?.map((receiver) => receiver.userId) || []
+        receiverUserIds: task.receivers?.map((receiver: TaskApi.OaTaskReceiverVO) => receiver.userId) || []
       }
     } finally {
       formLoading.value = false

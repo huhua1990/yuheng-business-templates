@@ -1,4 +1,4 @@
-import request from '@/config/axios'
+import request from 'yuheng-ui/compat/config/axios'
 import { TransferReqVO } from '@/api/crm/permission'
 
 export interface CustomerVO {
@@ -32,12 +32,12 @@ export interface CustomerVO {
 }
 
 // 查询客户列表
-export const getCustomerPage = async (params) => {
+export const getCustomerPage = async (params: Record<string, unknown>) => {
   return await request.get({ url: `/crm/customer/page`, params })
 }
 
 // 进入公海客户提醒的客户列表
-export const getPutPoolRemindCustomerPage = async (params) => {
+export const getPutPoolRemindCustomerPage = async (params: Record<string, unknown>) => {
   return await request.get({ url: `/crm/customer/put-pool-remind-page`, params })
 }
 
@@ -92,7 +92,7 @@ export const importCustomerTemplate = () => {
 }
 
 // 导入客户
-export const handleImport = async (formData) => {
+export const handleImport = async (formData: FormData) => {
   return await request.upload({ url: `/crm/customer/import`, data: formData })
 }
 

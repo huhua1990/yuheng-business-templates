@@ -86,7 +86,7 @@
         <template #default="scope">
           {{
             scope.row.receivers
-              ?.map((receiver) => receiver.userName)
+              ?.map((receiver: TaskApi.OaTaskReceiverVO) => receiver.userName)
               .filter(Boolean)
               .join('、') || '-'
           }}

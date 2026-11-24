@@ -72,7 +72,10 @@ const formRules: FormRules = {
 }
 
 /** 打开弹窗 */
-async function open(assessmentId: number) {
+async function open(assessmentId?: number) {
+  if (!assessmentId) {
+    return
+  }
   dialogVisible.value = true
   formLoading.value = true
   resetForm()

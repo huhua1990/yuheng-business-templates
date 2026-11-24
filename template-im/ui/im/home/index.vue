@@ -37,7 +37,6 @@ let activeImShellOwner: object | null = null
 import { onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 
-import { useAppStore } from '@/store/modules/app'
 import { useConversationStore } from './store/conversationStore'
 import { useMessageStore } from './store/messageStore'
 import { useFriendStore } from './store/friendStore'
@@ -66,7 +65,6 @@ defineOptions({ name: 'ImIndex' })
 const shellOwner = {} // 当前 IM 页面壳 owner；旧卸载回调不得停止后来重新挂载的壳
 activeImShellOwner = shellOwner
 const route = useRoute()
-const appStore = useAppStore()
 const conversationStore = useConversationStore()
 const messageStore = useMessageStore()
 const friendStore = useFriendStore()
@@ -284,7 +282,7 @@ watch(
   [() => conversationStore.getTotalUnreadCount, () => route.fullPath],
   ([count]) => {
     nextTick(() => {
-      const base = appStore.getTitle
+      const base = document.title.replace(/^(?:\(\d+(?:\+)?条未读\))+/, '')
       document.title = count > 0 ? `(${count > 99 ? '99+' : count}条未读)${base}` : base
     })
   },

@@ -80,11 +80,11 @@
 </template>
 
 <script lang="ts" setup>
-import * as DeptApi from '@/api/system/dept'
-import * as UserApi from '@/api/system/user'
-import { useUserStore } from '@/store/modules/user'
-import { beginOfDay, defaultShortcuts, endOfDay, formatDate } from '@/utils/formatTime'
-import { defaultProps, handleTree } from '@/utils/tree'
+import * as DeptApi from 'yuheng-ui/compat/api/system/dept'
+import * as UserApi from 'yuheng-ui/compat/api/system/user'
+import { useUserStore } from 'yuheng-ui/compat/store/modules/user'
+import { beginOfDay, defaultShortcuts, endOfDay, formatDate } from 'yuheng-ui/compat/utils/formatTime'
+import { defaultProps, handleTree } from 'yuheng-ui/compat/utils/tree'
 import PortraitCustomerArea from './components/PortraitCustomerArea.vue'
 import PortraitCustomerIndustry from './components/PortraitCustomerIndustry.vue'
 import PortraitCustomerSource from './components/PortraitCustomerSource.vue'

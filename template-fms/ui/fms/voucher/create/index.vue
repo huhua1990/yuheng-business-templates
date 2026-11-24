@@ -531,7 +531,8 @@ import {
 } from '@/views/fms/utils/format'
 import { formatDate } from '@/utils/formatTime'
 import { checkPermi } from '@/utils/permission'
-import { handleTree, treeToList } from '@/utils/tree'
+import { handleTree, treeToList } from 'yuheng-ui/compat/utils/tree'
+import { onDeactivated } from 'vue'
 import FmsVoucherTemplateSelect from '@/views/fms/config/voucher-template/components/FmsVoucherTemplateSelect.vue'
 import FmsDigestLibrary from '@/views/fms/config/digest/components/FmsDigestLibrary.vue'
 import FmsVoucherTemplateSaveForm from '@/views/fms/config/voucher-template/components/FmsVoucherTemplateSaveForm.vue'
@@ -588,7 +589,7 @@ const subjectFormRef = ref<InstanceType<typeof FmsSubjectForm>>() // 科目表�
 const auxiliaryItemFormRef = ref<InstanceType<typeof FmsAuxiliaryItemForm>>() // 辅助核算项目表单 Ref
 const creatingAuxiliaryTypeId = ref<number>() // 正在新增项目的辅助核算类别编号
 
-const flatSubjects = computed(() => treeToList<FmsSubjectVO[]>(subjects.value)) // 平铺会计科目列表
+const flatSubjects = computed(() => treeToList<FmsSubjectVO>(subjects.value)) // 平铺会计科目列表
 const leafSubjects = computed(() =>
   flatSubjects.value.filter(
     (subject) => !subject.children?.length && subject.status === FMS_SUBJECT_STATUS.ENABLED

@@ -166,13 +166,13 @@
 </template>
 
 <script lang="ts" setup>
-import download from '@/utils/download'
+import download from 'yuheng-ui/compat/utils/download'
 import { ItemApi, ItemVO } from '@/api/wms/md/item'
 import { ItemSkuVO } from '@/api/wms/md/item/sku'
 import ItemForm from './ItemForm.vue'
 import ItemCategoryTree from './category/components/ItemCategoryTree.vue'
 import ItemBrandSelect from './brand/components/ItemBrandSelect.vue'
-import { isNullOrUnDef } from '@/utils/is'
+import { isNullOrUnDef } from 'yuheng-ui/compat/utils/is'
 import { formatDimensionText, formatPrice, formatWeight } from '@/views/wms/utils/format'
 
 /** WMS 商品管理 */

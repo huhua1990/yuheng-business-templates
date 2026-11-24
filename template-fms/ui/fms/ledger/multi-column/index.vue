@@ -92,7 +92,7 @@ import type { FmsMultiColumnVO } from '@/api/fms/ledger'
 import type { FmsLedgerDetailVO, FmsLedgerListReqVO } from '@/api/fms/ledger/types'
 import * as FmsSubjectApi from '@/api/fms/config/subject'
 import type { FmsSubjectVO } from '@/api/fms/config/subject'
-import { handleTree, treeToList } from '@/utils/tree'
+import { handleTree, treeToList } from 'yuheng-ui/compat/utils/tree'
 import FmsLedgerSearchBar from '@/views/fms/ledger/components/FmsLedgerSearchBar.vue'
 import { useFmsStore } from '@/views/fms/store/fms'
 import { buildPeriodFilename, formatMoney } from '@/views/fms/utils/format'
@@ -139,7 +139,7 @@ async function init() {
     queryParams.startMonth = accountingMonth
     queryParams.endMonth = accountingMonth
   }
-  queryParams.subjectId = treeToList<FmsSubjectVO[]>(multiColumnSubjects.value)[0]?.id
+  queryParams.subjectId = treeToList<FmsSubjectVO>(multiColumnSubjects.value)[0]?.id
   await getList()
 }
 

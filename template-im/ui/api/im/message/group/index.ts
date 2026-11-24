@@ -41,9 +41,9 @@ export const sendGroupMessage = (data: ImGroupMessageSendReqVO) => {
 // 拉取群聊消息（增量）
 export const pullGroupMessageList = (
   params: { minId: number | string; size: number },
-  signal?: AbortSignal
+  _signal?: AbortSignal
 ) => {
-  return request.get<ImGroupMessageRespVO[]>({ url: '/im/message/group/pull', params, signal })
+  return request.get<ImGroupMessageRespVO[]>({ url: '/im/message/group/pull', params })
 }
 
 // 查询群聊历史消息

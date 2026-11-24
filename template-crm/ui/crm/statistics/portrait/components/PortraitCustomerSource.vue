@@ -37,10 +37,9 @@ import {
   CrmStatisticCustomerSourceRespVO,
   StatisticsPortraitApi
 } from '@/api/crm/statistics/portrait'
-import { EChartsOption } from 'echarts'
-import { DICT_TYPE, getDictLabel } from '@/utils/dict'
-import { isEmpty } from '@/utils/is'
-import { erpCalculatePercentage, getSumValue } from '@/utils'
+import { DICT_TYPE, getDictLabel } from 'yuheng-ui/compat/utils/dict'
+import { isEmpty } from 'yuheng-ui/compat/utils/is'
+import { erpCalculatePercentage, getSumValue } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'PortraitCustomerSource' })
 const props = defineProps<{ queryParams: any }>() // 搜索参数
@@ -49,7 +48,7 @@ const loading = ref(false) // 加载中
 const list = ref<CrmStatisticCustomerSourceRespVO[]>([]) // 列表的数据
 
 /** 饼图配置（全部客户） */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   title: {
     text: '全部客户',
     left: 'center'
@@ -94,10 +93,10 @@ const echartsOption = reactive<EChartsOption>({
       data: []
     }
   ]
-}) as EChartsOption
+})
 
 /** 饼图配置（成交客户） */
-const echartsOption2 = reactive<EChartsOption>({
+const echartsOption2 = reactive({
   title: {
     text: '成交客户',
     left: 'center'
@@ -142,7 +141,7 @@ const echartsOption2 = reactive<EChartsOption>({
       data: []
     }
   ]
-}) as EChartsOption
+})
 
 /** 获取统计数据 */
 const loadData = async () => {

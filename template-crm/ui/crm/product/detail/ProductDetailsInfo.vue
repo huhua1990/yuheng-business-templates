@@ -25,9 +25,9 @@
   </ContentWrap>
 </template>
 <script setup lang="ts">
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 import * as ProductApi from '@/api/crm/product'
-import { erpPriceInputFormatter } from '@/utils'
+import { erpPriceInputFormatter } from 'yuheng-ui/compat/utils'
 
 const { product } = defineProps<{
   product: ProductApi.ProductVO

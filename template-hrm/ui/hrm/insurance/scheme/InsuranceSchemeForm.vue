@@ -81,7 +81,7 @@
                 {{ section.label }}
               </div>
               <el-dropdown
-                :ref="(dropdown) => setProjectDropdownRef(section.key, dropdown)"
+                :ref="(dropdown: Element | ComponentPublicInstance | null) => setProjectDropdownRef(section.key, dropdown)"
                 :hide-on-click="false"
                 :max-height="280"
                 trigger="click"
@@ -96,7 +96,7 @@
                     >
                       <el-checkbox
                         :model-value="isProjectTypeUsed(option.value)"
-                        @change="(checked) => handleProjectChecked(checked, option.value)"
+                        @change="(checked: CheckboxValueType) => handleProjectChecked(checked, option.value)"
                       >
                         {{ option.label }}
                       </el-checkbox>
@@ -221,6 +221,7 @@
 </template>
 
 <script lang="ts" setup>
+import type { ComponentPublicInstance } from 'vue'
 import type {
   CheckboxValueType,
   DropdownInstance,

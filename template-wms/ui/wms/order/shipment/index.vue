@@ -402,8 +402,8 @@
 </template>
 
 <script lang="ts" setup>
-import { defaultShortcuts, formatNullableDate } from '@/utils/formatTime'
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { defaultShortcuts, formatNullableDate } from 'yuheng-ui/compat/utils/formatTime'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 import { ShipmentOrderApi, ShipmentOrderVO } from '@/api/wms/order/shipment'
 import { ShipmentOrderDetailVO } from '@/api/wms/order/shipment/detail'
 import MerchantSelect from '@/views/wms/md/merchant/components/MerchantSelect.vue'
@@ -420,11 +420,11 @@ import {
   PRICE_PRECISION,
   QUANTITY_PRECISION
 } from '@/views/wms/utils/format'
-import UserSelectV2 from '@/views/system/user/components/UserSelectV2.vue'
+import UserSelectV2 from 'yuheng-ui/compat/views/system/user/components/UserSelectV2.vue'
 import ShipmentOrderDetail from './ShipmentOrderDetail.vue'
 import ShipmentOrderForm from './ShipmentOrderForm.vue'
 import ShipmentOrderPrint from './ShipmentOrderPrint.vue'
-import download from '@/utils/download'
+import download from 'yuheng-ui/compat/utils/download'
 
 /** WMS 出库单 */
 defineOptions({ name: 'WmsShipmentOrder' })

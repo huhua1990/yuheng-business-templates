@@ -116,8 +116,8 @@
 
 <script setup lang="ts">
 import * as CustomerApi from '@/api/crm/customer'
-import { DICT_TYPE } from '@/utils/dict'
-import { dateFormatter } from '@/utils/formatTime'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
 import { FOLLOWUP_STATUS } from './common'
 
 defineOptions({ name: 'CrmCustomerFollowList' })

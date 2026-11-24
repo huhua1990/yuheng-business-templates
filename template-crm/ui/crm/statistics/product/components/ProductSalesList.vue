@@ -83,7 +83,7 @@
 
 <script setup lang="ts">
 import { CrmStatisticsProductSalesRespVO, StatisticsProductApi } from '@/api/crm/statistics/product'
-import { erpPriceInputFormatter } from '@/utils'
+import { erpPriceInputFormatter } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'CrmStatisticsProductSalesList' })
 

@@ -1,0 +1,209 @@
+{
+  "module": "im",
+  "consumerDependencies": {
+    "mavenBoms": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-dependencies",
+        "versionSource": "same yuheng-core release manifest as yuheng-server",
+        "reason": "Import the Core BOM in the consumer root dependencyManagement so Core-managed dependency versions resolve alongside the yuheng-server artifact."
+      }
+    ],
+    "maven": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-server",
+        "versionSource": "same yuheng-core release manifest as yuheng-dependencies",
+        "reason": "IM imports Core platform framework, system API, infra WebSocket API and data access classes supplied by yuheng-server."
+      },
+      {
+        "groupId": "com.github.houbb",
+        "artifactId": "sensitive-word",
+        "versionSource": "yuheng-core yuheng-dependencies BOM",
+        "reason": "IM directly uses SensitiveWordBs for message and sensitive-word matching."
+      }
+    ],
+    "yuhengUiSubpaths": [
+      "compat/api/infra/file",
+      "compat/api/system/user",
+      "compat/components/Icon/src/Icon.vue",
+      "compat/hooks/web/useMessage",
+      "compat/store",
+      "compat/store/modules/app",
+      "compat/store/modules/user",
+      "compat/utils/auth",
+      "compat/utils/constants",
+      "compat/utils/dict",
+      "compat/utils/file",
+      "compat/utils/formatTime",
+      "compat/utils/url",
+      "compat/views/system/user/components/UserSelectV2.vue"
+    ],
+    "npm": [
+      {
+        "name": "@element-plus/icons-vue",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "IM manager views import Element Plus icons directly."
+      },
+      {
+        "name": "@vueuse/core",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "IM RTC and message views import VueUse composables directly."
+      },
+      {
+        "name": "dayjs",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "IM conversation and manager views format message and call timestamps directly."
+      },
+      {
+        "name": "echarts",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "IM manager statistics views import ECharts directly."
+      },
+      {
+        "name": "livekit-client",
+        "versionSource": "yudao-ui-admin-vue3 package.json (^2.18.9)",
+        "reason": "IM RTC composables import the LiveKit browser client directly."
+      },
+      {
+        "name": "lodash-es",
+        "versionSource": "yuheng-ui package.json",
+        "reason": "IM conversation stores and utilities import lodash-es directly."
+      }
+    ],
+    "reason": "The module consumes Core framework APIs through the direct yuheng-server dependency and uses the packaged yuheng-ui dependency versions for existing frontend libraries. The backend LiveKit Twirp/JWT client is implemented with Hutool and adds no LiveKit Java SDK dependency."
+  },
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/im/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const imViewComponents = import.meta.glob('../views/im/**/*.{vue,tsx}')",
+      "registration": "...imViewComponents"
+    },
+    "staticAssets": {
+      "messageTipAudio": "template-im/ui/assets/audio/im/message-tip.mp3 -> yuheng-demo-ui/src/assets/audio/im/message-tip.mp3"
+    },
+    "disabledRoutesToRemove": [
+      {
+        "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+        "mapping": "/admin-api/im/**",
+        "handler": "im404"
+      }
+    ]
+  },
+  "replacements": [
+    [
+      "com.yuheng.template.im",
+      "com.yuheng.demo.module.im"
+    ],
+    [
+      "cn.iocoder.yudao.module.infra",
+      "com.yuheng.platform.module.infra"
+    ],
+    [
+      "cn.iocoder.yudao.module.system",
+      "com.yuheng.platform.module.system"
+    ],
+    [
+      "@/config/axios",
+      "yuheng-ui/compat/config/axios"
+    ],
+    [
+      "@/components/Icon/src/Icon.vue",
+      "yuheng-ui/compat/components/Icon/src/Icon.vue"
+    ],
+    [
+      "@/hooks/web/useMessage",
+      "yuheng-ui/compat/hooks/web/useMessage"
+    ],
+    [
+      "@/store/modules/user",
+      "yuheng-ui/compat/store/modules/user"
+    ],
+    [
+      "@/store",
+      "yuheng-ui/compat/store"
+    ],
+    [
+      "@/utils/auth",
+      "yuheng-ui/compat/utils/auth"
+    ],
+    [
+      "@/utils/file",
+      "yuheng-ui/compat/utils/file"
+    ],
+    [
+      "@/utils/url",
+      "yuheng-ui/compat/utils/url"
+    ],
+    [
+      "@/assets/audio/im/message-tip.mp3",
+      "@/assets/audio/im/message-tip.mp3"
+    ],
+    [
+      "@/api/infra/file",
+      "yuheng-ui/compat/api/infra/file"
+    ],
+    [
+      "@/views/system/user/components/UserSelectV2.vue",
+      "yuheng-ui/compat/views/system/user/components/UserSelectV2.vue"
+    ]
+  ],
+  "mappings": [
+    {
+      "source": "template-im/controller",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/im/controller"
+    },
+    {
+      "source": "template-im/dal",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/im/dal"
+    },
+    {
+      "source": "template-im/enums",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/im/enums"
+    },
+    {
+      "source": "template-im/framework",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/im/framework"
+    },
+    {
+      "source": "template-im/job",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/im/job"
+    },
+    {
+      "source": "template-im/mq",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/im/mq"
+    },
+    {
+      "source": "template-im/service",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/im/service"
+    },
+    {
+      "source": "template-im/util",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/im/util"
+    },
+    {
+      "source": "template-im/package-info.java",
+      "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/im"
+    },
+    {
+      "source": "template-im/db/changelog",
+      "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/im"
+    },
+    {
+      "source": "template-im/ui/assets/audio/im/message-tip.mp3",
+      "target": "yuheng-demo-ui/src/assets/audio/im"
+    },
+    {
+      "source": "template-im/ui/api/im",
+      "target": "yuheng-demo-ui/src/api/im"
+    },
+    {
+      "source": "template-im/ui/im",
+      "target": "yuheng-demo-ui/src/views/im"
+    }
+  ]
+}

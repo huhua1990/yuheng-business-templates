@@ -1,4 +1,4 @@
-import request from '@/config/axios'
+import request from 'yuheng-ui/compat/config/axios'
 
 export interface CustomerLimitConfigVO {
   id?: number
@@ -24,7 +24,7 @@ export enum LimitConfType {
 }
 
 // 查询客户限制配置列表
-export const getCustomerLimitConfigPage = async (params) => {
+export const getCustomerLimitConfigPage = async (params: Record<string, unknown>) => {
   return await request.get({ url: `/crm/customer-limit-config/page`, params })
 }
 

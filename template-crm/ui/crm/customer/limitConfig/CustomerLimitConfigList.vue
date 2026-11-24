@@ -19,12 +19,12 @@
     <el-table-column
       label="规则适用人群"
       align="center"
-      :formatter="(row) => row.users?.map((user: any) => user.nickname).join('，')"
+      :formatter="(row: CustomerLimitConfigRow) => row.users?.map((user) => user.nickname).join('，')"
     />
     <el-table-column
       label="规则适用部门"
       align="center"
-      :formatter="(row) => row.depts?.map((dept: any) => dept.name).join('，')"
+      :formatter="(row: CustomerLimitConfigRow) => row.depts?.map((dept) => dept.name).join('，')"
     />
     <el-table-column
       :label="
@@ -84,11 +84,18 @@
   <CustomerLimitConfigForm ref="formRef" @success="getList" />
 </template>
 <script setup lang="ts">
-import { dateFormatter } from '@/utils/formatTime'
+import { dateFormatter } from 'yuheng-ui/compat/utils/formatTime'
 import * as CustomerLimitConfigApi from '@/api/crm/customer/limitConfig'
 import CustomerLimitConfigForm from './CustomerLimitConfigForm.vue'
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE } from 'yuheng-ui/compat/utils/dict'
 import { LimitConfType } from '@/api/crm/customer/limitConfig'
+import type { UserVO } from 'yuheng-ui/compat/api/system/user'
+import type { DeptVO } from 'yuheng-ui/compat/api/system/dept'
+
+type CustomerLimitConfigRow = CustomerLimitConfigApi.CustomerLimitConfigVO & {
+  users?: UserVO[]
+  depts?: DeptVO[]
+}
 
 defineOptions({ name: 'CustomerLimitConfigList' })
 
@@ -99,7 +106,7 @@ const { confType } = defineProps<{ confType: LimitConfType }>()
 
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
-const list = ref([]) // 列表的数据
+const list = ref<CustomerLimitConfigRow[]>([]) // 列表的数据
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,

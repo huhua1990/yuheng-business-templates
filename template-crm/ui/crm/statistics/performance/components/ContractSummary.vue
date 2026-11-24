@@ -38,12 +38,11 @@
 </template>
 
 <script setup lang="ts">
-import { EChartsOption } from 'echarts'
 import {
   StatisticsPerformanceApi,
   StatisticsPerformanceSummaryRespVO
 } from '@/api/crm/statistics/performance'
-import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'ContractSummary' })
 
@@ -53,7 +52,7 @@ const loading = ref(false) // 加载中
 const list = ref<StatisticsPerformanceSummaryRespVO[]>([]) // 列表的数据
 
 /** 柱状图配置：纵向 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   grid: {
     left: 20,
     right: 20,
@@ -104,7 +103,7 @@ const echartsOption = reactive<EChartsOption>({
       data: []
     }
   ]
-}) as EChartsOption
+})
 
 /** 获取合同汇总表 */
 const loadData = async () => {

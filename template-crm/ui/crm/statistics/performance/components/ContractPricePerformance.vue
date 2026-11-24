@@ -25,7 +25,6 @@
   </el-card>
 </template>
 <script setup lang="ts">
-import { EChartsOption } from 'echarts'
 import {
   StatisticsPerformanceApi,
   StatisticsPerformanceRespVO
@@ -38,7 +37,7 @@ const loading = ref(false) // 加载中
 const list = ref<StatisticsPerformanceRespVO[]>([]) // 列表的数据
 
 /** 柱状图配置：纵向 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   grid: {
     left: 20,
     right: 20,
@@ -147,7 +146,7 @@ const echartsOption = reactive<EChartsOption>({
     name: '日期',
     data: []
   }
-}) as EChartsOption
+})
 
 /** 获取统计数据 */
 const loadData = async () => {

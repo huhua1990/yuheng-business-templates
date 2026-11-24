@@ -34,7 +34,7 @@
 
 <script lang="ts" setup>
 import type { FormInstance, FormRules } from 'element-plus'
-import { DICT_TYPE, getBoolDictOptions } from '@/utils/dict'
+import { DICT_TYPE, getBoolDictOptions } from 'yuheng-ui/compat/utils/dict'
 import { FmsVoucherWordApi } from '@/api/fms/config/voucher-word'
 import type { FmsVoucherWordVO } from '@/api/fms/config/voucher-word'
 

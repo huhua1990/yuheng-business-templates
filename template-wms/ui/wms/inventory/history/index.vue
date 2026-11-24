@@ -185,8 +185,8 @@
 </template>
 
 <script lang="ts" setup>
-import { dateFormatter, defaultShortcuts } from '@/utils/formatTime'
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { dateFormatter, defaultShortcuts } from 'yuheng-ui/compat/utils/formatTime'
+import { DICT_TYPE, getIntDictOptions } from 'yuheng-ui/compat/utils/dict'
 import { InventoryHistoryApi, InventoryHistoryVO } from '@/api/wms/inventory/history'
 import WarehouseSelect from '@/views/wms/md/warehouse/components/WarehouseSelect.vue'
 import { formatPrice, formatQuantity } from '@/views/wms/utils/format'

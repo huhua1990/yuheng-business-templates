@@ -84,8 +84,8 @@
 </template>
 <script setup lang="ts">
 import * as BusinessStatusApi from '@/api/crm/business/status'
-import { defaultProps, handleTree } from '@/utils/tree'
-import * as DeptApi from '@/api/system/dept'
+import { defaultProps, handleTree } from 'yuheng-ui/compat/utils/tree'
+import * as DeptApi from 'yuheng-ui/compat/api/system/dept'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗

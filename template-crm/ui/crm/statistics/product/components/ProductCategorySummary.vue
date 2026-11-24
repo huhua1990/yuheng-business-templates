@@ -26,12 +26,11 @@
 </template>
 
 <script setup lang="ts">
-import { EChartsOption } from 'echarts'
 import {
   CrmStatisticsProductCategoryRespVO,
   StatisticsProductApi
 } from '@/api/crm/statistics/product'
-import { erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceTableColumnFormatter } from 'yuheng-ui/compat/utils'
 
 defineOptions({ name: 'CrmStatisticsProductCategorySummary' })
 
@@ -41,7 +40,7 @@ const loading = ref(false) // 加载中
 const list = ref<CrmStatisticsProductCategoryRespVO[]>([]) // 列表的数据
 
 /** 饼图配置 */
-const echartsOption = reactive<EChartsOption>({
+const echartsOption = reactive({
   title: {
     text: '产品分类销量占比',
     left: 'center',
@@ -72,7 +71,7 @@ const echartsOption = reactive<EChartsOption>({
       data: []
     }
   ]
-}) as EChartsOption
+})
 
 /** 获取产品分类销售分析 */
 const loadData = async () => {

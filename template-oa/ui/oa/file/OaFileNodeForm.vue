@@ -77,8 +77,9 @@ async function open(type: string, parentId: number, row?: NodeApi.OaFileNodeVO) 
     directoryList.value = [
       { id: OA_FILE_PARENT_ID_ROOT, name: '我的文件', children: handleTree(list) }
     ]
-    const parent = findNode<Tree>(directoryList.value, (item) =>
-      item.children?.some((child: Tree) => child.id === row?.id)
+    const parent = findNode<Tree>(
+      directoryList.value,
+      (item) => item.children?.some((child: Tree) => child.id === row?.id) ?? false
     )
     if (parent) {
       parent.children = parent.children?.filter((item: Tree) => item.id !== row?.id)
