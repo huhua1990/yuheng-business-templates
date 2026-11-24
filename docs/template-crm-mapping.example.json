@@ -4,6 +4,14 @@
     [
       "com.yuheng.template.crm",
       "com.yuheng.demo.module.crm"
+    ],
+    [
+      "com.yuheng.template.bpm",
+      "com.yuheng.demo.module.bpm"
+    ],
+    [
+      "cn.iocoder.yudao.module.bpm",
+      "com.yuheng.demo.module.bpm"
     ]
   ],
   "mappings": [
