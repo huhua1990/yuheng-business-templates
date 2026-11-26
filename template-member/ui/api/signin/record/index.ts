@@ -8,6 +8,6 @@ export interface SignInRecordVO {
 }
 
 // 查询用户签到积分列表
-export const getSignInRecordPage = async (params) => {
+export const getSignInRecordPage = async (params: PageParam) => {
   return await request.get({ url: `/member/sign-in/record/page`, params })
 }

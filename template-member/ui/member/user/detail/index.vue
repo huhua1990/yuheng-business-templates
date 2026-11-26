@@ -70,7 +70,7 @@
 </template>
 <script lang="ts" setup>
 import * as UserApi from '@/api/member/user'
-import { useTagsViewStore } from '@/store/modules/tagsView'
+import { useTagsViewStore } from 'yuheng-ui/compat/store/modules/tagsView'
 import UserForm from '@/views/member/user/UserForm.vue'
 import UserAccountInfo from './UserAccountInfo.vue'
 import UserAddressList from './UserAddressList.vue'
@@ -121,7 +121,7 @@ const WALLET_INIT_DATA = {
   balance: 0,
   totalExpense: 0,
   totalRecharge: 0
-} as WalletApi.WalletVO // 钱包初始化数据
+} satisfies MemberWallet // 钱包初始化数据
 const wallet = ref<MemberWallet>(WALLET_INIT_DATA) // 钱包信息
 
 /** 查询用户钱包信息 */

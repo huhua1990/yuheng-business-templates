@@ -228,7 +228,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--state", type=Path, help="optional baseline state from the previous template sync")
     parser.add_argument("--apply", action="store_true", help="apply safe template-only changes")
     parser.add_argument("--allow-delete", action="store_true", help="allow deletions already confirmed against the baseline")
-    parser.add_argument("--record-state", type=Path, help="record a source/consumer baseline; does not update consumer files")
+    parser.add_argument("--record-state", type=Path, help="record a source/consumer baseline; when combined with --apply, applies updates first and then records the resulting baseline")
     return parser
 
 
@@ -239,10 +239,10 @@ def main(argv: list[str] | None = None) -> int:
         consumer_root = args.consumer_root.resolve()
         mapping = load_mapping(args.mapping.resolve())
         state = load_state(args.state.resolve() if args.state else None)
-        if args.record_state:
+        if args.record_state and args.record_state.exists():
+            raise TemplateUpdateError(f"refusing to overwrite existing state: {args.record_state}")
+        if args.record_state and not args.apply:
             baseline = build_state(template_root, consumer_root, mapping)
-            if args.record_state.exists():
-                raise TemplateUpdateError(f"refusing to overwrite existing state: {args.record_state}")
             write_json_atomic(args.record_state.resolve(), baseline)
             print(f"Recorded baseline state: {args.record_state.resolve()}")
             return 0
@@ -264,6 +264,10 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         applied = apply_safe_updates(template_root, consumer_root, mapping, state, report, args.allow_delete)
         print(json.dumps({"applied": applied}, ensure_ascii=False))
+        if args.record_state:
+            baseline = build_state(template_root, consumer_root, mapping)
+            write_json_atomic(args.record_state.resolve(), baseline)
+            print(f"Recorded baseline state: {args.record_state.resolve()}")
         return 0
     except (OSError, TemplateUpdateError) as exc:
         print(f"Template update stopped: {exc}", file=sys.stderr)

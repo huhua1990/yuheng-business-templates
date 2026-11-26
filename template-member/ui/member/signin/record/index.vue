@@ -55,7 +55,7 @@
         label="签到天数"
         align="center"
         prop="day"
-        :formatter="(_, __, cellValue) => ['第', cellValue, '天'].join(' ')"
+        :formatter="formatSignInDay"
       />
       <el-table-column label="获得积分" align="center" prop="point" width="100">
         <template #default="scope">
@@ -99,6 +99,8 @@ const queryParams = reactive({
   createTime: []
 })
 const queryFormRef = ref() // 搜索的表单
+const formatSignInDay = (_row: unknown, _column: unknown, cellValue: unknown) =>
+  ['第', cellValue, '天'].join(' ')
 
 /** 查询列表 */
 const getList = async () => {

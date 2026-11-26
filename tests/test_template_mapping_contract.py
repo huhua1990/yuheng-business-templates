@@ -659,7 +659,7 @@ class TemplateMappingContractTests(unittest.TestCase):
                         ["@/utils/is", "yuheng-ui/compat/utils/is"],
                         ["@/utils", "yuheng-ui/compat/utils"],
                     ])
-                if module == "wms":
+                if module in ("wms", "pay", "pms", "erp", "member"):
                     expected_replacements.append(["@/config/axios", "yuheng-ui/compat/config/axios"])
                 if module == "fms":
                     expected_replacements.extend([

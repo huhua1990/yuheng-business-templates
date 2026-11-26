@@ -43,7 +43,7 @@ export const ProductCategoryApi = {
   },
 
   // 导出产品分类 Excel
-  exportProductCategory: async (params) => {
+  exportProductCategory: async (params: any) => {
     return await request.download({ url: `/erp/product-category/export-excel`, params })
   }
 }

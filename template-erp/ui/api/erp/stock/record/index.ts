@@ -26,7 +26,7 @@ export const StockRecordApi = {
   },
 
   // 导出产品库存明细 Excel
-  exportStockRecord: async (params) => {
+  exportStockRecord: async (params: any) => {
     return await request.download({ url: `/erp/stock-record/export-excel`, params })
   }
 }

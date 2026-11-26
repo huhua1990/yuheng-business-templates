@@ -10,6 +10,6 @@ export interface AddressVO {
 }
 
 // 查询用户收件地址列表
-export const getAddressList = async (params) => {
+export const getAddressList = async (params: PageParam & Record<string, any>) => {
   return await request.get({ url: `/member/address/list`, params })
 }

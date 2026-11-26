@@ -12,7 +12,7 @@ export interface LevelVO {
 }
 
 // 查询会员等级列表
-export const getLevelList = async (params) => {
+export const getLevelList = async (params: PageParam & Record<string, any>) => {
   return await request.get({ url: `/member/level/list`, params })
 }
 

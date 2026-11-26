@@ -12,7 +12,7 @@ export interface ExperienceRecordVO {
 }
 
 // 查询会员经验记录列表
-export const getExperienceRecordPage = async (params) => {
+export const getExperienceRecordPage = async (params: PageParam) => {
   return await request.get<PageResult<ExperienceRecordVO[]>>({
     url: `/member/experience-record/page`,
     params

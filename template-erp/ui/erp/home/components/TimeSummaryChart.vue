@@ -77,8 +77,9 @@ watch(
       return
     }
     // 更新 Echarts 数据
-    if (lineChartOptions.dataset && lineChartOptions.dataset['source']) {
-      lineChartOptions.dataset['source'] = val
+    const dataset = lineChartOptions.dataset as { source?: unknown } | undefined
+    if (dataset?.source) {
+      dataset.source = val
     }
   }
 )

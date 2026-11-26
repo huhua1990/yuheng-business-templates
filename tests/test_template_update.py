@@ -167,6 +167,27 @@ class TemplateUpdateTests(unittest.TestCase):
             self.assertEqual(report["conflict"], ["module/a.txt"])
             self.assertEqual(report["template_changed"], [])
 
+    def test_cli_apply_with_record_state_applies_before_recording_baseline(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            template, consumer = root / "template", root / "consumer"
+            (template / "src").mkdir(parents=True)
+            consumer.mkdir(parents=True)
+            subprocess.run(["git", "init", "-q", str(consumer)], check=True)
+            (template / "src/a.txt").write_text("com.yuheng.template v1\n", encoding="utf-8")
+            mapping = self.mapping(root)
+            state_path = root / "state.json"
+            completed = subprocess.run([
+                sys.executable, str(Path(__file__).parents[1] / "tools/template_update.py"),
+                "--template-root", str(template), "--consumer-root", str(consumer),
+                "--mapping", str(mapping), "--apply", "--record-state", str(state_path),
+            ], capture_output=True, text=True, check=False)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertEqual((consumer / "module/a.txt").read_text(encoding="utf-8"), "com.consumer v1\n")
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertIn("module/a.txt", state["files"])
+            self.assertEqual(state["files"]["module/a.txt"]["target_sha256"], state["files"]["module/a.txt"]["source_sha256"])
+
 
 if __name__ == "__main__":
     unittest.main()

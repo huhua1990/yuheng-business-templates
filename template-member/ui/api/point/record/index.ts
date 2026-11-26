@@ -13,6 +13,6 @@ export interface RecordVO {
 }
 
 // 查询用户积分记录列表
-export const getRecordPage = async (params) => {
+export const getRecordPage = async (params: PageParam) => {
   return await request.get({ url: `/member/point/record/page`, params })
 }

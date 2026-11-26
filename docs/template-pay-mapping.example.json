@@ -1,9 +1,46 @@
 {
   "module": "pay",
+  "consumerDependencies": {
+    "maven": [
+      {
+        "groupId": "com.alipay.sdk",
+        "artifactId": "alipay-sdk-java",
+        "version": "4.40.1014.ALL"
+      },
+      {
+        "groupId": "com.github.binarywang",
+        "artifactId": "weixin-java-pay",
+        "version": "4.8.6-20260919.232150"
+      }
+    ],
+    "reason": "Pay backend requires Alipay and WeChat Pay SDK dependencies; UI uses Core compat axios and store exports."
+  },
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/pay/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const payViewComponents = import.meta.glob('../views/pay/**/*.{vue,tsx}')",
+      "registration": "...payViewComponents"
+    },
+    "disabledRoutesToRemove": [
+      {
+        "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+        "mapping": "/admin-api/pay/**",
+        "handler": "pay404"
+      }
+    ]
+  },
   "replacements": [
     [
       "com.yuheng.template.pay",
       "com.yuheng.demo.module.pay"
+    ],
+    [
+      "@/config/axios",
+      "yuheng-ui/compat/config/axios"
     ]
   ],
   "mappings": [

@@ -1,9 +1,45 @@
 {
   "module": "pms",
+  "consumerDependencies": {
+    "npm": [
+      { "name": "dayjs", "versionSource": "yuheng-ui package.json" },
+      { "name": "sortablejs", "versionSource": "yudao-ui-admin-vue3 package.json (^1.15.7)" },
+      { "name": "vuedraggable", "versionSource": "yudao-ui-admin-vue3 package.json (^4.1.0)" }
+    ],
+    "npmDevDependencies": [
+      { "name": "@types/sortablejs", "version": "^1.15.9" }
+    ],
+    "reason": "PMS task board, Gantt chart, and template sorting directly import dayjs, sortablejs, and vuedraggable."
+  },
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/pms/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const pmsViewComponents = import.meta.glob('../views/pms/**/*.{vue,tsx}')",
+      "registration": "...pmsViewComponents",
+      "publicRoutes": [
+        "/pms/kb/document/share/:token"
+      ]
+    },
+    "disabledRoutesToRemove": [
+      {
+        "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+        "mapping": "/admin-api/pms/**",
+        "handler": "pms404"
+      }
+    ]
+  },
   "replacements": [
     [
       "com.yuheng.template.pms",
       "com.yuheng.demo.module.pms"
+    ],
+    [
+      "@/config/axios",
+      "yuheng-ui/compat/config/axios"
     ]
   ],
   "mappings": [

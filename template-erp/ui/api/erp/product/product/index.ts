@@ -51,7 +51,7 @@ export const ProductApi = {
   },
 
   // 导出产品 Excel
-  exportProduct: async (params) => {
+  exportProduct: async (params: any) => {
     return await request.download({ url: `/erp/product/export-excel`, params })
   }
 }

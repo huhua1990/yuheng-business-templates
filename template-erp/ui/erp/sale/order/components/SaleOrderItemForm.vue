@@ -235,7 +235,7 @@ const handleDelete = (index: number) => {
 }
 
 /** 处理产品变更 */
-const onChangeProduct = (productId, row) => {
+const onChangeProduct = (productId: number, row: any) => {
   const product = productList.value.find((item) => item.id === productId)
   if (product) {
     row.productUnitId = product.unitId

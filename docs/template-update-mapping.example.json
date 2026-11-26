@@ -1,7 +1,26 @@
 {
   "module": "erp",
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/erp/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const erpViewComponents = import.meta.glob('../views/erp/**/*.{vue,tsx}')",
+      "registration": "...erpViewComponents"
+    },
+    "disabledRoutesToRemove": [
+      {
+        "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+        "mapping": "/admin-api/erp/**",
+        "handler": "erp404"
+      }
+    ]
+  },
   "replacements": [
-    ["com.yuheng.template.erp", "com.yuheng.demo.module.erp"]
+    ["com.yuheng.template.erp", "com.yuheng.demo.module.erp"],
+    ["@/config/axios", "yuheng-ui/compat/config/axios"]
   ],
   "mappings": [
     {"source": "template-erp/controller", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/erp/controller"},

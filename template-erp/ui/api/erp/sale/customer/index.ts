@@ -52,7 +52,7 @@ export const CustomerApi = {
   },
 
   // 导出客户 Excel
-  exportCustomer: async (params) => {
+  exportCustomer: async (params: any) => {
     return await request.download({ url: `/erp/customer/export-excel`, params })
   }
 }

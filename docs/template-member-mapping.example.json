@@ -1,7 +1,19 @@
 {
   "module": "member",
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/member/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const memberViewComponents = import.meta.glob('../views/member/**/*.{vue,tsx}')",
+      "registration": "...memberViewComponents"
+    }
+  },
   "replacements": [
-    ["com.yuheng.template.member", "com.yuheng.demo.module.member"]
+    ["com.yuheng.template.member", "com.yuheng.demo.module.member"],
+    ["@/config/axios", "yuheng-ui/compat/config/axios"]
   ],
   "mappings": [
     {"source": "template-member/package-info.java", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/member"},

@@ -156,7 +156,7 @@
                 'member:user:update-point',
                 ...(integrations.pay ? ['pay:wallet:update-balance'] : [])
               ]"
-              @command="(command) => handleCommand(command, scope.row)"
+              @command="(command: string) => handleCommand(command, scope.row)"
             >
               <el-button link type="primary">
                 <Icon icon="ep:d-arrow-right" />
@@ -237,12 +237,13 @@ import UserPointUpdateForm from './components/UserPointUpdateForm.vue'
 import { checkPermi } from '@/utils/permission'
 import { memberIntegrationConfig, resolveMemberIntegrations } from '../integrations'
 import { memberIntegrationComponents } from '../integration-components.adapter'
+import type { MemberIntegrationComponents } from '../integration-components'
 
 defineOptions({ name: 'MemberUser' })
 
 const integrations = resolveMemberIntegrations(memberIntegrationConfig)
-const payComponents = memberIntegrationComponents.pay ?? {}
-const promotionComponents = memberIntegrationComponents.promotion ?? {}
+const payComponents: MemberIntegrationComponents['pay'] = memberIntegrationComponents.pay
+const promotionComponents: MemberIntegrationComponents['promotion'] = memberIntegrationComponents.promotion
 
 const message = useMessage() // 消息弹窗
 

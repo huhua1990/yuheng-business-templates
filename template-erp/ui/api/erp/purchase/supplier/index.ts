@@ -52,7 +52,7 @@ export const SupplierApi = {
   },
 
   // 导出供应商 Excel
-  exportSupplier: async (params) => {
+  exportSupplier: async (params: any) => {
     return await request.download({ url: `/erp/supplier/export-excel`, params })
   }
 }

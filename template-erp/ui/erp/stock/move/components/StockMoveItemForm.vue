@@ -242,18 +242,18 @@ const handleAdd = () => {
 }
 
 /** 删除按钮操作 */
-const handleDelete = (index) => {
+const handleDelete = (index: number) => {
   formData.value.splice(index, 1)
 }
 
 /** 处理仓库变更 */
-const onChangeWarehouse = (_warehouseId, row) => {
+const onChangeWarehouse = (_warehouseId: number, row: any) => {
   // 加载库存
   setStockCount(row)
 }
 
 /** 处理产品变更 */
-const onChangeProduct = (productId, row) => {
+const onChangeProduct = (productId: number, row: any) => {
   const product = productList.value.find((item) => item.id === productId)
   if (product) {
     row.productUnitId = product.unitId
@@ -266,7 +266,7 @@ const onChangeProduct = (productId, row) => {
 }
 
 /** 加载库存 */
-const setStockCount = async (row) => {
+const setStockCount = async (row: any) => {
   if (!row.productId || !row.fromWarehouseId) {
     return
   }

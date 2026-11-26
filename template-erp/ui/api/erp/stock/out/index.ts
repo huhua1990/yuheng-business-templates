@@ -56,7 +56,7 @@ export const StockOutApi = {
   },
 
   // 导出其它出库单 Excel
-  exportStockOut: async (params) => {
+  exportStockOut: async (params: any) => {
     return await request.download({ url: `/erp/stock-out/export-excel`, params })
   }
 }

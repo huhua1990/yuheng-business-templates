@@ -204,7 +204,7 @@ const pickUpStoreList = ref<PickUpStoreApi.DeliveryPickUpStoreVO[]>([]) // 自�
 const deliveryExpressList = ref<DeliveryExpressApi.DeliveryExpressVO[]>([]) // 物流公司
 const queryFormRef = ref<FormInstance>() // 搜索的表单
 // 表单搜索
-const queryParams = ref({
+const queryParams = ref<Record<string, any>>({
   pageNo: 1, // 页数
   pageSize: 10, // 每页显示数量
   userId: userId,

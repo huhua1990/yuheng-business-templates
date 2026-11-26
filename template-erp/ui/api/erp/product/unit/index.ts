@@ -40,7 +40,7 @@ export const ProductUnitApi = {
   },
 
   // 导出产品单位 Excel
-  exportProductUnit: async (params) => {
+  exportProductUnit: async (params: any) => {
     return await request.download({ url: `/erp/product-unit/export-excel`, params })
   }
 }

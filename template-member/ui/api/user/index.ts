@@ -39,7 +39,7 @@ export interface UserPointUpdateReqVO {
 }
 
 // 查询会员用户列表
-export const getUserPage = async (params) => {
+export const getUserPage = async (params: PageParam) => {
   return await request.get<PageResult<UserVO[]>>({ url: `/member/user/page`, params })
 }
 

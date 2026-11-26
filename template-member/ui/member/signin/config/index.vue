@@ -20,7 +20,7 @@
         label="签到天数"
         align="center"
         prop="day"
-        :formatter="(_, __, cellValue) => ['第', cellValue, '天'].join(' ')"
+        :formatter="formatSignInDay"
       />
       <el-table-column label="奖励积分" align="center" prop="point" />
       <el-table-column label="奖励经验" align="center" prop="experience" />
@@ -81,6 +81,8 @@ const getList = async () => {
 
 /** 添加/修改操作 */
 const formRef = ref()
+const formatSignInDay = (_row: unknown, _column: unknown, cellValue: unknown) =>
+  ['第', cellValue, '天'].join(' ')
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }

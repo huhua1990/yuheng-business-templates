@@ -116,7 +116,7 @@ const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
   createTime: [],
-  status: undefined,
+  status: undefined as string | undefined,
   userIds: undefined as number | undefined
 })
 const queryFormRef = ref() // 搜索的表单
@@ -171,7 +171,7 @@ const handleDelete = async (id: number) => {
 }
 
 /** tab 切换 */
-const onTabChange = (tabName) => {
+const onTabChange = (tabName: string) => {
   queryParams.status = tabName === 'all' ? undefined : tabName
   getList()
 }

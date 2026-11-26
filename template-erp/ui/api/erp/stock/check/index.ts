@@ -55,7 +55,7 @@ export const StockCheckApi = {
   },
 
   // 导出库存盘点单 Excel
-  exportStockCheck: async (params) => {
+  exportStockCheck: async (params: any) => {
     return await request.download({ url: `/erp/stock-check/export-excel`, params })
   }
 }
