@@ -60,7 +60,7 @@ const generateBarcode = async () => {
       emit('done', (unref(canvasRef) as HTMLCanvasElement).toDataURL())
     } else {
       // 生成一维码
-      const format = BARCODE_FORMAT_MAP[props.format] || 'CODE39'
+      const format = BARCODE_FORMAT_MAP[props.format as BarcodeFormatEnum] || 'CODE39'
       JsBarcode(unref(imgRef) as HTMLImageElement, props.content, {
         format: format,
         width: 2,

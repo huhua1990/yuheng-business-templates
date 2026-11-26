@@ -6,7 +6,7 @@
 
 账套初始化读取 `resources/fms/` 下三个预置 JSON。复制源码时应将 `resources/` 的内容放入消费模块的 `src/main/resources/`，并确保构建后可通过 classpath 读取；预置内容由服务在初始化账套时使用，不会由 Liquibase 自动插入。
 
-**P2 消费验证阻塞（2026-11-24）：** 当前模板及上游 `ruoyi-vue-pro` 工作树没有 `fms_subject_template` 的标准科目数据。`FmsSubjectServiceImpl.initializeDefaultSubjects` 在查询结果为空时直接返回，但后续结账模板初始化需要这些科目；例如 `daily-travel-reimbursement` 引用 `560107`。因此，Liquibase 仅建表后，账套创建可用，账套初始化会失败并回滚。不可把某一条临时科目或消费端验证夹具当作完整标准科目初始化数据。取得有来源依据、可说明授权的科目模板数据后，应把独立数据脚本随 FMS 模板维护，并验证编码规则转换与全部预置结账模板；在此之前 FMS 模板保持待验证状态。
+**P2 消费验证阻塞（2026-11-25）：** 财政部《小企业会计准则——会计科目、主要账务处理和财务报表》提供 66 个编号科目，但明确允许企业自行设置明细科目，没有定义 FMS 预置结账模板和结账方案所需的产品兼容明细树。两类预置合计引用 32 个唯一编码，其中 22 个不在官方编号表内。模板及上游 `ruoyi-vue-pro` 均没有完整的 `fms_subject_template` 数据集；`FmsSubjectServiceImpl.initializeDefaultSubjects` 在空模板时直接返回，后续预置方案遇到缺失科目会抛错并回滚，例如 `daily-travel-reimbursement` 需要 `560107`。不得用临时明细科目或消费端夹具代替权威完整来源。取得带有来源、版本、编码/名称/父级映射和明确模板使用授权的完整数据后，再验证全部预置引用与编码规则转换；在此之前 FMS 初始化保持未通过。审计见 `docs/verification/2026-11-25-fms-subject-source-audit.md`。
 
 ## 数据库迁移
 
@@ -15,3 +15,9 @@
 当前脚本以模板源码中的 `@TableName`、DO 字段和上游 FMS 测试结构为基础转换生成。H2 的 identity、timestamp、布尔值、生成列和唯一约束已转换为 MySQL 语法；`fms_voucher.voucher_period` 与结账模板有效性索引保留。账套、币种、辅助核算及期初余额的唯一性只作用于未删除记录，已删除业务键可以重新使用。没有复制初始化科目、账套、凭证或报表数据。
 
 已使用 Liquibase 4.29.2 和隔离 MySQL 8.0.33 验证：首次执行 36 个 changeset，重复执行无变化；逻辑删除后的辅助项目编码可以重新使用，同一账套仍不能创建重复有效编码。当前仍需继续审查 Mapper 查询覆盖的索引、源码中的财务初始化数据边界以及消费端业务调用，因此矩阵暂标为待复核草稿。
+
+## FMS 消费验收补充（2026-11-25）
+
+新的 Skill 初始化干净隔离消费者已核对 376 个映射文件；使用实际本地 Core UI 归档完成严格类型检查、3,759 模块前端构建及后端构建，40 个已有后端测试通过。最终 JAR 在专用 MySQL 空库冷装 95 个 changeset（36 个 FMS），30 张 FMS 表、494 列均创建，同 JAR 重启执行 0 个新 changeset。Core UI 归档尚未发布 registry；消费端 Member 字典值到字符串的临时边界修正及其他接线前提均在验收记录中说明。
+
+账套基础 API/SQL 和桌面列表、编辑已有证据，但**完整 FMS 消费验收仍未通过**：初始化缺少科目 `560107`，返回业务码 `1052105025`。失败前后 30 张 FMS 表的行数和完整行数据摘要一致。不能用官方 66 个编号科目推导本产品完整明细树，也不能用临时科目替代通过。矩阵保持 `generated-pending-verification`。详见 [干净消费者验收记录](../docs/verification/2026-11-25-fms-p2-consumer/verification.md) 与 [权威来源审计](../docs/verification/2026-11-25-fms-subject-source-audit.md)。

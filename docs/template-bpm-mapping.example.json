@@ -22,7 +22,43 @@
         "reason": "BPM simple model conversion uses BpmnAutoLayout."
       }
     ],
-    "reason": "Optional BPM consumers need the Flowable engine; Core manages its version without adding it to every consumer."
+    "uiP3Excludes": [
+      "form/**",
+      "model/**",
+      "simple/**",
+      "oa/leave/**",
+      "processInstance/create/**",
+      "processInstance/detail/**",
+      "processInstance/report/**",
+      "task/copy/**"
+    ],
+    "yuhengUiSubpaths": [
+      "compat/api/infra/file",
+      "compat/api/system/area",
+      "compat/api/system/dept",
+      "compat/api/system/user",
+      "compat/components/UploadFile",
+      "compat/config/axios",
+      "compat/hooks/web/useMessage",
+      "compat/hooks/web/useTagsView",
+      "compat/store/modules/app",
+      "compat/store/modules/tagsView",
+      "compat/store/modules/user",
+      "compat/utils/auth",
+      "compat/utils/constants",
+      "compat/utils/dict",
+      "compat/utils/download",
+      "compat/utils/file",
+      "compat/utils/formatTime",
+      "compat/utils/formCreate",
+      "compat/utils/index",
+      "compat/utils/is",
+      "compat/utils/permission",
+      "compat/utils/propTypes",
+      "compat/utils/routerHelper",
+      "compat/utils/tree"
+    ],
+    "reason": "Optional BPM consumers need the Flowable engine; Core manages its version without adding it to every consumer. P2 includes process-instance and task worklists; P3 form/model editors, process creation/detail/report screens, and copy management remain excluded."
   },
   "consumerIntegration": {
     "liquibase": {
@@ -31,7 +67,7 @@
     },
     "uiRoutes": {
       "file": "yuheng-demo-ui/src/router/business.ts",
-      "componentRegistry": "const bpmViewComponents = import.meta.glob('../views/bpm/**/*.{vue,tsx}')",
+      "componentRegistry": "const bpmViewComponents = import.meta.glob('../views/bpm/{category,group,processExpression,processListener,processInstance,task}/**/*.{vue,tsx}')",
       "registration": "...bpmViewComponents"
     }
   },
@@ -39,7 +75,31 @@
     [
       "com.yuheng.template.bpm",
       "com.yuheng.demo.module.bpm"
-    ]
+    ],
+    ["@/utils/formCreate", "yuheng-ui/compat/utils/formCreate"],
+    ["@/utils/formatTime", "yuheng-ui/compat/utils/formatTime"],
+    ["@/utils/dict", "yuheng-ui/compat/utils/dict"],
+    ["@/utils/constants", "yuheng-ui/compat/utils/constants"],
+    ["@/utils/is", "yuheng-ui/compat/utils/is"],
+    ["@/utils/file", "yuheng-ui/compat/utils/file"],
+    ["@/utils/auth", "yuheng-ui/compat/utils/auth"],
+    ["@/utils/permission", "yuheng-ui/compat/utils/permission"],
+    ["@/utils/download", "yuheng-ui/compat/utils/download"],
+    ["@/utils/tree", "yuheng-ui/compat/utils/tree"],
+    ["@/utils/propTypes", "yuheng-ui/compat/utils/propTypes"],
+    ["@/utils/routerHelper", "yuheng-ui/compat/utils/routerHelper"],
+    ["@/utils/index", "yuheng-ui/compat/utils/index"],
+    ["@/api/system/user", "yuheng-ui/compat/api/system/user"],
+    ["@/api/system/dept", "yuheng-ui/compat/api/system/dept"],
+    ["@/api/system/area", "yuheng-ui/compat/api/system/area"],
+    ["@/api/infra/file", "yuheng-ui/compat/api/infra/file"],
+    ["@/store/modules/tagsView", "yuheng-ui/compat/store/modules/tagsView"],
+    ["@/store/modules/user", "yuheng-ui/compat/store/modules/user"],
+    ["@/store/modules/app", "yuheng-ui/compat/store/modules/app"],
+    ["@/hooks/web/useMessage", "yuheng-ui/compat/hooks/web/useMessage"],
+    ["@/hooks/web/useTagsView", "yuheng-ui/compat/hooks/web/useTagsView"],
+    ["@/components/UploadFile", "yuheng-ui/compat/components/UploadFile"],
+    ["@/config/axios", "yuheng-ui/compat/config/axios"]
   ],
   "mappings": [
     {
@@ -84,7 +144,17 @@
     },
     {
       "source": "template-bpm/ui/bpm",
-      "target": "yuheng-demo-ui/src/views/bpm"
+      "target": "yuheng-demo-ui/src/views/bpm",
+      "exclude": [
+        "form/**",
+        "model/**",
+        "simple/**",
+        "oa/leave/**",
+        "processInstance/create/**",
+        "processInstance/detail/**",
+        "processInstance/report/**",
+        "task/copy/**"
+      ]
     }
   ]
 }

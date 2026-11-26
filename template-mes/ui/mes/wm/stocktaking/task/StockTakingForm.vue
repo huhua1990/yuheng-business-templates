@@ -182,7 +182,7 @@ const resultVisible = computed(
   () => formData.value.status && formData.value.status !== MesWmStockTakingTaskStatusEnum.PREPARE
 )
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '新增盘点任务',
     update: '编辑盘点任务',
     submit: '提交盘点任务',

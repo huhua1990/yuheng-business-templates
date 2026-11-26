@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from fnmatch import fnmatch
 from pathlib import Path
 from typing import Any
 
@@ -66,8 +67,14 @@ def collect_sources(template_root: Path, mapping: dict[str, Any]) -> dict[str, b
         if not source.exists():
             raise TemplateUpdateError(f"mapped source does not exist: {source}")
         files = [source] if source.is_file() else sorted(path for path in source.rglob("*") if path.is_file())
+        excludes = item.get("exclude", [])
+        if not isinstance(excludes, list) or any(not isinstance(pattern, str) for pattern in excludes):
+            raise TemplateUpdateError("mapping exclude must be a list of glob patterns")
         for path in files:
             relative = path.relative_to(source) if source.is_dir() else Path(path.name)
+            relative_posix = relative.as_posix()
+            if any(fnmatch(relative_posix, pattern) for pattern in excludes):
+                continue
             target_relative = Path(item["target"]) / relative
             key = target_relative.as_posix()
             if key in result:

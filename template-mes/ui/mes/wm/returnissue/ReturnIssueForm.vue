@@ -139,7 +139,7 @@ const isStock = computed(() => formType.value === 'stock') // 是否为入库上
 const isFinish = computed(() => formType.value === 'finish') // 是否为执行退料模式
 const isHeaderReadonly = computed(() => ['stock', 'detail', 'finish'].includes(formType.value)) // 表头是否只读
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '新增生产退料单',
     update: '编辑生产退料单',
     stock: '入库上架',

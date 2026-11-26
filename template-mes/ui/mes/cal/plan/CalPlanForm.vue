@@ -161,7 +161,7 @@ const formLoading = ref(false) // 表单的加载中
 const formType = ref('') // 表单的类型：create - 新增；update - 修改；detail - 查看
 const isDetail = computed(() => formType.value === 'detail') // 是否为详情模式（只读）
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '新增排班计划',
     update: '修改排班计划',
     detail: '查看排班计划'

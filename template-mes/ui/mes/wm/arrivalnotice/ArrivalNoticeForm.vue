@@ -134,7 +134,7 @@ const isEditable = computed(() => ['create', 'update'].includes(formType.value))
 const isDetail = computed(() => formType.value === 'detail') // 是否为详情模式
 const isHeaderReadonly = computed(() => formType.value === 'detail') // 表头是否只读
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '新增到货通知单',
     update: '编辑到货通知单',
     detail: '到货通知单详情'

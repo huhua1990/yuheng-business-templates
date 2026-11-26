@@ -138,7 +138,7 @@ const isFinish = computed(() => formType.value === 'finish') // 是否为执行�
 const isDetail = computed(() => ['detail', 'finish'].includes(formType.value)) // 是否为详情模式
 const isHeaderReadonly = computed(() => ['detail', 'finish'].includes(formType.value)) // 是否只读
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '新增杂项出库单',
     update: '编辑杂项出库单',
     finish: '执行出库',

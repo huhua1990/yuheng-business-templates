@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from template_update import TemplateUpdateError, apply_safe_updates, build_state, classify, load_mapping  # noqa: E402
+from template_update import TemplateUpdateError, apply_safe_updates, build_state, classify, collect_sources, load_mapping  # noqa: E402
 
 
 class TemplateUpdateTests(unittest.TestCase):
@@ -112,6 +112,27 @@ class TemplateUpdateTests(unittest.TestCase):
             state = build_state(template, consumer, json.loads(self.mapping(root).read_text()))
             self.assertEqual(state["files"]["module/a.txt"]["target_sha256"], state["files"]["module/a.txt"]["source_sha256"])
             self.assertEqual((consumer / "module/a.txt").read_text(), "v1\n")
+
+    def test_mapping_excludes_optional_source_paths_from_consumer_payload(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            template = root / "template"
+            (template / "src/standard").mkdir(parents=True)
+            (template / "src/advanced").mkdir(parents=True)
+            (template / "src/standard/page.vue").write_text("standard\n", encoding="utf-8")
+            (template / "src/advanced/designer.vue").write_text("advanced\n", encoding="utf-8")
+            mapping = {
+                "module": "sample",
+                "mappings": [{
+                    "source": "src",
+                    "target": "module",
+                    "exclude": ["advanced/**"],
+                }],
+            }
+
+            rendered = collect_sources(template, mapping)
+
+            self.assertEqual(set(rendered), {"module/standard/page.vue"})
 
     def test_baseline_preserves_known_consumer_adaptation_as_unchanged(self):
         with tempfile.TemporaryDirectory() as temp:

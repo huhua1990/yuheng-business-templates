@@ -119,7 +119,8 @@
 </template>
 <script lang="ts" setup>
 import { DICT_TYPE } from '@/utils/dict'
-import { dateFormatter, formatPast2 } from '@/utils/formatTime'
+import { dateFormatter } from '@/utils/formatTime'
+import { formatPast2 } from '../../utils/formatPast'
 import * as TaskApi from '@/api/bpm/task'
 import TaskEvidenceCell from '@/views/bpm/task/components/TaskEvidenceCell.vue'
 

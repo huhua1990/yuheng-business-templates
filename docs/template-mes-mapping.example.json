@@ -1,0 +1,112 @@
+{
+  "module": "mes",
+  "consumerDependencies": {
+    "mavenBoms": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-dependencies",
+        "versionSource": "same yuheng-core release manifest as yuheng-server",
+        "reason": "Import Core dependency management in the consumer root POM for the module's Core-managed server dependencies."
+      }
+    ],
+    "maven": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-server",
+        "versionSource": "same yuheng-core release manifest as yuheng-dependencies",
+        "reason": "MES uses Core framework, MyBatis, Redis, system APIs, Excel, validation and security contracts."
+      }
+    ],
+    "npm": [
+      { "name": "@element-plus/icons-vue", "versionSource": "yuheng-ui package.json" },
+      { "name": "dayjs", "versionSource": "yuheng-ui package.json" },
+      { "name": "dhtmlx-gantt", "versionSource": "ruoyi-vue-pro yudao-ui-admin-vue3 package.json (^9.1.1)" },
+      { "name": "echarts", "versionSource": "yuheng-ui package.json" },
+      { "name": "jsbarcode", "versionSource": "ruoyi-vue-pro yudao-ui-admin-vue3 package.json (^3.12.3)" },
+      { "name": "qrcode", "versionSource": "ruoyi-vue-pro yudao-ui-admin-vue3 package.json (^1.5.4)" },
+      { "name": "tyme4ts", "versionSource": "ruoyi-vue-pro yudao-ui-admin-vue3 package.json (^1.4.6)" }
+    ],
+    "npmDevDependencies": [
+      { "name": "@types/qrcode", "versionSource": "ruoyi-vue-pro yudao-ui-admin-vue3 package.json (^1.5.6)", "reason": "MES barcode UI imports QRCodeRenderersOptions from qrcode and relies on its declaration package." }
+    ],
+    "yuhengUiSubpaths": [
+      "compat/api/system/dict/dict.type",
+      "compat/api/system/post",
+      "compat/api/system/user",
+      "compat/components/ImageViewer",
+      "compat/components/UploadFile",
+      "compat/config/axios",
+      "compat/hooks/web/useMessage",
+      "compat/utils/auth",
+      "compat/utils/constants",
+      "compat/utils/dict",
+      "compat/utils/download",
+      "compat/utils/formatTime",
+      "compat/utils/permission",
+      "compat/utils/propTypes",
+      "compat/utils/tree"
+    ],
+    "reason": "Direct dependencies follow imports in the MES template and pinned upstream package manifests. UI compatibility imports use published yuheng-ui exports."
+  },
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/mes/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const mesViewComponents = import.meta.glob('../views/mes/**/*.{vue,tsx}')",
+      "registration": "...mesViewComponents"
+    },
+    "disabledRoutesToRemove": [
+      {
+        "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+        "mapping": "/admin-api/mes/**",
+        "handler": "mes404"
+      }
+    ],
+    "menuPermissionSource": {
+      "source": "ruoyi-vue-pro/sql/mysql/ruoyi-vue-pro.sql",
+      "revisionSource": "ruoyi-vue-pro revision recorded with the verification run",
+      "representativeRoute": "mes/md/unitmeasure/index",
+      "permissions": [
+        "mes:md-unit-measure:query",
+        "mes:md-unit-measure:create",
+        "mes:md-unit-measure:update",
+        "mes:md-unit-measure:delete"
+      ]
+    }
+  },
+  "replacements": [
+    ["com.yuheng.template.mes", "com.yuheng.demo.module.mes"],
+    ["@/api/system/dict/dict.type", "yuheng-ui/compat/api/system/dict/dict.type"],
+    ["@/api/system/post", "yuheng-ui/compat/api/system/post"],
+    ["@/api/system/user", "yuheng-ui/compat/api/system/user"],
+    ["@/components/ImageViewer", "yuheng-ui/compat/components/ImageViewer"],
+    ["@/components/UploadFile", "yuheng-ui/compat/components/UploadFile"],
+    ["@/config/axios", "yuheng-ui/compat/config/axios"],
+    ["@/hooks/web/useMessage", "yuheng-ui/compat/hooks/web/useMessage"],
+    ["@/utils/auth", "yuheng-ui/compat/utils/auth"],
+    ["@/utils/constants", "yuheng-ui/compat/utils/constants"],
+    ["@/utils/dict", "yuheng-ui/compat/utils/dict"],
+    ["@/utils/download", "yuheng-ui/compat/utils/download"],
+    ["@/utils/formatTime", "yuheng-ui/compat/utils/formatTime"],
+    ["@/utils/permission", "yuheng-ui/compat/utils/permission"],
+    ["@/utils/propTypes", "yuheng-ui/compat/utils/propTypes"],
+    ["@/utils/tree", "yuheng-ui/compat/utils/tree"],
+    ["@/utils", "yuheng-ui/compat/utils"],
+    ["@/views/system/role/components/RoleSelect.vue", "yuheng-ui/compat/views/system/role/components/RoleSelect.vue"],
+    ["@/views/system/user/components/UserSelectV2.vue", "yuheng-ui/compat/views/system/user/components/UserSelectV2.vue"]
+  ],
+  "mappings": [
+    { "source": "template-mes/controller", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/mes/controller" },
+    { "source": "template-mes/dal", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/mes/dal" },
+    { "source": "template-mes/enums", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/mes/enums" },
+    { "source": "template-mes/framework", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/mes/framework" },
+    { "source": "template-mes/service", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/mes/service" },
+    { "source": "template-mes/db/changelog", "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/mes" },
+    { "source": "template-mes/resources/mapper", "target": "yuheng-demo-server/yuheng-demo-business/src/main/resources/mapper/mes" },
+    { "source": "template-mes/ui/api/mes", "target": "yuheng-demo-ui/src/api/mes" },
+    { "source": "template-mes/ui/mes", "target": "yuheng-demo-ui/src/views/mes" }
+  ]
+}

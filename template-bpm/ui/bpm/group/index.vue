@@ -132,8 +132,8 @@ const list = ref([]) // 列表的数据
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  name: null,
-  status: null,
+  name: undefined as string | undefined,
+  status: undefined as number | undefined,
   createTime: []
 })
 const queryFormRef = ref() // 搜索的表单

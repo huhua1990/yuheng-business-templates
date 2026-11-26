@@ -201,7 +201,7 @@ const isHeaderReadonly = computed(() =>
   ['stock', 'shipping', 'finish', 'detail'].includes(formType.value)
 ) // 是否只读
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '新增销售出库单',
     update: '编辑销售出库单',
     stock: '执行拣货',

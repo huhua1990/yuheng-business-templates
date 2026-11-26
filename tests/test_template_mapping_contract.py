@@ -15,6 +15,41 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class TemplateMappingContractTests(unittest.TestCase):
     CASES = {
+        "ai": {
+            "mapping": ROOT / "docs/template-ai-mapping.example.json",
+            "sources": {
+                "template-ai/controller", "template-ai/dal", "template-ai/enums",
+                "template-ai/framework", "template-ai/job", "template-ai/service",
+                "template-ai/tool", "template-ai/util", "template-ai/db/changelog",
+                "template-ai/ui/assets/ai", "template-ai/ui/assets/audio/response.mp3",
+                "template-ai/ui/assets/imgs/avatar.gif",
+                "template-ai/ui/api/ai", "template-ai/ui/ai",
+            },
+            "package": "com.yuheng.template.ai",
+            "extra_replacements": [
+                ["cn.iocoder.yudao.module.system", "com.yuheng.platform.module.system"],
+                ["cn.iocoder.yudao.module.infra", "com.yuheng.platform.module.infra"],
+                ["@/components/MarkdownView/index.vue", "yuheng-ui/compat/components/MarkdownView/index.vue"],
+                ["@/components/Tinyflow/Tinyflow.vue", "yuheng-ui/compat/components/Tinyflow/Tinyflow.vue"],
+                ["@/components/UploadFile/src/useUpload", "yuheng-ui/compat/components/UploadFile/src/useUpload"],
+                ["@/components/Icon", "yuheng-ui/compat/components/Icon"],
+                ["@/api/system/user", "yuheng-ui/compat/api/system/user"],
+                ["@/config/axios/config", "yuheng-ui/compat/config/axios/config"],
+                ["@/config/axios", "yuheng-ui/compat/config/axios"],
+                ["@/hooks/web/useMessage", "yuheng-ui/compat/hooks/web/useMessage"],
+                ["@/store/modules/tagsView", "yuheng-ui/compat/store/modules/tagsView"],
+                ["@/store/modules/user", "yuheng-ui/compat/store/modules/user"],
+                ["@/utils/auth", "yuheng-ui/compat/utils/auth"],
+                ["@/utils/constants", "yuheng-ui/compat/utils/constants"],
+                ["@/utils/dict", "yuheng-ui/compat/utils/dict"],
+                ["@/utils/download", "yuheng-ui/compat/utils/download"],
+                ["@/utils/file", "yuheng-ui/compat/utils/file"],
+                ["@/utils/formatTime", "yuheng-ui/compat/utils/formatTime"],
+                ["@/utils/permission", "yuheng-ui/compat/utils/permission"],
+                ["@/utils", "yuheng-ui/compat/utils"],
+                ["@/assets/ai/", "@/assets/ai/"]
+            ],
+        },
         "member": {
             "mapping": ROOT / "docs/template-member-mapping.example.json",
             "sources": {
@@ -84,7 +119,7 @@ class TemplateMappingContractTests(unittest.TestCase):
             },
             "package": "com.yuheng.template.crm",
         },
-        "bpm": {
+            "bpm": {
             "mapping": ROOT / "docs/template-bpm-mapping.example.json",
             "sources": {
                 "template-bpm/api",
@@ -100,6 +135,32 @@ class TemplateMappingContractTests(unittest.TestCase):
                 "template-bpm/ui/bpm",
             },
             "package": "com.yuheng.template.bpm",
+            "extra_replacements": [
+                ["@/utils/formCreate", "yuheng-ui/compat/utils/formCreate"],
+                ["@/utils/formatTime", "yuheng-ui/compat/utils/formatTime"],
+                ["@/utils/dict", "yuheng-ui/compat/utils/dict"],
+                ["@/utils/constants", "yuheng-ui/compat/utils/constants"],
+                ["@/utils/is", "yuheng-ui/compat/utils/is"],
+                ["@/utils/file", "yuheng-ui/compat/utils/file"],
+                ["@/utils/auth", "yuheng-ui/compat/utils/auth"],
+                ["@/utils/permission", "yuheng-ui/compat/utils/permission"],
+                ["@/utils/download", "yuheng-ui/compat/utils/download"],
+                ["@/utils/tree", "yuheng-ui/compat/utils/tree"],
+                ["@/utils/propTypes", "yuheng-ui/compat/utils/propTypes"],
+                ["@/utils/routerHelper", "yuheng-ui/compat/utils/routerHelper"],
+                ["@/utils/index", "yuheng-ui/compat/utils/index"],
+                ["@/api/system/user", "yuheng-ui/compat/api/system/user"],
+                ["@/api/system/dept", "yuheng-ui/compat/api/system/dept"],
+                ["@/api/system/area", "yuheng-ui/compat/api/system/area"],
+                ["@/api/infra/file", "yuheng-ui/compat/api/infra/file"],
+                ["@/store/modules/tagsView", "yuheng-ui/compat/store/modules/tagsView"],
+                ["@/store/modules/user", "yuheng-ui/compat/store/modules/user"],
+                ["@/store/modules/app", "yuheng-ui/compat/store/modules/app"],
+                ["@/hooks/web/useMessage", "yuheng-ui/compat/hooks/web/useMessage"],
+                ["@/hooks/web/useTagsView", "yuheng-ui/compat/hooks/web/useTagsView"],
+                ["@/components/UploadFile", "yuheng-ui/compat/components/UploadFile"],
+                ["@/config/axios", "yuheng-ui/compat/config/axios"],
+            ],
         },
         "wms": {
             "mapping": ROOT / "docs/template-wms-mapping.example.json",
@@ -139,6 +200,52 @@ class TemplateMappingContractTests(unittest.TestCase):
                 "template-oa/db/changelog", "template-oa/ui/api/oa", "template-oa/ui/oa",
             },
             "package": "com.yuheng.template.oa",
+        },
+        "iot": {
+            "mapping": ROOT / "docs/template-iot-mapping.example.json",
+            "sources": {
+                "template-iot/api", "template-iot/controller", "template-iot/convert",
+                "template-iot/core/cn/iocoder/yudao/module/iot/core", "template-iot/dal", "template-iot/enums",
+                "template-iot/core/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
+                "template-iot/framework", "template-iot/job", "template-iot/mq",
+                "template-iot/service", "template-iot/db/changelog",
+                "template-iot/resources/mapper", "template-iot/ui/api/iot",
+                "template-iot/ui/iot", "template-iot/ui/assets/imgs/iot",
+                "template-iot/ui/assets/svgs/iot",
+            },
+            "package": "com.yuheng.template.iot",
+            "extra_replacements": [
+                ["cn.iocoder.yudao.module.iot.core", "com.yuheng.demo.module.iot.core"],
+                ["cn.iocoder.yudao.framework.common", "com.yuheng.platform.framework.common"],
+                ["cn.iocoder.yudao.framework.mq", "com.yuheng.platform.framework.mq"],
+                ["cn.iocoder.yudao.module.system", "com.yuheng.platform.module.system"],
+                ["@/views/system/mail/template/components/MailTemplateSelect.vue", "yuheng-ui/compat/views/system/mail/template/components/MailTemplateSelect.vue"],
+                ["@/views/system/notify/template/components/NotifyTemplateSelect.vue", "yuheng-ui/compat/views/system/notify/template/components/NotifyTemplateSelect.vue"],
+                ["@/views/system/sms/template/components/SmsTemplateSelect.vue", "yuheng-ui/compat/views/system/sms/template/components/SmsTemplateSelect.vue"],
+                ["@/components/Map/src/utils", "yuheng-ui/compat/components/Map/src/utils"],
+                ["@/components/ContentWrap", "yuheng-ui/compat/components/ContentWrap"],
+                ["@/components/Pagination/index.vue", "yuheng-ui/compat/components/Pagination/index.vue"],
+                ["@/components/Crontab", "yuheng-ui/compat/components/Crontab"],
+                ["@/components/Dialog", "yuheng-ui/compat/components/Dialog"],
+                ["@/components/UploadFile", "yuheng-ui/compat/components/UploadFile"],
+                ["@/components/Echart", "yuheng-ui/compat/components/Echart"],
+                ["@/components/Map", "yuheng-ui/compat/components/Map"],
+                ["@/api/system/user", "yuheng-ui/compat/api/system/user"],
+                ["@/config/axios", "yuheng-ui/compat/config/axios"],
+                ["@/hooks/web/useMessage", "yuheng-ui/compat/hooks/web/useMessage"],
+                ["@/store/modules/tagsView", "yuheng-ui/compat/store/modules/tagsView"],
+                ["@/utils/auth", "yuheng-ui/compat/utils/auth"],
+                ["@/utils/constants", "yuheng-ui/compat/utils/constants"],
+                ["@/utils/cron", "yuheng-ui/compat/utils/cron"],
+                ["@/utils/dict", "yuheng-ui/compat/utils/dict"],
+                ["@/utils/download", "yuheng-ui/compat/utils/download"],
+                ["@/utils/formatTime", "yuheng-ui/compat/utils/formatTime"],
+                ["@/utils/is", "yuheng-ui/compat/utils/is"],
+                ["@/utils/propTypes", "yuheng-ui/compat/utils/propTypes"],
+                ["@/utils", "yuheng-ui/compat/utils"],
+                ["@/assets/imgs/iot/", "@/assets/imgs/iot/"],
+                ["@/assets/svgs/iot/", "@/assets/svgs/iot/"]
+            ],
         },
     }
 
@@ -195,6 +302,232 @@ class TemplateMappingContractTests(unittest.TestCase):
                     },
                     boms,
                 )
+
+    def test_ai_mapping_declares_consumer_wiring_and_real_components(self):
+        mapping = load_mapping(ROOT / "docs/template-ai-mapping.example.json")
+        dependencies = mapping["consumerDependencies"]
+        self.assertIn("yuheng-server", {item["artifactId"] for item in dependencies["maven"]})
+        self.assertIn("spring-ai-starter-model-openai", {item["artifactId"] for item in dependencies["maven"]})
+        self.assertTrue({"@microsoft/fetch-event-source", "markmap-view", "markmap-lib", "markmap-toolbar", "markdown-it"}
+                        <= {item["name"] for item in dependencies["npm"]})
+        self.assertIn("@types/markdown-it", {item["name"] for item in dependencies["npmDevDependencies"]})
+        self.assertTrue({"compat/components/MarkdownView/index.vue", "compat/components/Tinyflow/Tinyflow.vue",
+                         "compat/components/UploadFile/src/useUpload", "compat/config/axios",
+                         "compat/config/axios/config", "compat/utils", "compat/utils/dict"}
+                        <= set(dependencies["yuhengUiSubpaths"]))
+        self.assertEqual("db/changelog/business/ai/changelog.yaml", mapping["consumerIntegration"]["liquibase"]["include"])
+        self.assertEqual(
+            {
+                "file": "yuheng-demo-ui/src/router/business.ts",
+                "componentRegistry": "const aiViewComponents = import.meta.glob('../views/ai/**/*.{vue,tsx}')",
+                "registration": "...aiViewComponents",
+            },
+            mapping["consumerIntegration"]["uiRoutes"],
+        )
+        self.assertEqual(
+            [
+                "template-ai/ui/assets/ai -> yuheng-demo-ui/src/assets/ai",
+                "template-ai/ui/assets/audio/response.mp3 -> yuheng-demo-ui/src/assets/audio/response.mp3",
+                "template-ai/ui/assets/imgs/avatar.gif -> yuheng-demo-ui/src/assets/imgs/avatar.gif",
+            ],
+            mapping["consumerIntegration"]["staticAssets"],
+        )
+        rendered = collect_sources(ROOT, mapping)
+        for alias in (b"cn.iocoder.yudao.module.system", b"cn.iocoder.yudao.module.infra",
+                      b"@/components/MarkdownView", b"@/components/Tinyflow", b"@/components/UploadFile"):
+            self.assertFalse(any(alias in value for value in rendered.values()), f"AI mapping left {alias!r}")
+        for alias in (b"@/config/axios", b"@/utils/dict", b"@/utils'"):
+            self.assertFalse(any(alias in value for value in rendered.values()), f"AI mapping left {alias!r}")
+        workflow_api = rendered[
+            "yuheng-demo-ui/src/api/ai/workflow/index.ts"
+        ].decode("utf-8")
+        self.assertIn("getWorkflowPage = async (params: AiWorkflowPageReqVO)", workflow_api)
+        self.assertIn("getWorkflow = async (id: number | string)", workflow_api)
+        self.assertIn("deleteWorkflow = async (id: number)", workflow_api)
+
+    def test_iot_mapping_declares_consumer_wiring_and_p2_runtime_boundaries(self):
+        mapping = load_mapping(ROOT / "docs/template-iot-mapping.example.json")
+        dependencies = mapping["consumerDependencies"]
+        self.assertIn("yuheng-server", {item["artifactId"] for item in dependencies["maven"]})
+        self.assertIn("yuheng-spring-boot-starter-mq", {item["artifactId"] for item in dependencies["maven"]})
+        self.assertTrue(
+            {"taos-jdbcdriver", "iotdb-jdbc", "rocketmq-spring-boot-starter", "spring-kafka",
+             "spring-rabbit", "org.eclipse.paho.client.mqttv3", "okhttp"}
+            <= {item["artifactId"] for item in dependencies["maven"]}
+        )
+        self.assertTrue(
+            {"compat/config/axios", "compat/utils", "compat/utils/dict", "compat/utils/formatTime",
+             "compat/components/UploadFile", "compat/components/Map", "compat/components/Echart",
+             "compat/api/system/user", "compat/views/system/mail/template/components/MailTemplateSelect.vue",
+             "compat/views/system/notify/template/components/NotifyTemplateSelect.vue",
+             "compat/views/system/sms/template/components/SmsTemplateSelect.vue"}
+            <= set(dependencies["yuhengUiSubpaths"])
+        )
+        self.assertEqual(
+            {
+                "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+                "include": "db/changelog/business/iot/changelog.yaml",
+            },
+            mapping["consumerIntegration"]["liquibase"],
+        )
+        self.assertEqual(
+            {
+                "file": "yuheng-demo-ui/src/router/business.ts",
+                "componentRegistry": "const iotViewComponents = import.meta.glob('../views/iot/**/*.{vue,tsx}')",
+                "registration": "...iotViewComponents",
+            },
+            mapping["consumerIntegration"]["uiRoutes"],
+        )
+        self.assertEqual("yudao.iot.message-bus.type=local", mapping["consumerIntegration"]["runtimeProperties"][0])
+        self.assertEqual(
+            {
+                "source": "template-iot/framework/storage/config/IotStorageInitRunner.java",
+                "reason": "P2 excludes external TDengine/IoTDB startup validation; source remains available for P3 integration.",
+            },
+            mapping["consumerIntegration"]["runtimeExcludes"][0],
+        )
+        self.assertEqual(
+            [{
+                "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+                "mapping": "/admin-api/iot/**",
+                "handler": "iot404",
+            }],
+            mapping["consumerIntegration"]["disabledRoutesToRemove"],
+        )
+        mappings = {item["source"]: item for item in mapping["mappings"]}
+        self.assertIn("template-iot/core/cn/iocoder/yudao/module/iot/core", mappings)
+        self.assertEqual(
+            ["storage/config/IotStorageInitRunner.java"],
+            mappings["template-iot/framework"]["exclude"],
+        )
+        rendered = collect_sources(ROOT, mapping)
+        self.assertIn(
+            "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/core/messagebus/core/local/IotLocalMessageBus.java",
+            rendered,
+        )
+        self.assertEqual(
+            b"com.yuheng.demo.module.iot.core.messagebus.config.IotMessageBusAutoConfiguration",
+            rendered["yuheng-demo-server/yuheng-demo-business/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports"].strip(),
+        )
+        self.assertNotIn(
+            "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/framework/storage/config/IotStorageInitRunner.java",
+            rendered,
+        )
+        self.assertIn("yuheng-demo-ui/src/views/iot/product/category/index.vue", rendered)
+        self.assertIn("yuheng-demo-ui/src/api/iot/product/category/index.ts", rendered)
+        for old, new in mapping["replacements"]:
+            if old.startswith("@/"):
+                self.assertTrue(new.startswith("yuheng-ui/compat/") or new.startswith("@/assets/"), (old, new))
+        for alias in (b"cn.iocoder.yudao.module.iot.core", b"cn.iocoder.yudao.framework.common",
+                      b"cn.iocoder.yudao.framework.mq", b"@/components/", b"@/utils/",
+                      b"@/api/system/", b"@/views/system/"):
+            self.assertFalse(any(alias in value for value in rendered.values()), f"IoT mapping left {alias!r}")
+        category_api = rendered["yuheng-demo-ui/src/api/iot/product/category/index.ts"].decode("utf-8")
+        self.assertIn("getProductCategoryPage", category_api)
+        self.assertIn("createProductCategory", category_api)
+        self.assertIn("updateProductCategory", category_api)
+        self.assertIn("deleteProductCategory", category_api)
+        product_api = rendered["yuheng-demo-ui/src/api/iot/product/product/index.ts"].decode("utf-8")
+        self.assertIn("interface IotProductPageReqVO extends PageParam", product_api)
+        self.assertIn("getProductPage: async (params: IotProductPageReqVO)", product_api)
+        self.assertIn("exportProduct: async (params: IotProductPageReqVO)", product_api)
+
+    def test_iot_mapping_declares_direct_ui_runtime_dependencies(self):
+        mapping = load_mapping(ROOT / "docs/template-iot-mapping.example.json")
+        npm_dependencies = {item["name"] for item in mapping["consumerDependencies"]["npm"]}
+        self.assertTrue(
+            {"@element-plus/icons-vue", "@vueuse/core", "axios", "dayjs", "echarts", "highlight.js",
+             "lodash-es", "vue-types"}
+            <= npm_dependencies
+        )
+
+    def test_mes_mapping_declares_full_consumer_wiring(self):
+        mapping = load_mapping(ROOT / "docs/template-mes-mapping.example.json")
+        self.assertEqual("mes", mapping["module"])
+        sources = {item["source"] for item in mapping["mappings"]}
+        self.assertEqual(
+            {
+                "template-mes/controller", "template-mes/dal", "template-mes/enums",
+                "template-mes/framework", "template-mes/service", "template-mes/db/changelog",
+                "template-mes/resources/mapper", "template-mes/ui/api/mes", "template-mes/ui/mes",
+            },
+            sources,
+        )
+        self.assertEqual(
+            {
+                "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+                "include": "db/changelog/business/mes/changelog.yaml",
+            },
+            mapping["consumerIntegration"]["liquibase"],
+        )
+        self.assertEqual(
+            {
+                "file": "yuheng-demo-ui/src/router/business.ts",
+                "componentRegistry": "const mesViewComponents = import.meta.glob('../views/mes/**/*.{vue,tsx}')",
+                "registration": "...mesViewComponents",
+            },
+            mapping["consumerIntegration"]["uiRoutes"],
+        )
+        self.assertTrue(
+            {"dhtmlx-gantt", "jsbarcode", "qrcode", "tyme4ts"}
+            <= {item["name"] for item in mapping["consumerDependencies"]["npm"]}
+        )
+        rendered = collect_sources(ROOT, mapping)
+        self.assertIn(
+            "yuheng-demo-server/yuheng-demo-business/src/main/resources/mapper/mes/qc/pendinginspect/MesQcPendingInspectMapper.xml",
+            rendered,
+        )
+        self.assertIn(
+            "yuheng-demo-ui/src/views/mes/md/unitmeasure/index.vue",
+            rendered,
+        )
+        self.assertIn(
+            "yuheng-demo-ui/src/api/mes/md/unitmeasure/index.ts",
+            rendered,
+        )
+        for old, _ in mapping["replacements"]:
+            if old.startswith("@/"):
+                self.assertTrue(any(alias in old for alias in (
+                    "@/api/mes/", "@/views/mes/", "@/api/system/", "@/views/system/",
+                    "@/components/", "@/utils", "@/config/", "@/hooks/",
+                )), old)
+        for alias in (b"com.yuheng.template.mes", b"@/config/axios", b"@/utils/"):
+            self.assertFalse(any(alias in value for value in rendered.values()), f"MES mapping left {alias!r}")
+        type_dependencies = {
+            item["name"] for item in mapping["consumerDependencies"]["npmDevDependencies"]
+        }
+        self.assertIn("@types/qrcode", type_dependencies)
+        task_dialog = rendered[
+            "yuheng-demo-ui/src/views/mes/pro/task/components/ProTaskSelectDialog.vue"
+        ].decode("utf-8")
+        self.assertIn("{ DICT_TYPE, getDictLabel } from 'yuheng-ui/compat/utils/dict'", task_dialog)
+        barcode_detail = rendered[
+            "yuheng-demo-ui/src/views/mes/wm/barcode/components/BarcodeDetail.vue"
+        ].decode("utf-8")
+        self.assertIn("{ escapeHtml } from 'yuheng-ui/compat/utils'", barcode_detail)
+
+    def test_mes_strict_consumer_imports_and_barcode_key_types(self):
+        dict_imports = {
+            "template-mes/ui/mes/dv/checkplan/components/DvCheckPlanSelectDialog.vue": "import { DICT_TYPE, getDictLabel } from '@/utils/dict'",
+            "template-mes/ui/mes/pro/task/components/ProTaskSelectDialog.vue": "import { DICT_TYPE, getDictLabel } from '@/utils/dict'",
+            "template-mes/ui/mes/pro/workorder/components/ProWorkOrderSelectDialog.vue": "import { DICT_TYPE, getDictLabel, getIntDictOptions } from '@/utils/dict'",
+            "template-mes/ui/mes/wm/salesnotice/components/WmSalesNoticeSelectDialog.vue": "import { DICT_TYPE, getIntDictOptions, getDictLabel } from '@/utils/dict'",
+            "template-mes/ui/mes/wm/stocktaking/plan/components/StockTakingPlanSelect.vue": "import { DICT_TYPE, getDictLabel } from '@/utils/dict'",
+        }
+        for relative, expected_import in dict_imports.items():
+            source = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn(expected_import, source, relative)
+            self.assertNotIn("getDictLabel } from '@/utils/formatTime'", source, relative)
+        barcode = (ROOT / "template-mes/ui/mes/wm/barcode/components/Barcode.vue").read_text(encoding="utf-8")
+        self.assertIn("props.format as BarcodeFormatEnum", barcode)
+
+    def test_mes_form_titles_use_safe_string_keying(self):
+        unsafe = []
+        for source in (ROOT / "template-mes/ui/mes").rglob("*.vue"):
+            text = source.read_text(encoding="utf-8")
+            if "titles[formType.value]" in text and "const titles: Record<string, string> = {" not in text:
+                unsafe.append(source.relative_to(ROOT).as_posix())
+        self.assertEqual([], unsafe, "MES form titles must support the full string form mode")
 
     def test_oa_mapping_declares_optional_bpm_and_core_consumption(self):
         mapping = load_mapping(ROOT / "docs/template-oa-mapping.example.json")
@@ -267,6 +600,12 @@ class TemplateMappingContractTests(unittest.TestCase):
                         ["com.yuheng.template.bpm", "com.yuheng.demo.module.bpm"],
                         ["cn.iocoder.yudao.module.bpm", "com.yuheng.demo.module.bpm"],
                     ])
+                if module == "bpm":
+                    expected_replacements.extend(case["extra_replacements"])
+                if module == "ai":
+                    expected_replacements.extend(case["extra_replacements"])
+                if module == "iot":
+                    expected_replacements.extend(case["extra_replacements"])
                 if module == "hrm":
                     expected_replacements.extend([
                         ["com.yuheng.template.bpm", "com.yuheng.demo.module.bpm"],
@@ -468,7 +807,9 @@ class TemplateMappingContractTests(unittest.TestCase):
             payload["consumerDependencies"]["maven"],
         )
         self.assertIn("optional", payload["consumerDependencies"]["reason"].lower())
-        self.assertIn("消费端 POM", (ROOT / "template-bpm/README.md").read_text(encoding="utf-8"))
+        readme = (ROOT / "template-bpm/README.md").read_text(encoding="utf-8")
+        self.assertIn("消费端 POM", readme)
+        self.assertIn("P3", readme)
         self.assertEqual(
             {
                 "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
@@ -479,11 +820,72 @@ class TemplateMappingContractTests(unittest.TestCase):
         self.assertEqual(
             {
                 "file": "yuheng-demo-ui/src/router/business.ts",
-                "componentRegistry": "const bpmViewComponents = import.meta.glob('../views/bpm/**/*.{vue,tsx}')",
+                "componentRegistry": "const bpmViewComponents = import.meta.glob('../views/bpm/{category,group,processExpression,processListener,processInstance,task}/**/*.{vue,tsx}')",
                 "registration": "...bpmViewComponents",
             },
             payload["consumerIntegration"]["uiRoutes"],
         )
+        expected_p3_ui = [
+            "form/**",
+            "model/**",
+            "simple/**",
+            "oa/leave/**",
+            "processInstance/create/**",
+            "processInstance/detail/**",
+            "processInstance/report/**",
+            "task/copy/**",
+        ]
+        self.assertEqual(expected_p3_ui, payload["consumerDependencies"]["uiP3Excludes"])
+        ui_mapping = next(
+            item for item in payload["mappings"] if item["source"] == "template-bpm/ui/bpm"
+        )
+        self.assertEqual(expected_p3_ui, ui_mapping["exclude"])
+        self.assertEqual(
+            sorted({new.replace("yuheng-ui/", "") for old, new in payload["replacements"] if old.startswith("@/")}),
+            sorted(payload["consumerDependencies"]["yuhengUiSubpaths"]),
+        )
+        for old, new in payload["replacements"]:
+            if old.startswith("@/"):
+                self.assertTrue(new.startswith("yuheng-ui/compat/"), (old, new))
+        rendered = collect_sources(ROOT, payload)
+        bpm_ui = {
+            path: content
+            for path, content in rendered.items()
+            if path.startswith("yuheng-demo-ui/src/views/bpm/")
+            or path.startswith("yuheng-demo-ui/src/api/bpm/")
+        }
+        self.assertTrue(bpm_ui)
+        self.assertFalse(
+            any(
+                old.encode() in content
+                for old, _ in payload["replacements"]
+                for content in bpm_ui.values()
+            ),
+            "BPM P2 UI mapping must not require consumer-private aliases",
+        )
+        self.assertEqual(
+            {
+                "category", "group", "processExpression", "processListener",
+                "processInstance", "task", "utils",
+            },
+            {
+                Path(path).relative_to("yuheng-demo-ui/src/views/bpm").parts[0]
+                for path in bpm_ui
+                if path.startswith("yuheng-demo-ui/src/views/bpm/")
+            },
+        )
+        group_page = (ROOT / "template-bpm/ui/bpm/group/index.vue").read_text(encoding="utf-8")
+        self.assertIn("name: undefined as string | undefined", group_page)
+        self.assertIn("status: undefined as number | undefined", group_page)
+        listener_form = (ROOT / "template-bpm/ui/bpm/processListener/ProcessListenerForm.vue").read_text(encoding="utf-8")
+        self.assertIn("from './constants'", listener_form)
+        listener_constants = (ROOT / "template-bpm/ui/bpm/processListener/constants.ts").read_text(encoding="utf-8")
+        self.assertIn("export const BPM_PROCESS_LISTENER_EXECUTION_EVENT_OPTIONS", listener_constants)
+        for relative, marker in (
+            ("template-bpm/ui/bpm/processInstance/constants.ts", "export const BpmProcessInstanceStatus"),
+            ("template-bpm/ui/bpm/utils/formatPast.ts", "export function formatPast2(ms: number): string"),
+        ):
+            self.assertIn(marker, (ROOT / relative).read_text(encoding="utf-8"))
         core_bom = ROOT.parent / "yuheng-core/yuheng-dependencies/pom.xml"
         core_bom_text = core_bom.read_text(encoding="utf-8")
         self.assertIn("<artifactId>flowable-bpmn-layout</artifactId>", core_bom_text)

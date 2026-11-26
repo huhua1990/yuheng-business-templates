@@ -1,0 +1,193 @@
+{
+  "module": "iot",
+  "consumerDependencies": {
+    "mavenBoms": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-dependencies",
+        "versionSource": "same yuheng-core release manifest as yuheng-server",
+        "reason": "Align the IoT source snapshot's TDengine, IoTDB, RocketMQ, MQTT, and OkHttp dependency versions with the consumer Core line."
+      }
+    ],
+    "maven": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-server",
+        "versionSource": "same yuheng-core release manifest as yuheng-dependencies",
+        "reason": "IoT consumes Core platform services, MyBatis, Quartz, Redis, and the Core MQ starter."
+      },
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-spring-boot-starter-mq",
+        "versionSource": "same yuheng-core release manifest as yuheng-server",
+        "reason": "IoT Core auto-configuration imports Core Redis MQ types even when the local message bus is selected."
+      },
+      {
+        "groupId": "com.taosdata.jdbc",
+        "artifactId": "taos-jdbcdriver",
+        "versionSource": "yuheng-core BOM",
+        "reason": "Compile the upstream TDengine DAO and mapper sources; runtime storage remains outside P2."
+      },
+      {
+        "groupId": "org.apache.iotdb",
+        "artifactId": "iotdb-jdbc",
+        "versionSource": "yuheng-core BOM",
+        "reason": "Compile the upstream IoTDB DAO and mapper sources; runtime storage remains outside P2."
+      },
+      {
+        "groupId": "com.squareup.okhttp3",
+        "artifactId": "okhttp",
+        "versionSource": "yuheng-core BOM",
+        "reason": "IoT device communication and data rule actions reference OkHttp."
+      },
+      {
+        "groupId": "org.eclipse.paho",
+        "artifactId": "org.eclipse.paho.client.mqttv3",
+        "versionSource": "yuheng-core BOM",
+        "reason": "Compile the conditional MQTT data sink implementation; no broker is contacted in P2."
+      },
+      {
+        "groupId": "org.apache.rocketmq",
+        "artifactId": "rocketmq-spring-boot-starter",
+        "versionSource": "yuheng-core BOM",
+        "reason": "Compile IoT's optional RocketMQ sink and Core message-bus implementation; local bus is selected in P2."
+      },
+      {
+        "groupId": "org.springframework.kafka",
+        "artifactId": "spring-kafka",
+        "versionSource": "yuheng Core MQ starter dependency management",
+        "reason": "Compile the conditional Kafka IoT sink and Core message-bus implementation."
+      },
+      {
+        "groupId": "org.springframework.amqp",
+        "artifactId": "spring-rabbit",
+        "versionSource": "Spring Boot BOM imported by yuheng-core",
+        "reason": "Compile the conditional RabbitMQ IoT sink and Core message-bus implementation."
+      }
+    ],
+    "npm": [
+      { "name": "@element-plus/icons-vue", "versionSource": "yuheng-ui package.json" },
+      { "name": "@vueuse/core", "versionSource": "yuheng-ui package.json" },
+      { "name": "axios", "versionSource": "yuheng-ui package.json", "reason": "IoT pages import Axios types directly." },
+      { "name": "dayjs", "versionSource": "yuheng-ui package.json" },
+      { "name": "echarts", "versionSource": "yuheng-ui package.json" },
+      { "name": "highlight.js", "versionSource": "yuheng-ui package.json" },
+      { "name": "lodash-es", "versionSource": "yuheng-ui package.json" },
+      { "name": "vue-types", "versionSource": "yuheng-ui package.json", "reason": "IoT device components import VueTypes directly." }
+    ],
+    "yuhengUiSubpaths": [
+      "compat/api/system/user",
+      "compat/components/ContentWrap",
+      "compat/components/Crontab",
+      "compat/components/Dialog",
+      "compat/components/Echart",
+      "compat/components/Map",
+      "compat/components/Map/src/utils",
+      "compat/components/Pagination/index.vue",
+      "compat/components/UploadFile",
+      "compat/config/axios",
+      "compat/hooks/web/useMessage",
+      "compat/store/modules/tagsView",
+      "compat/utils",
+      "compat/utils/auth",
+      "compat/utils/constants",
+      "compat/utils/cron",
+      "compat/utils/dict",
+      "compat/utils/download",
+      "compat/utils/formatTime",
+      "compat/utils/is",
+      "compat/utils/propTypes",
+      "compat/views/system/mail/template/components/MailTemplateSelect.vue",
+      "compat/views/system/notify/template/components/NotifyTemplateSelect.vue",
+      "compat/views/system/sms/template/components/SmsTemplateSelect.vue"
+    ],
+    "reason": "Versions follow the upstream IoT POM and yuheng-ui export map. IoT Core and UI source snapshots are MIT-licensed, pinned in docs/iot-upstream-sources.md, and copied into the template rather than introduced as runtime source dependencies."
+  },
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/iot/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const iotViewComponents = import.meta.glob('../views/iot/**/*.{vue,tsx}')",
+      "registration": "...iotViewComponents"
+    },
+    "disabledRoutesToRemove": [
+      {
+        "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+        "mapping": "/admin-api/iot/**",
+        "handler": "iot404"
+      }
+    ],
+    "runtimeProperties": ["yudao.iot.message-bus.type=local"],
+    "runtimeExcludes": [
+      {
+        "source": "template-iot/framework/storage/config/IotStorageInitRunner.java",
+        "reason": "P2 excludes external TDengine/IoTDB startup validation; source remains available for P3 integration."
+      }
+    ],
+    "staticAssets": [
+      "template-iot/ui/assets/imgs/iot -> yuheng-demo-ui/src/assets/imgs/iot",
+      "template-iot/ui/assets/svgs/iot -> yuheng-demo-ui/src/assets/svgs/iot"
+    ],
+    "menuPermissionSource": {
+      "source": "ruoyi-vue-pro/sql/mysql/ruoyi-vue-pro.sql",
+      "revision": "128a0e3bd3847d11b7f2f9e169dd36fce3b0b581",
+      "range": "IoT product-category menu entries 874-878",
+      "permissions": ["iot:product-category:query", "iot:product-category:create", "iot:product-category:update", "iot:product-category:delete"]
+    }
+  },
+  "replacements": [
+    ["com.yuheng.template.iot", "com.yuheng.demo.module.iot"],
+    ["cn.iocoder.yudao.module.iot.core", "com.yuheng.demo.module.iot.core"],
+    ["cn.iocoder.yudao.framework.common", "com.yuheng.platform.framework.common"],
+    ["cn.iocoder.yudao.framework.mq", "com.yuheng.platform.framework.mq"],
+    ["cn.iocoder.yudao.module.system", "com.yuheng.platform.module.system"],
+    ["@/views/system/mail/template/components/MailTemplateSelect.vue", "yuheng-ui/compat/views/system/mail/template/components/MailTemplateSelect.vue"],
+    ["@/views/system/notify/template/components/NotifyTemplateSelect.vue", "yuheng-ui/compat/views/system/notify/template/components/NotifyTemplateSelect.vue"],
+    ["@/views/system/sms/template/components/SmsTemplateSelect.vue", "yuheng-ui/compat/views/system/sms/template/components/SmsTemplateSelect.vue"],
+    ["@/components/Map/src/utils", "yuheng-ui/compat/components/Map/src/utils"],
+    ["@/components/ContentWrap", "yuheng-ui/compat/components/ContentWrap"],
+    ["@/components/Pagination/index.vue", "yuheng-ui/compat/components/Pagination/index.vue"],
+    ["@/components/Crontab", "yuheng-ui/compat/components/Crontab"],
+    ["@/components/Dialog", "yuheng-ui/compat/components/Dialog"],
+    ["@/components/UploadFile", "yuheng-ui/compat/components/UploadFile"],
+    ["@/components/Echart", "yuheng-ui/compat/components/Echart"],
+    ["@/components/Map", "yuheng-ui/compat/components/Map"],
+    ["@/api/system/user", "yuheng-ui/compat/api/system/user"],
+    ["@/config/axios", "yuheng-ui/compat/config/axios"],
+    ["@/hooks/web/useMessage", "yuheng-ui/compat/hooks/web/useMessage"],
+    ["@/store/modules/tagsView", "yuheng-ui/compat/store/modules/tagsView"],
+    ["@/utils/auth", "yuheng-ui/compat/utils/auth"],
+    ["@/utils/constants", "yuheng-ui/compat/utils/constants"],
+    ["@/utils/cron", "yuheng-ui/compat/utils/cron"],
+    ["@/utils/dict", "yuheng-ui/compat/utils/dict"],
+    ["@/utils/download", "yuheng-ui/compat/utils/download"],
+    ["@/utils/formatTime", "yuheng-ui/compat/utils/formatTime"],
+    ["@/utils/is", "yuheng-ui/compat/utils/is"],
+    ["@/utils/propTypes", "yuheng-ui/compat/utils/propTypes"],
+    ["@/utils", "yuheng-ui/compat/utils"],
+    ["@/assets/imgs/iot/", "@/assets/imgs/iot/"],
+    ["@/assets/svgs/iot/", "@/assets/svgs/iot/"]
+  ],
+  "mappings": [
+    { "source": "template-iot/api", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/api" },
+    { "source": "template-iot/controller", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/controller" },
+    { "source": "template-iot/convert", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/convert" },
+    { "source": "template-iot/core/cn/iocoder/yudao/module/iot/core", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/core" },
+    { "source": "template-iot/core/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports", "target": "yuheng-demo-server/yuheng-demo-business/src/main/resources/META-INF/spring/" },
+    { "source": "template-iot/dal", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/dal" },
+    { "source": "template-iot/enums", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/enums" },
+    { "source": "template-iot/framework", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/framework", "exclude": ["storage/config/IotStorageInitRunner.java"] },
+    { "source": "template-iot/job", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/job" },
+    { "source": "template-iot/mq", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/mq" },
+    { "source": "template-iot/service", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/iot/service" },
+    { "source": "template-iot/db/changelog", "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/iot" },
+    { "source": "template-iot/resources/mapper", "target": "yuheng-demo-server/yuheng-demo-business/src/main/resources/mapper/iot" },
+    { "source": "template-iot/ui/api/iot", "target": "yuheng-demo-ui/src/api/iot" },
+    { "source": "template-iot/ui/iot", "target": "yuheng-demo-ui/src/views/iot" },
+    { "source": "template-iot/ui/assets/imgs/iot", "target": "yuheng-demo-ui/src/assets/imgs/iot" },
+    { "source": "template-iot/ui/assets/svgs/iot", "target": "yuheng-demo-ui/src/assets/svgs/iot" }
+  ]
+}

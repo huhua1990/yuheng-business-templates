@@ -28,9 +28,9 @@ export const AiMindMapApi = {
     ctrl
   }: {
     data: AiMindMapGenerateReqVO
-    onMessage?: (res: any) => void
-    onError?: (...args: any[]) => void
-    onClose?: (...args: any[]) => void
+    onMessage?: Parameters<typeof fetchEventSource>[1]['onmessage']
+    onError?: Parameters<typeof fetchEventSource>[1]['onerror']
+    onClose?: Parameters<typeof fetchEventSource>[1]['onclose']
     ctrl: AbortController
   }) => {
     const token = getAccessToken()

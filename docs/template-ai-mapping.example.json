@@ -1,0 +1,118 @@
+{
+  "module": "ai",
+  "consumerDependencies": {
+    "mavenBoms": [
+      {
+        "groupId": "com.yuheng",
+        "artifactId": "yuheng-dependencies",
+        "versionSource": "same Core release manifest as yuheng-server",
+        "reason": "Import Core dependency management and its Spring AI BOM."
+      }
+    ],
+    "maven": [
+      {"groupId": "com.yuheng", "artifactId": "yuheng-server", "versionSource": "same yuheng-core release manifest as yuheng-dependencies"},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-model-openai", "version": "1.1.8", "exclusions": ["io.swagger.core.v3:swagger-annotations-jakarta"]},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-model-azure-openai", "version": "1.1.8"},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-model-anthropic", "version": "1.1.8"},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-model-deepseek", "version": "1.1.8"},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-model-ollama", "version": "1.1.8"},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-model-stability-ai", "version": "1.1.8"},
+      {"groupId": "com.alibaba.cloud.ai", "artifactId": "spring-ai-alibaba-starter-dashscope", "version": "1.1.2.2"},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-vector-store-qdrant", "version": "1.1.8"},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-vector-store-redis", "version": "1.1.8"},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-vector-store-milvus", "version": "1.1.8", "exclusions": ["org.slf4j:slf4j-reload4j"]},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-tika-document-reader", "version": "1.1.8", "exclusions": ["org.springframework.cloud:spring-cloud-function-context", "org.springframework.cloud:spring-cloud-function-core"]},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-mcp-server-webmvc", "version": "1.1.8", "exclusions": ["io.swagger.core.v3:swagger-annotations-jakarta"]},
+      {"groupId": "org.springframework.ai", "artifactId": "spring-ai-starter-mcp-client", "version": "1.1.8"},
+      {"groupId": "dev.tinyflow", "artifactId": "tinyflow-java-core", "version": "1.2.6", "exclusions": ["com.jfinal:enjoy", "com.agentsflex:agents-flex-store-elasticsearch", "com.agentsflex:agents-flex-search-engine-es", "org.codehaus.groovy:groovy-all", "org.slf4j:slf4j-simple", "org.apache.logging.log4j:log4j-slf4j-impl", "org.slf4j:slf4j-reload4j", "com.alibaba:fastjson"]}
+    ],
+    "npm": [
+      {"name": "axios", "versionSource": "yuheng-ui package.json compat imports"},
+      {"name": "@element-plus/icons-vue", "versionSource": "yuheng-ui package.json"},
+      {"name": "@microsoft/fetch-event-source", "version": "2.0.1"},
+      {"name": "@vueuse/core", "versionSource": "yuheng-ui package.json"},
+      {"name": "dayjs", "versionSource": "yuheng-ui package.json"},
+      {"name": "echarts", "versionSource": "yuheng-ui package.json"},
+      {"name": "highlight.js", "versionSource": "yuheng-ui package.json"},
+      {"name": "lodash-es", "versionSource": "yuheng-ui package.json"},
+      {"name": "markdown-it", "version": "14.1.1"},
+      {"name": "markmap-lib", "version": "0.18.12"},
+      {"name": "markmap-toolbar", "version": "0.18.12"},
+      {"name": "markmap-view", "version": "0.18.12"},
+      {"name": "vue-types", "versionSource": "yuheng-ui compat propTypes runtime and declarations"}
+    ],
+    "npmDevDependencies": [{"name": "@types/markdown-it", "versionSource": "upstream AI module TypeScript usage"}],
+    "yuhengUiSubpaths": [
+      "compat/api/system/user", "compat/components/Icon", "compat/components/MarkdownView/index.vue",
+      "compat/components/Tinyflow/Tinyflow.vue", "compat/components/UploadFile/src/useUpload",
+      "compat/config/axios", "compat/config/axios/config", "compat/hooks/web/useMessage",
+      "compat/store/modules/tagsView", "compat/store/modules/user", "compat/utils",
+      "compat/utils/auth", "compat/utils/constants", "compat/utils/dict", "compat/utils/download",
+      "compat/utils/file", "compat/utils/formatTime", "compat/utils/permission"
+    ],
+    "reason": "AI directly uses the listed Spring AI model, vector, Tika, MCP and Tinyflow backends plus the npm packages above. The dependency versions and conflict exclusions follow the upstream AI module POM and UI package. External model credentials and vector/MCP services remain consumer configuration."
+  },
+  "consumerIntegration": {
+    "liquibase": {
+      "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/changelog.yaml",
+      "include": "db/changelog/business/ai/changelog.yaml"
+    },
+    "uiRoutes": {
+      "file": "yuheng-demo-ui/src/router/business.ts",
+      "componentRegistry": "const aiViewComponents = import.meta.glob('../views/ai/**/*.{vue,tsx}')",
+      "registration": "...aiViewComponents"
+    },
+    "staticAssets": [
+      "template-ai/ui/assets/ai -> yuheng-demo-ui/src/assets/ai",
+      "template-ai/ui/assets/audio/response.mp3 -> yuheng-demo-ui/src/assets/audio/response.mp3",
+      "template-ai/ui/assets/imgs/avatar.gif -> yuheng-demo-ui/src/assets/imgs/avatar.gif"
+    ],
+    "disabledRoutesToRemove": [
+      {
+        "file": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/java/com/yuheng/demo/server/controller/DefaultController.java",
+        "mapping": "/admin-api/ai/**",
+        "handler": "ai404"
+      }
+    ]
+  },
+  "replacements": [
+    ["com.yuheng.template.ai", "com.yuheng.demo.module.ai"],
+    ["cn.iocoder.yudao.module.system", "com.yuheng.platform.module.system"],
+    ["cn.iocoder.yudao.module.infra", "com.yuheng.platform.module.infra"],
+    ["@/components/MarkdownView/index.vue", "yuheng-ui/compat/components/MarkdownView/index.vue"],
+    ["@/components/Tinyflow/Tinyflow.vue", "yuheng-ui/compat/components/Tinyflow/Tinyflow.vue"],
+    ["@/components/UploadFile/src/useUpload", "yuheng-ui/compat/components/UploadFile/src/useUpload"],
+    ["@/components/Icon", "yuheng-ui/compat/components/Icon"],
+    ["@/api/system/user", "yuheng-ui/compat/api/system/user"],
+    ["@/config/axios/config", "yuheng-ui/compat/config/axios/config"],
+    ["@/config/axios", "yuheng-ui/compat/config/axios"],
+    ["@/hooks/web/useMessage", "yuheng-ui/compat/hooks/web/useMessage"],
+    ["@/store/modules/tagsView", "yuheng-ui/compat/store/modules/tagsView"],
+    ["@/store/modules/user", "yuheng-ui/compat/store/modules/user"],
+    ["@/utils/auth", "yuheng-ui/compat/utils/auth"],
+    ["@/utils/constants", "yuheng-ui/compat/utils/constants"],
+    ["@/utils/dict", "yuheng-ui/compat/utils/dict"],
+    ["@/utils/download", "yuheng-ui/compat/utils/download"],
+    ["@/utils/file", "yuheng-ui/compat/utils/file"],
+    ["@/utils/formatTime", "yuheng-ui/compat/utils/formatTime"],
+    ["@/utils/permission", "yuheng-ui/compat/utils/permission"],
+    ["@/utils", "yuheng-ui/compat/utils"],
+    ["@/assets/ai/", "@/assets/ai/"]
+  ],
+  "mappings": [
+    {"source": "template-ai/controller", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/ai/controller"},
+    {"source": "template-ai/dal", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/ai/dal"},
+    {"source": "template-ai/enums", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/ai/enums"},
+    {"source": "template-ai/framework", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/ai/framework"},
+    {"source": "template-ai/job", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/ai/job"},
+    {"source": "template-ai/service", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/ai/service"},
+    {"source": "template-ai/tool", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/ai/tool"},
+    {"source": "template-ai/util", "target": "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/ai/util"},
+    {"source": "template-ai/db/changelog", "target": "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/ai"},
+    {"source": "template-ai/ui/assets/ai", "target": "yuheng-demo-ui/src/assets/ai"},
+    {"source": "template-ai/ui/assets/audio/response.mp3", "target": "yuheng-demo-ui/src/assets/audio/"},
+    {"source": "template-ai/ui/assets/imgs/avatar.gif", "target": "yuheng-demo-ui/src/assets/imgs/"},
+    {"source": "template-ai/ui/api/ai", "target": "yuheng-demo-ui/src/api/ai"},
+    {"source": "template-ai/ui/ai", "target": "yuheng-demo-ui/src/views/ai"}
+  ]
+}

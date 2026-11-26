@@ -3,6 +3,8 @@ import { fetchEventSource } from '@microsoft/fetch-event-source'
 import { getAccessToken } from '@/utils/auth'
 import { config } from '@/config/axios/config'
 
+type FetchEventSourceOptions = Parameters<typeof fetchEventSource>[1]
+
 // 聊天VO
 export interface ChatMessageVO {
   id: number // 编号
@@ -50,12 +52,12 @@ export const ChatMessageApi = {
   sendChatMessageStream: async (
     conversationId: number,
     content: string,
-    ctrl,
+    ctrl: AbortController,
     enableContext: boolean,
     enableWebSearch: boolean,
-    onMessage,
-    onError,
-    onClose,
+    onMessage?: FetchEventSourceOptions['onmessage'],
+    onError?: FetchEventSourceOptions['onerror'],
+    onClose?: FetchEventSourceOptions['onclose'],
     attachmentUrls?: string[]
   ) => {
     const token = getAccessToken()

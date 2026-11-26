@@ -119,7 +119,7 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('create') // 表单的类型：create - 新增；update - 修改；detail - 详情
 const isDetail = computed(() => formType.value === 'detail') // 是否只读
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '新增盘点方案',
     update: '编辑盘点方案',
     detail: '盘点方案详情'

@@ -111,6 +111,8 @@ AI 当前模板有 14 张 `ai_*` `@TableName` 实体表，均继承 `BaseDO`，�
 
 AI 草稿使用 14 个 changeset，长文本及 JSON/list 序列化字段使用 `TEXT` 或 `LONGTEXT`，普通索引依据当前 Mapper 的用户、状态、会话、知识库、任务和排序查询加入。隔离 MySQL 8.0.33 首次执行成功、重复执行 0 变更；14 张表均已创建且为空；预先存在 `ai_api_key` 时首个 changeset 的 precondition HALT。字段长度、默认值、完整索引契约和消费端业务调用仍未完成，状态保持 `generated-pending-verification`。
 
+2026-11-25 补充：隔离消费者消费闭环已记录于 `docs/verification/2026-11-25-ai-p2-consumer/verification.md`，包括最终 JAR 的冷装/重启、14 张表租户列、AI API/SQL、租户隔离和桌面 API key CRUD，以及历史数据下租户迁移预检 HALT。该证据不补足可信完整生产 DDL、精确长度/默认值、全部索引和初始化边界审查；矩阵状态仍为 `generated-pending-verification`。
+
 ## 2026-11-13 IoT 迁移草稿
 
 IoT 当前模板有 15 张关系型 `@TableName` 实体表；`IotDeviceMessageDO` 和 `IotDevicePropertyDO` 没有 `@TableName`，由 TDengine/IoTDB DAO 管理，已排除出 MySQL changelog。上游测试 SQL 只覆盖 9 张当前实体，并含过期的 `iot_device_data`、`iot_ota_record`，不能作为完整基线；公开 SQL 中未找到缺失当前表的完整 MySQL DDL。

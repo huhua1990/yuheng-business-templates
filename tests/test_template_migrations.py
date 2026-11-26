@@ -196,6 +196,7 @@ class AiMigrationTests(unittest.TestCase):
         self.assertTrue(entry.is_file(), "ai schema must be discoverable by consumer Liquibase")
         self.assertIn("001-ai-schema.sql", entry.read_text(encoding="utf-8"))
         self.assertIn("002-ai-query-indexes.sql", entry.read_text(encoding="utf-8"))
+        self.assertIn("003-ai-tenant-columns.sql", entry.read_text(encoding="utf-8"))
 
     def test_ai_query_indexes_cover_source_verified_composite_filters(self):
         migration = ROOT / "template-ai/db/changelog/002-ai-query-indexes.sql"
@@ -212,6 +213,55 @@ class AiMigrationTests(unittest.TestCase):
             text,
         )
         self.assertNotRegex(text, r"(?im)^\s*DROP\s+TABLE\s+")
+
+    def test_ai_tenant_migration_requires_empty_tables_and_adds_tenant_columns(self):
+        schema = (ROOT / "template-ai/db/changelog/001-ai-schema.sql").read_text(encoding="utf-8")
+        tables = re.findall(r"CREATE TABLE `([a-z0-9_]+)`", schema)
+        migration = ROOT / "template-ai/db/changelog/003-ai-tenant-columns.sql"
+        self.assertTrue(migration.is_file(), "AI tenant columns must be added in a forward changeset")
+        text = migration.read_text(encoding="utf-8")
+        normalized = re.sub(r"\s+", " ", text)
+
+        self.assertEqual(14, len(tables))
+        preflight = re.search(
+            r"--changeset yuheng-template-ai:ai-tenant-columns-000.*?(?=--changeset|\Z)",
+            text,
+            flags=re.DOTALL,
+        )
+        self.assertIsNotNone(preflight)
+        preflight_body = re.sub(r"\s+", " ", preflight.group(0))
+        self.assertIn("onFail:HALT", preflight_body)
+        self.assertIn("onError:HALT", preflight_body)
+        for table in tables:
+            self.assertIn(f"SELECT COUNT(*) FROM `{table}`", preflight_body)
+        self.assertIn("information_schema.columns", preflight_body)
+        self.assertIn("information_schema.statistics", preflight_body)
+        for table in tables:
+            self.assertIn(f"'{table}'", preflight_body)
+
+        table_changesets = {}
+        for changeset in re.finditer(
+            r"--changeset yuheng-template-ai:ai-tenant-columns-(?!000)(\d{3}).*?(?=--changeset|\Z)",
+            text,
+            flags=re.DOTALL,
+        ):
+            table_match = re.search(r"ALTER TABLE `([a-z0-9_]+)`", changeset.group(0))
+            self.assertIsNotNone(table_match)
+            table_changesets[table_match.group(1)] = changeset.group(0)
+
+        self.assertEqual(set(tables), set(table_changesets))
+        self.assertEqual(14, len(table_changesets))
+        for table in tables:
+            with self.subTest(table=table):
+                body = re.sub(r"\s+", " ", table_changesets[table])
+                self.assertRegex(
+                    body,
+                    rf"ALTER TABLE `{table}` ADD COLUMN `tenant_id` bigint NOT NULL, "
+                    rf"ADD KEY `idx_tenant_id` \(`tenant_id`\)",
+                )
+        self.assertEqual(15, len(re.findall(r"--changeset yuheng-template-ai:ai-tenant-columns-", text)))
+        self.assertNotRegex(normalized, r"(?i)UPDATE `[^`]+` SET `tenant_id`\s*=")
+        self.assertNotRegex(normalized, r"(?i)`tenant_id` bigint NOT NULL DEFAULT")
 
 
 class IotMigrationTests(unittest.TestCase):
@@ -231,6 +281,7 @@ class IotMigrationTests(unittest.TestCase):
         self.assertIn("`deleted` bit(1) NOT NULL DEFAULT b'0'", text)
         self.assertNotRegex(text, r"(?im)^\s*INSERT\s+INTO\s+")
         self.assertNotRegex(text, r"(?im)^\s*DROP\s+TABLE\s+")
+
 
     def test_iot_liquibase_entry_registers_the_formatted_sql_changelog(self):
         entry = ROOT / "template-iot/db/changelog/changelog.yaml"
@@ -261,6 +312,45 @@ class IotMigrationTests(unittest.TestCase):
         for statement in expected:
             with self.subTest(statement=statement):
                 self.assertIn(statement, text)
+        self.assertNotRegex(text, r"(?im)^\s*DROP\s+TABLE\s+")
+
+
+class MesTenantMigrationTests(unittest.TestCase):
+    def test_mes_tenant_migration_is_registered_and_protects_existing_data(self):
+        changelog = ROOT / "template-mes/db/changelog/changelog.yaml"
+        self.assertIn("003-mes-tenant-columns.sql", changelog.read_text(encoding="utf-8"))
+
+        schema = (ROOT / "template-mes/db/changelog/001-mes-schema.sql").read_text(encoding="utf-8")
+        tables = re.findall(r"CREATE TABLE `([a-z0-9_]+)`", schema)
+        self.assertEqual(133, len(tables))
+
+        migration = ROOT / "template-mes/db/changelog/003-mes-tenant-columns.sql"
+        self.assertTrue(migration.is_file(), "MES tenant columns must be added in a forward changeset")
+        text = migration.read_text(encoding="utf-8")
+        normalized = re.sub(r"\s+", " ", text)
+        preflight = re.search(
+            r"--changeset yuheng-template-mes:mes-tenant-columns-000.*?(?=--changeset|\Z)",
+            text,
+            flags=re.DOTALL,
+        )
+        self.assertIsNotNone(preflight)
+        preflight_body = re.sub(r"\s+", " ", preflight.group(0))
+        self.assertIn("onFail:HALT", preflight_body)
+        self.assertIn("onError:HALT", preflight_body)
+        self.assertIn("information_schema.columns", preflight_body)
+        self.assertIn("information_schema.statistics", preflight_body)
+        for table in tables:
+            self.assertIn(f"SELECT COUNT(*) FROM `{table}`", preflight_body)
+            self.assertIn(f"'{table}'", preflight_body)
+            with self.subTest(table=table):
+                self.assertRegex(
+                    normalized,
+                    rf"ALTER TABLE `{table}` ADD COLUMN `tenant_id` bigint NOT NULL, "
+                    rf"ADD KEY `idx_tenant_id` \(`tenant_id`\)",
+                )
+        self.assertEqual(134, len(re.findall(r"--changeset yuheng-template-mes:mes-tenant-columns-", text)))
+        self.assertNotRegex(normalized, r"(?i)UPDATE `[^`]+` SET `tenant_id`\s*=")
+        self.assertNotRegex(normalized, r"(?i)`tenant_id` bigint NOT NULL DEFAULT")
         self.assertNotRegex(text, r"(?im)^\s*DROP\s+TABLE\s+")
 
 

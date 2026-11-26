@@ -185,7 +185,7 @@ const isHeaderReadonly = computed(
 const isOuterType = computed(() => !!formData.value.type && Number(formData.value.type) === 2)
 const showDeliveryFields = computed(() => isOuterType.value && !!formData.value.deliveryFlag)
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '新增转移单',
     update: '编辑转移单',
     confirm: '到货确认',

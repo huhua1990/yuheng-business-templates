@@ -258,7 +258,7 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改；detail - 详情
 const activeTab = ref('line') // 当前激活的标签页
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '新增来料检验单',
     update: '修改来料检验单',
     detail: '查看来料检验单'

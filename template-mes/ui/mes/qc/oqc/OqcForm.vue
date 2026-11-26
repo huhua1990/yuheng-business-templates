@@ -265,7 +265,7 @@ const message = useMessage() // 消息弹窗
 
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '添加出货检验单',
     update: '修改出货检验单',
     detail: '查看出货检验单信息'

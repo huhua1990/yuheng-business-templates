@@ -123,7 +123,7 @@ const isFinish = computed(() => formType.value === 'finish') // 是否为完成�
 const isDetail = computed(() => ['detail', 'finish'].includes(formType.value)) // 是否为详情模式（表单禁用）
 const isHeaderReadonly = computed(() => ['stock', 'detail', 'finish'].includes(formType.value)) // 表头是否只读
 const dialogTitle = computed(() => {
-  const titles = {
+  const titles: Record<string, string> = {
     create: '新增领料出库单',
     update: '编辑领料出库单',
     stock: '执行拣货',

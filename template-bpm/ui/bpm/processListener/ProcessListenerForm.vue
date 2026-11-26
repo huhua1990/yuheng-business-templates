@@ -72,7 +72,7 @@
 import {
   BPM_PROCESS_LISTENER_EXECUTION_EVENT_OPTIONS,
   BPM_PROCESS_LISTENER_TASK_EVENT_OPTIONS
-} from '@/utils/constants'
+} from './constants'
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { ProcessListenerApi, ProcessListenerVO } from '@/api/bpm/processListener'
 import { CommonStatusEnum } from '@/utils/constants'

@@ -258,9 +258,12 @@ export const useMediaUploader = () => {
    * XHR onProgress 大文件下每秒触发 10-50 次，但 Math.round 后百分比有大量重复（一秒内可能十几次同一个数字）；
    * 在源头去重，能省掉 store 的 find + Object.assign + Vue reactivity 触发链
    */
-  const createUploadProgressHandler = (conversation: Conversation, clientMessageId: string) => {
+  const createUploadProgressHandler = (
+    conversation: Conversation,
+    clientMessageId: string
+  ): NonNullable<Parameters<typeof updateFile>[1]> => {
     let lastPercent = -1
-    return (event: ProgressEvent): void => {
+    return (event): void => {
       if (!event.total) {
         return
       }

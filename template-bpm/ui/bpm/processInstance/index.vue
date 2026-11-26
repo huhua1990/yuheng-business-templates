@@ -224,7 +224,7 @@ import * as ProcessInstanceApi from '@/api/bpm/processInstance'
 import { CategoryApi, CategoryVO } from '@/api/bpm/category'
 import { ProcessInstanceVO } from '@/api/bpm/processInstance'
 import * as DefinitionApi from '@/api/bpm/definition'
-import { BpmProcessInstanceStatus } from '@/utils/constants'
+import { BpmProcessInstanceStatus } from './constants'
 
 defineOptions({ name: 'BpmProcessInstanceMy' })
 
