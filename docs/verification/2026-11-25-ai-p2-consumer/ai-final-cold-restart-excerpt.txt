@@ -1,0 +1,15 @@
+2026-11-25 00:44:55.150 [main] INFO  com.yuheng.demo.server.YuhengDemoApplication:53 - Starting YuhengDemoApplication v0.1.0-SNAPSHOT using Java 21.0.11 with PID 9256 (/private/tmp/yuheng-ai-p2-20261124/yuheng-demo-server/yuheng-demo-server-bootstrap/target/yuheng-demo.jar started by huhua in /private/tmp/yuheng-ai-p2-20261124)
+2026-11-25 00:44:58.509 [main] INFO  liquibase.changelog:37 - Creating database history table with name: yuheng_ai_p2_final_20261125.DATABASECHANGELOG
+2026-11-25 00:44:58.658 [main] INFO  liquibase.changelog:37 - Reading from yuheng_ai_p2_final_20261125.DATABASECHANGELOG
+2026-11-25 00:44:59.035 [main] INFO  liquibase.changelog:37 - Reading from yuheng_ai_p2_final_20261125.DATABASECHANGELOG
+2026-11-25 00:45:10.479 [main] INFO  liquibase.util:37 - Run:                         90
+2026-11-25 00:45:10.479 [main] INFO  liquibase.util:37 - Previously run:               0
+2026-11-25 00:45:10.480 [main] INFO  liquibase.util:37 - Total change sets:           90
+2026-11-25 00:45:18.332 [main] INFO  com.yuheng.demo.server.YuhengDemoApplication:59 - Started YuhengDemoApplication in 23.771 seconds (process running for 24.19)
+2026-11-25 00:46:38.621 [main] INFO  com.yuheng.demo.server.YuhengDemoApplication:53 - Starting YuhengDemoApplication v0.1.0-SNAPSHOT using Java 21.0.11 with PID 9306 (/private/tmp/yuheng-ai-p2-20261124/yuheng-demo-server/yuheng-demo-server-bootstrap/target/yuheng-demo.jar started by huhua in /private/tmp/yuheng-ai-p2-20261124)
+2026-11-25 00:46:42.010 [main] INFO  liquibase.changelog:37 - Reading from yuheng_ai_p2_final_20261125.DATABASECHANGELOG
+2026-11-25 00:46:42.144 [main] INFO  liquibase.changelog:37 - Reading from yuheng_ai_p2_final_20261125.DATABASECHANGELOG
+2026-11-25 00:46:42.160 [main] INFO  liquibase.util:37 - Run:                          0
+2026-11-25 00:46:42.160 [main] INFO  liquibase.util:37 - Previously run:              90
+2026-11-25 00:46:42.161 [main] INFO  liquibase.util:37 - Total change sets:           90
+2026-11-25 00:46:50.109 [main] INFO  com.yuheng.demo.server.YuhengDemoApplication:59 - Started YuhengDemoApplication in 12.067 seconds (process running for 12.477)

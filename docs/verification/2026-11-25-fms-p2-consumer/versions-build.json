@@ -1,0 +1,37 @@
+{
+  "consumer": "cb9f770c0aeea9411382ceb047ceff6a40e00338",
+  "template": "64ea8b92c482833ee89363cee4256c61e01210e5",
+  "core": "c3c6d648239171e5c4db65a41d7bc611d4fe73f9",
+  "coreUiVersion": "0.1.0-SNAPSHOT",
+  "coreUiSha256": "e3d54b2b85497e6b319b7e92f316469c2731eac2d5b138fc33a0e3d3402d6dd0",
+  "registryPublished": false,
+  "governance": "0.2.0",
+  "knowledge": "0.1.0",
+  "versions": {
+    "java": "21.0.11",
+    "maven": "3.9.9",
+    "node": "22.23.2",
+    "pnpm": "11.25.0",
+    "vue-tsc": "3.2.8",
+    "typescript": "6.0.3",
+    "vite": "8.1.4",
+    "mysql": "8.0.33",
+    "liquibase": "4.31.1"
+  },
+  "frontend": {
+    "strict": true,
+    "consumerCompatShims": false,
+    "coreCompatSourceExclusions": false,
+    "coreCompatPathRemaps": false,
+    "skipLibCheck": true,
+    "moduleCount": 3759
+  },
+  "backend": {
+    "tests": 40,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "fmsSpecificTests": 0
+  },
+  "consumerPath": "/private/tmp/yuheng-fms-p2-clean-consumer.ythaWn/consumer"
+}

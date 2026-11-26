@@ -1,0 +1,213 @@
+Browser tab: 19, Title: "Yuheng Demo", URL: "http://127.0.0.1:48229/fms/config/account-set".
+1 AXWebArea Yuheng Demo, URL: 127.0.0.1:48229/fms/config/account-set
+	2 container
+		3 link Description: Yuheng Demo, Value: 127.0.0.1:48229/
+		4 menu bar
+			5 首页
+				6 text 首页
+			7 作者动态
+				8 text 作者动态
+			9 Boot 开发文档
+				10 text Boot 开发文档
+			11 Cloud 开发文档
+				12 text Cloud 开发文档
+			13 (collapsed) 系统管理, Secondary Actions: Expand
+				14 container
+					15 text 系统管理
+					16 image
+			17 (collapsed) 基础设施, Secondary Actions: Expand
+				18 container
+					19 text 基础设施
+					20 image
+			21 (collapsed) 支付管理, Secondary Actions: Expand
+				22 container
+					23 text 支付管理
+					24 image
+			25 (collapsed) 报表管理, Secondary Actions: Expand
+				26 container
+					27 text 报表管理
+					28 image
+			29 (collapsed) 工作流程, Secondary Actions: Expand
+				30 container
+					31 text 工作流程
+					32 image
+			33 (collapsed) 会员中心, Secondary Actions: Expand
+				34 container
+					35 text 会员中心
+					36 image
+			37 (collapsed) MALL 商城系统, Secondary Actions: Expand
+				38 container
+					39 text MALL 商城系统
+					40 image
+			41 (collapsed) EAM 资产管理, Secondary Actions: Expand
+				42 container
+					43 text EAM 资产管理
+					44 image
+			45 (collapsed) CRM 系统, Secondary Actions: Expand
+				46 container
+					47 text CRM 系统
+					48 image
+			49 (collapsed) ERP 系统, Secondary Actions: Expand
+				50 container
+					51 text ERP 系统
+					52 image
+			53 (collapsed) WMS 系统, Secondary Actions: Expand
+				54 container
+					55 text WMS 系统
+					56 image
+			57 (collapsed) MES 系统, Secondary Actions: Expand
+				58 container
+					59 text MES 系统
+					60 image
+			61 (collapsed) OA 办公协同, Secondary Actions: Expand
+				62 container
+					63 text OA 办公协同
+					64 image
+			65 (collapsed) HRM 人力资源, Secondary Actions: Expand
+				66 container
+					67 text HRM 人力资源
+					68 image
+			69 (expanded) FMS 财务管理, Secondary Actions: Collapse
+				70 container
+					71 text FMS 财务管理
+					72 image
+				73 menu
+					74 首页
+						75 text 首页
+					76 (collapsed) 凭证管理, Secondary Actions: Expand
+						77 container
+							78 text 凭证管理
+							79 image
+					80 (collapsed) 账簿管理, Secondary Actions: Expand
+						81 container
+							82 text 账簿管理
+							83 image
+					84 (collapsed) 报表管理, Secondary Actions: Expand
+						85 container
+							86 text 报表管理
+							87 image
+					88 结账
+						89 text 结账
+					90 (expanded) 设置管理, Secondary Actions: Collapse
+						91 container
+							92 text 设置管理
+							93 image
+						94 menu
+							95 账套管理
+								96 text 账套管理
+							97 科目设置
+								98 text 科目设置
+							99 凭证字
+								100 text 凭证字
+							101 常用摘要
+								102 text 常用摘要
+							103 币别
+								104 text 币别
+							105 财务初始余额
+								106 text 财务初始余额
+							107 财务参数
+								108 text 财务参数
+							109 财务指标
+								110 text 财务指标
+							111 辅助核算
+								112 text 辅助核算
+							113 凭证模板
+								114 text 凭证模板
+			115 (collapsed) PMS 项目管理, Secondary Actions: Expand
+				116 container
+					117 text PMS 项目管理
+					118 image
+			119 (collapsed) AI 大模型, Secondary Actions: Expand
+				120 container
+					121 text AI 大模型
+					122 image
+			123 (collapsed) IoT 物联网, Secondary Actions: Expand
+				124 container
+					125 text IoT 物联网
+					126 image
+			127 (collapsed) IM 即时通讯, Secondary Actions: Expand
+				128 container
+					129 text IM 即时通讯
+					130 image
+			131 (collapsed) MP 公众号管理, Secondary Actions: Expand
+				132 container
+					133 text MP 公众号管理
+					134 image
+			135 (collapsed) CMS 内容管理, Secondary Actions: Expand
+				136 container
+					137 text CMS 内容管理
+					138 image
+		139 container
+			140 container v-tool-header
+				141 container 面包屑
+					142 link FMS 财务管理
+						143 text FMS 财务管理
+					144 text /
+					145 link 设置管理
+						146 text 设置管理
+					147 text /
+					148 link 账套管理
+						149 text 账套管理
+				150 container
+					151 combo box (collapsed, settable) ID: el-id-1288-90, Secondary Actions: Expand
+					152 text 请选择租户
+					153 image
+				154 container
+					155 combo box (collapsed, settable) ID: el-id-1288-91, Secondary Actions: Expand
+					156 text 请输入菜单内容
+				157 pop up button (collapsed) ID: el-id-1288-56, Secondary Actions: Expand
+				158 pop up button (collapsed) ID: el-id-1288-61, Secondary Actions: Expand
+				159 pop up button (collapsed) 芋道源码, ID: el-id-1288-66, Secondary Actions: Expand
+			160 container v-tags-view
+				161 container
+					162 pop up button (collapsed) 首页, ID: el-id-1288-72, Secondary Actions: Expand
+						163 text 首页
+					164 pop up button (collapsed) 账套管理, ID: el-id-1288-95, Secondary Actions: Expand
+						165 text 账套管理
+				166 pop up button (collapsed) ID: el-id-1288-80, Secondary Actions: Expand
+			167 container
+				168 image
+				169 text 【【设置】账套管理、财务参数、财务指标】文档地址：https://doc.iocoder.cn/fms/config/account-set/
+				170 image
+			171 button 新增
+				172 text 新增
+			173 container
+				174 table
+					175 row
+						176 cell
+							177 text 账套名称
+						178 cell
+							179 text 公司编码
+						180 cell
+							181 text 联系人
+						182 cell
+							183 text 手机号码
+						184 cell
+							185 text 启用期间
+						186 cell
+							187 text 账套状态
+						188 cell
+							189 text 创建时间
+						190 cell
+							191 text 操作
+				192 table
+					193 row
+						194 cell
+							195 container
+								196 text FMS P2 consumer 20261125045921 edited 默认
+						197 cell
+							198 text FMSP220261125045921
+						199 cell
+							200 text P2 consumer
+						201 cell
+							202 text 待初始化
+						203 cell
+							204 text 2026-11-25 12:59:21
+						205 cell
+							206 container
+								207 button 编辑
+								208 button 授权
+								209 button 开始记账
+			258 text Copyright ©2026 Yuheng Demo
+
+The focused UI element is 209 button 开始记账

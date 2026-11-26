@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-11-25T13:34:36.868673+08:00",
+  "decision": "BLOCKED: full objective is not achieved",
+  "previousTurnClassification": "progress: official distribution entry located, AI same-schema evidence repaired, stale task credentials removed",
+  "currentTurnClassification": "revalidation only; no new required source artifact or permission input",
+  "sameBlockerObservedForAtLeastThreeConsecutiveGoalTurns": true,
+  "observedTurns": [
+    "FMS final clean-consumer evidence and goal consolidation: subject dataset unavailable",
+    "Official distribution follow-up and AI evidence repair: archive still unavailable and initialization blocked",
+    "Current workspace/input/evidence audit: no official subject archive or source/use input found"
+  ],
+  "completedScope": [
+    "AI/IoT/MES existing P2 consumer records retained",
+    "BPM/OA/HRM strict gate/IM existing records retained without expanded verification",
+    "FMS mapping/build/basic account-set operations and MySQL cold/restart evidence retained",
+    "FMS failed initialization full rollback verified",
+    "Task-specific resources cleaned; shared services retained"
+  ],
+  "unachievedRequirement": "FMS complete authoritative version-matched subject tree and successful account-set initialization",
+  "concreteBlocker": {
+    "officialCandidate": "Vendor fms.sql.zip linked from official FMS build guide to Knowledge Planet topic 55522821552524824",
+    "lastObservedAccess": "Available browser redirected to login; archive not downloaded",
+    "workspaceRecheck": "No matching official archive or new source/use input in accessible Yuheng workspace",
+    "missing": [
+      "Official archive in a readable location",
+      "Source/release metadata sufficient to match pinned code",
+      "Applicable permission to use/package the seed data",
+      "Complete subject rows, preset references and hierarchy validation followed by isolated initialization"
+    ]
+  },
+  "noSafeIndependentGoalWorkRemaining": "Remaining acceptance depends on the absent dataset. Repeating empty-schema builds or inventing subjects would not satisfy that requirement.",
+  "invariants": {
+    "migrationStatus": "generated-pending-verification",
+    "temporarySubjectSeedInserted": false,
+    "localCoreRegistryPublished": false,
+    "goalComplete": false
+  },
+  "resumeCondition": "User supplies the official archive/source and applicable use scope, or the official dataset becomes verifiably available."
+}

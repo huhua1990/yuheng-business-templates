@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-11-25T13:24:11.571694+08:00",
+  "stoppedJavaPids": [
+    77503,
+    82890,
+    83015
+  ],
+  "stoppedVitePid": 78064,
+  "removedContainers": [
+    "codex-yuheng-fms-p2-20261125-mysql",
+    "codex-yuheng-fms-p2-20261125-redis"
+  ],
+  "taskPortsListening": {
+    "48229": false,
+    "5191": false,
+    "14926": false,
+    "16926": false
+  },
+  "sharedContainersRetained": {
+    "codex-qc-schema-mysql": "33060/tcp, 127.0.0.1:51045->3306/tcp",
+    "redis": "127.0.0.1:6379->6379/tcp",
+    "mysql8": "127.0.0.1:3306->3306/tcp, 33060/tcp"
+  },
+  "unrelatedJava5693Retained": true,
+  "disposableSchemasRemovedWithContainer": [
+    "yuheng_demo_fms_p2_clean",
+    "yuheng_demo_fms_p2_finalclean"
+  ],
+  "credentialsRecorded": false
+}

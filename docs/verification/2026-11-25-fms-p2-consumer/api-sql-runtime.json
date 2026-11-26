@@ -1,0 +1,125 @@
+{
+  "result": "BLOCKED",
+  "timestamp": "2026-11-25T13:18:48.237271+08:00",
+  "schema": "yuheng_demo_fms_p2_clean",
+  "api": [
+    {
+      "method": "GET",
+      "path": "/fms/config/account-set/get",
+      "http": 200,
+      "code": 401
+    },
+    {
+      "method": "POST",
+      "path": "/system/auth/login",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/fms/config/account-set/list",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/fms/config/account-set/get",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/fms/config/account-set/initialize",
+      "http": 200,
+      "code": 1052105025
+    },
+    {
+      "method": "GET",
+      "path": "/fms/config/account-set/get",
+      "http": 200,
+      "code": 0
+    }
+  ],
+  "accountSetId": 1,
+  "editedNamePersisted": true,
+  "initialization": {
+    "code": 1052105025,
+    "message": "结账模板【daily-travel-reimbursement】所需科目【560107】不存在",
+    "all30TableCountsUnchanged": true,
+    "allFmsRowDataUnchanged": true,
+    "rowDumpSha256Before": "d3bfb045bdd7e67757c2e0030814d3089371a316a96dd07c0a549734d91fc445",
+    "rowDumpSha256After": "d3bfb045bdd7e67757c2e0030814d3089371a316a96dd07c0a549734d91fc445",
+    "initializedAfter": false
+  },
+  "tableCountsBefore": {
+    "fms_account_set": 1,
+    "fms_account_user": 1,
+    "fms_assist_combination": 0,
+    "fms_auxiliary_item": 0,
+    "fms_auxiliary_type": 0,
+    "fms_balance_sheet_config": 0,
+    "fms_balance_sheet_report": 0,
+    "fms_cash_flow_extend_config": 0,
+    "fms_cash_flow_extend_data": 0,
+    "fms_cash_flow_statement_config": 0,
+    "fms_cash_flow_statement_report": 0,
+    "fms_closing": 0,
+    "fms_closing_period": 0,
+    "fms_closing_template": 0,
+    "fms_closing_voucher": 0,
+    "fms_currency": 0,
+    "fms_digest": 0,
+    "fms_finance_indicator": 0,
+    "fms_finance_parameter": 0,
+    "fms_income_statement_config": 0,
+    "fms_income_statement_report": 0,
+    "fms_initial_balance": 0,
+    "fms_report_template": 0,
+    "fms_subject": 0,
+    "fms_subject_template": 0,
+    "fms_voucher": 0,
+    "fms_voucher_entry": 0,
+    "fms_voucher_template": 0,
+    "fms_voucher_template_category": 0,
+    "fms_voucher_word": 0
+  },
+  "tableCountsAfter": {
+    "fms_account_set": 1,
+    "fms_account_user": 1,
+    "fms_assist_combination": 0,
+    "fms_auxiliary_item": 0,
+    "fms_auxiliary_type": 0,
+    "fms_balance_sheet_config": 0,
+    "fms_balance_sheet_report": 0,
+    "fms_cash_flow_extend_config": 0,
+    "fms_cash_flow_extend_data": 0,
+    "fms_cash_flow_statement_config": 0,
+    "fms_cash_flow_statement_report": 0,
+    "fms_closing": 0,
+    "fms_closing_period": 0,
+    "fms_closing_template": 0,
+    "fms_closing_voucher": 0,
+    "fms_currency": 0,
+    "fms_digest": 0,
+    "fms_finance_indicator": 0,
+    "fms_finance_parameter": 0,
+    "fms_income_statement_config": 0,
+    "fms_income_statement_report": 0,
+    "fms_initial_balance": 0,
+    "fms_report_template": 0,
+    "fms_subject": 0,
+    "fms_subject_template": 0,
+    "fms_voucher": 0,
+    "fms_voucher_entry": 0,
+    "fms_voucher_template": 0,
+    "fms_voucher_template_category": 0,
+    "fms_voucher_word": 0
+  },
+  "schemaInventory": {
+    "totalChangesets": 95,
+    "fmsChangesets": 36,
+    "fmsTables": 30,
+    "fmsColumns": 494
+  },
+  "credentialsRecorded": false
+}

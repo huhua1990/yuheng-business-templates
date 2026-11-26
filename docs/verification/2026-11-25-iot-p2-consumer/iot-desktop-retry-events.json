@@ -1,0 +1,204 @@
+{
+  "steps": [
+    {
+      "step": "create-dialog",
+      "state": {
+        "inputs": [
+          {
+            "ph": "请输入分类名字",
+            "value": "",
+            "outer": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"请输入分类名字\" id=\"el-id-9671-92\">"
+          },
+          {
+            "ph": "请输入分类排序",
+            "value": "0",
+            "outer": "<input class=\"el-input__inner\" type=\"text\" autocomplete=\"off\" tabindex=\"0\" placeholder=\"请输入分类排序\" id=\"el-id-9671-93\">"
+          },
+          {
+            "ph": "",
+            "value": "0",
+            "outer": "<input class=\"el-radio__original\" name=\"el-id-9671-90\" checked=\"\" type=\"radio\" value=\"0\">"
+          },
+          {
+            "ph": "",
+            "value": "1",
+            "outer": "<input class=\"el-radio__original\" name=\"el-id-9671-90\" type=\"radio\" value=\"1\">"
+          }
+        ],
+        "buttons": [
+          "确 定",
+          "取 消"
+        ]
+      }
+    },
+    {
+      "step": "empty-submit-validation",
+      "state": {
+        "errors": [
+          "分类名字不能为空"
+        ],
+        "requests": []
+      }
+    },
+    {
+      "step": "valid-create",
+      "state": {
+        "dialog": false,
+        "rows": [
+          "1\n\t\nIoT-P2-20261125-Desktop\n\t\n913\n\t\n开启\n\t\n\t\n2026-11-25 07:59:30\n\t\n编辑\n删除"
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:48082/admin-api/iot/product-category/create"
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=1&pageSize=10"
+          }
+        ]
+      }
+    },
+    {
+      "step": "update",
+      "state": {
+        "rows": [
+          "1\n\t\nIoT-P2-20261125-Desktop\n\t\n914\n\t\n开启\n\t\n\t\n2026-11-25 07:59:30\n\t\n编辑\n删除"
+        ],
+        "requests": [
+          {
+            "method": "PUT",
+            "url": "http://127.0.0.1:48082/admin-api/iot/product-category/update"
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=1&pageSize=10"
+          }
+        ]
+      }
+    },
+    {
+      "step": "filtered-search",
+      "state": {
+        "rows": [
+          "1\n\t\nIoT-P2-20261125-Desktop\n\t\n914\n\t\n开启\n\t\n\t\n2026-11-25 07:59:30\n\t\n编辑\n删除"
+        ],
+        "requests": [
+          "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=1&pageSize=10&name=IoT-P2-20261125-Desktop"
+        ]
+      }
+    },
+    {
+      "step": "delete-confirm",
+      "state": {
+        "dialog": [
+          "系统提示\n\n是否删除所选中数据？\n\n取消\n确定"
+        ],
+        "buttons": [
+          "",
+          "取消",
+          "确定"
+        ]
+      }
+    },
+    {
+      "step": "delete",
+      "state": {
+        "rows": [],
+        "requests": [
+          {
+            "method": "DELETE",
+            "url": "http://127.0.0.1:48082/admin-api/iot/product-category/delete?id=1"
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=1&pageSize=10&name=IoT-P2-20261125-Desktop"
+          }
+        ]
+      }
+    }
+  ],
+  "console": [],
+  "network": [
+    {
+      "kind": "request",
+      "method": "POST",
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/create"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/create"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=[redacted]&pageSize=[redacted]"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=[redacted]&pageSize=[redacted]"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/get?id=[redacted]"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/get?id=[redacted]"
+    },
+    {
+      "kind": "request",
+      "method": "PUT",
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/update"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/update"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=[redacted]&pageSize=[redacted]"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=[redacted]&pageSize=[redacted]"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=[redacted]&pageSize=[redacted]&name=[redacted]"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=[redacted]&pageSize=[redacted]&name=[redacted]"
+    },
+    {
+      "kind": "request",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/delete?id=[redacted]"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/delete?id=[redacted]"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=[redacted]&pageSize=[redacted]&name=[redacted]"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "url": "http://127.0.0.1:48082/admin-api/iot/product-category/page?pageNo=[redacted]&pageSize=[redacted]&name=[redacted]"
+    }
+  ]
+}

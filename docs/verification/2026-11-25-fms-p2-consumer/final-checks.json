@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "timestamp": "2026-11-25T13:25:10.964298+08:00",
+  "templateTests": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "exitCode": 0,
+    "tests": 134,
+    "failures": 0,
+    "log": "template-tests.txt"
+  },
+  "matrixFmsStatus": "generated-pending-verification",
+  "overallAcceptance": "BLOCKED: complete authoritative FMS subject tree and successful initialization missing",
+  "credentialsRecorded": false,
+  "jsonFilesValidated": 8,
+  "localMarkdownLinksValidated": 26,
+  "gitDiffCheckExitCode": 0,
+  "sanitizedEvidenceScan": "PASS for token/password/hash patterns",
+  "selfReview": "AC-1/2/3/5 bounded PASS; AC-4 initialization BLOCKED; consumer-only prerequisites and UI/network/role limits recorded",
+  "cleanupVerified": {
+    "48229": false,
+    "5191": false,
+    "14926": false,
+    "16926": false
+  },
+  "followup": {
+    "checkedAt": "2026-11-25T13:32:57.233512+08:00",
+    "classification": "progress",
+    "progress": [
+      "Located current official vendor SQL archive distribution entry and verified rendered login boundary",
+      "Recovered exact original AI same-schema cold/restart evidence and corrected report wording",
+      "Removed seven exact stale task-owned temporary credential/session files without reading values",
+      "Updated current goal and both repository plans without promoting any migration status"
+    ],
+    "jsonFilesValidated": 10,
+    "localLinksValidated": 28,
+    "bothRepositoriesDiffCheckExitCode": 0,
+    "businessRuntimeRepeated": false,
+    "sameFmsBlockerRemains": "Complete version-matched authoritative subject dataset and applicable use permission are unavailable. Official candidate attachment requires login in available session."
+  }
+}

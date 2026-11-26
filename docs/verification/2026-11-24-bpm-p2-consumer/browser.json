@@ -1,0 +1,27 @@
+{
+  "desktop_pages": {
+    "category": {
+      "url": "/bpm/manager/category",
+      "rows": 1,
+      "filtered_rows": 0,
+      "reset_rows": 1
+    },
+    "user_group": {
+      "url": "/bpm/manager/user-group",
+      "rows": 1
+    },
+    "process_instance_manager": {
+      "url": "/bpm/manager/process-instance/manager",
+      "rows": 1
+    },
+    "todo_after_approval": {
+      "url": "/bpm/task/todo",
+      "rows": 0,
+      "empty_state": true
+    }
+  },
+  "requests": 20,
+  "http_errors": 0,
+  "failed_requests": 0,
+  "completed": true
+}

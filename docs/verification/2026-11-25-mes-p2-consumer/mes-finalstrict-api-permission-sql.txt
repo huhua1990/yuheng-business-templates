@@ -1,0 +1,28 @@
+MES final strict JAR API / permission / SQL summary
+Date: 2026-11-25 (Asia/Shanghai)
+Application: http://127.0.0.1:48228
+JAR SHA-256: 0f0752688005ccfe00ebc62fbe62feea5ca2b70891165207f1aa2eef5fc80b31
+Database: yuheng_demo_mes_p2_finalstrict (task-local MySQL 8.0.33 container)
+
+Authentication and administrator CRUD (real login; mock authentication disabled):
+POST /admin-api/system/auth/login                       HTTP 200, code 0
+POST /admin-api/mes/md/unit-measure/create              HTTP 200, code 0
+GET  /admin-api/mes/md/unit-measure/get                 HTTP 200, code 0
+PUT  /admin-api/mes/md/unit-measure/update              HTTP 200, code 0
+GET  /admin-api/mes/md/unit-measure/page (name filter)  HTTP 200, code 0
+DELETE /admin-api/mes/md/unit-measure/delete            HTTP 200, code 0
+GET  /admin-api/mes/md/unit-measure/get after delete    HTTP 200, code 0, data null
+
+Limited-role permission check, role and user provisioned with supported system APIs:
+- Role had only unit-measure page menu id 974 and query permission menu id 975.
+- Auth permission response role was an ordinary `mesq...` role, not `super_admin`.
+- GET /admin-api/mes/md/unit-measure/page                HTTP 200, code 0
+- POST /admin-api/mes/md/unit-measure/create             HTTP 200, business code 403
+- SQL count for the denied probe before/after request: 0 / 0 active rows.
+- Anonymous GET /admin-api/mes/md/unit-measure/page      HTTP 200, business code 401.
+
+SQL after administrator API CRUD:
+MES-P2-FINAL-a73f71a134 | MES strict final API edited | deleted=1
+Active rows for this probe: 0
+
+All disposable account credentials and access tokens were omitted.

@@ -1,0 +1,8 @@
+{
+  "mysql_version": "8.0.33",
+  "im_columns": 249,
+  "conversation_read_sql": "250\t1\t249\t2",
+  "sensitive_words_sql": "1\tp2_im_bf99ad17\t1\n2\tp2_im_bf99ad17_mwuhf0e9_edited\t1",
+  "desktop_preview_port": 48333,
+  "desktop_preview_cleanup": true
+}

@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-11-25T13:31:20.195364+08:00",
+  "jarSha256": "2568ded7e3de459815822add78c869498f2e123aa16ed817a295cdff71fd2d68",
+  "sameSchema": "yuheng_ai_p2_final_20261125",
+  "coldPid": 9256,
+  "coldRun": 90,
+  "coldPrevious": 0,
+  "restartPid": 9306,
+  "restartRun": 0,
+  "restartPrevious": 90,
+  "source": "allowlisted original shared log lines for these exact startup windows",
+  "runtimeNotRerun": true,
+  "removedTaskTemporarySensitiveArtifacts": [
+    "yuheng-ai-p2-20261124-redis-password",
+    "yuheng-ai-p2-final-tenants",
+    "yuheng-ai-p2-final-tokens",
+    "yuheng-ai-p2-final-ui-user",
+    "yuheng-ai-p2-live-tokens",
+    "yuheng-ai-p2-tenant-user",
+    "yuheng-ai-p2-tenant-user-b"
+  ],
+  "valuesReadOrRecorded": false
+}

@@ -1,0 +1,29 @@
+MES finalstrict runtime excerpt (sanitized)
+Date: 2026-11-25 Asia/Shanghai
+Artifact: yuheng-demo.jar SHA-256 0f0752688005ccfe00ebc62fbe62feea5ca2b70891165207f1aa2eef5fc80b31
+Database: yuheng_demo_mes_p2_finalstrict on task-owned MySQL 8.0.33, loopback 14825
+Redis: task-owned Redis 7.2.17, loopback 16825, DB 1
+Application: loopback 48228; real authentication enabled
+
+Cold start, same final JAR and new task-owned schema:
+2026-11-25 11:05:53.117 Starting YuhengDemoApplication v0.1.0-SNAPSHOT, PID 56161
+2026-11-25 11:05:56.459 Liquibase acquired change log lock
+2026-11-25 11:06:07.905 UPDATE SUMMARY
+2026-11-25 11:06:07.905 Run: 379
+2026-11-25 11:06:07.906 Previously run: 0
+2026-11-25 11:06:07.906 Total change sets: 379
+2026-11-25 11:06:16.904 Tomcat started on port 48228
+2026-11-25 11:06:16.914 Application started successfully
+SQL inventory: 320 yuheng-template-mes changesets; 133 MES tables; 2,177 MES columns; unit-measure table initially empty.
+
+Restart, same JAR and same schema:
+2026-11-25 11:26:36.474 Starting YuhengDemoApplication v0.1.0-SNAPSHOT, PID 59343
+2026-11-25 11:26:39.620 Liquibase: database is up to date, no changesets to execute
+2026-11-25 11:26:39.662 Run: 0
+2026-11-25 11:26:39.663 Previously run: 379
+2026-11-25 11:26:39.663 Total change sets: 379
+2026-11-25 11:26:48.846 Tomcat started on port 48228
+2026-11-25 11:26:48.856 Application started successfully
+2026-11-25 11:26:51.991 GET /v3/api-docs began; request completed successfully.
+
+No credentials, tokens, login request bodies, or password hashes are included.

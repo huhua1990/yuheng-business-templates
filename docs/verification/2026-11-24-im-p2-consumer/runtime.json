@@ -1,0 +1,234 @@
+{
+  "result": "PASS",
+  "schema": "yuheng_p2_im_20261124_1700",
+  "mysql_container": "codex-qc-schema-mysql",
+  "jar_sha256": "934692cf8c756aeafbdcab54acaf74c6a600f5e7720acbafc16e1493e0e76a56",
+  "ports": {
+    "mysql": 51045,
+    "redis": 16531,
+    "app": 48331,
+    "ui": 48332
+  },
+  "credentials_recorded": false,
+  "calls": [
+    {
+      "method": "POST",
+      "path": "/system/user/create",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/system/user/create",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/system/user/create",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/system/role/create",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/system/menu/list",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/system/permission/assign-role-menu",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/system/permission/assign-user-role",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/system/auth/login",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/system/auth/login",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/system/auth/login",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/system/auth/get-permission-info",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/im/friend/list",
+      "http_status": 200,
+      "code": 401
+    },
+    {
+      "method": "GET",
+      "path": "/im/manager/sensitive-word/page?pageNo=1&pageSize=10",
+      "http_status": 200,
+      "code": 403
+    },
+    {
+      "method": "POST",
+      "path": "/im/manager/sensitive-word/create",
+      "http_status": 200,
+      "code": 403
+    },
+    {
+      "method": "POST",
+      "path": "/im/friend-request/apply",
+      "http_status": 200,
+      "code": 1040600002
+    },
+    {
+      "method": "POST",
+      "path": "/im/friend-request/apply",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/im/friend-request/get?id=1",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/im/friend-request/agree?id=1",
+      "http_status": 200,
+      "code": 1040610003
+    },
+    {
+      "method": "PUT",
+      "path": "/im/friend-request/agree?id=1",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/im/message/private/send",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/im/message/private/send",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/im/message/private/pull?minId=0&size=100",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/im/message/private/pull?minId=0&size=100",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/im/message/private/read?receiverId=249&messageId=2",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "DELETE",
+      "path": "/im/message/private/recall?id=2",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/im/group/create",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/im/message/group/send",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/im/group/update",
+      "http_status": 200,
+      "code": 0
+    },
+    {
+      "method": "DELETE",
+      "path": "/im/group/dissolve?id=1",
+      "http_status": 200,
+      "code": 0
+    }
+  ],
+  "assertions": [
+    "real_login_after_restart_mock_disabled_and_exact_role_permissions",
+    "friend_apply_recipient_agree_bidirectional_sql_outsider_denied",
+    "private_message_send_idempotency_pull_read_recall_sql",
+    "group_create_members_message_update_dissolve_sql",
+    "desktop_sensitive_word_crud_sql_soft_delete",
+    "seed_passwords_unchanged"
+  ],
+  "cold_changesets": 77,
+  "im_changesets": 18,
+  "empty_im_tables": {
+    "im_channel": 0,
+    "im_channel_material": 0,
+    "im_channel_message": 0,
+    "im_conversation_read": 0,
+    "im_face_pack": 0,
+    "im_face_pack_item": 0,
+    "im_face_user_item": 0,
+    "im_friend": 0,
+    "im_friend_request": 0,
+    "im_group": 0,
+    "im_group_member": 0,
+    "im_group_message": 0,
+    "im_group_request": 0,
+    "im_private_message": 0,
+    "im_rtc_call": 0,
+    "im_rtc_participant": 0,
+    "im_sensitive_word": 0
+  },
+  "restart_changesets": 77,
+  "sql_summary": {
+    "friend_request_id": 1,
+    "private_message_id": 2,
+    "group_id": 1,
+    "group_message_id": 2
+  },
+  "api_passed": true,
+  "browser_passed": true,
+  "browser_sql": "1\tp2_im_bf99ad17\t1\n2\tp2_im_bf99ad17_mwuhf0e9_edited\t1",
+  "cleanup": {
+    "schema_absent": true,
+    "redis_absent": true,
+    "ports_free": true,
+    "passed": true
+  }
+}

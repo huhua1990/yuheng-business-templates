@@ -1,0 +1,75 @@
+{
+  "result": "PASS",
+  "viewport": "1440x1000",
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "apiResponses": [
+    {
+      "method": "GET",
+      "path": "/admin-api/im/manager/sensitive-word/page",
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin-api/im/manager/sensitive-word/delete",
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/admin-api/im/manager/sensitive-word/page",
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "method": "POST",
+      "path": "/admin-api/im/manager/sensitive-word/create",
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/admin-api/im/manager/sensitive-word/page",
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/admin-api/im/manager/sensitive-word/get",
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/admin-api/im/manager/sensitive-word/update",
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/admin-api/im/manager/sensitive-word/page",
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin-api/im/manager/sensitive-word/delete",
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/admin-api/im/manager/sensitive-word/page",
+      "httpStatus": 200,
+      "code": 0
+    }
+  ],
+  "assertions": [
+    "real_login_and_seeded_menu_navigation",
+    "desktop_create_edit_delete_and_list_refresh",
+    "direct_route_reload_restores_authorized_page"
+  ],
+  "finalPath": "/im/sensitive-word"
+}

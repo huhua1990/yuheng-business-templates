@@ -1,0 +1,33 @@
+MES finalstrict desktop representative flow
+Date: 2026-11-25 Asia/Shanghai
+Application: final strict consumer JAR, http://127.0.0.1:48228/mes/md/unit-measure
+Database: yuheng_demo_mes_p2_finalstrict in task-owned MySQL 8.0.33 container
+
+Browser observations:
+- Logged in with real authentication and opened the unit-measure page from the home page.
+- Created code MES-P2-STRICT-DESKTOP-20261125, name "MES strict desktop acceptance".
+- Opened the created row, edited its name to "MES strict desktop acceptance edited", and filtered by that value.
+- Confirmed deletion. UI notifications: 新增成功, 修改成功, 删除成功; the filtered page ended at 暂无数据.
+- The final strict JAR screenshot was observed in-session but was not exported to a durable file. `mes-unit-measure-desktop.jpg` is an earlier/historical runtime screenshot, not evidence for this final JAR.
+
+Sanitized backend request trace for the desktop actions (from /Users/huhua/logs/yuheng-demo.log):
+11:32:22 GET  /admin-api/mes/md/unit-measure/page
+11:32:54 POST /admin-api/mes/md/unit-measure/create
+11:33:05 GET  /admin-api/mes/md/unit-measure/get
+11:33:14 PUT  /admin-api/mes/md/unit-measure/update
+11:33:14 GET  /admin-api/mes/md/unit-measure/page with edited-name filter
+11:33:35 DELETE /admin-api/mes/md/unit-measure/delete
+11:33:35 GET  /admin-api/mes/md/unit-measure/page with edited-name filter; empty result
+
+SQL after browser flow:
+MES-P2-STRICT-DESKTOP-20261125 | MES strict desktop acceptance edited | deleted=1
+Active rows for this code: 0
+Deleted probe rows for this code: 1
+Liquibase history: 379 total changesets, including 320 MES changesets.
+
+API and permission summary from `mes-finalstrict-api-permission-sql.txt`:
+- Authenticated administrator create/get/update/filtered-page/delete/get-after-delete: HTTP 200 and business code 0; deleted detail returned null.
+- Query-only ordinary role page: business code 0; valid create request: business code 403; denied-probe active SQL row count before/after: 0/0.
+- Anonymous page: business code 401.
+
+The task-owned Java processes, MySQL container and Redis container were stopped/removed after evidence capture. Shared services were left running.

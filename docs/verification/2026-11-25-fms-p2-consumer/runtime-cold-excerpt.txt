@@ -1,0 +1,8 @@
+2026-11-25 13:20:31.335 [main] INFO  liquibase.util:37 - UPDATE SUMMARY
+2026-11-25 13:20:31.335 [main] INFO  liquibase.util:37 - Run:                         95
+2026-11-25 13:20:31.335 [main] INFO  liquibase.util:37 - Previously run:               0
+2026-11-25 13:20:31.335 [main] INFO  liquibase.util:37 - Filtered out:                 0
+2026-11-25 13:20:31.336 [main] INFO  liquibase.util:37 - Total change sets:           95
+2026-11-25 13:20:31.348 [main] INFO  liquibase.ui:37 - Liquibase: Update has been successful. Rows affected: 6842
+2026-11-25 13:20:44.245 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer:243 - Tomcat started on port 48229 (http) with context path '/'
+2026-11-25 13:20:44.260 [main] INFO  com.yuheng.demo.server.YuhengDemoApplication:59 - Started YuhengDemoApplication in 37.772 seconds (process running for 38.25)

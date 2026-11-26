@@ -1,0 +1,9 @@
+{
+  "yuheng-demo": "cb9f770c0aeea9411382ceb047ceff6a40e00338",
+  "yuheng-core": "c3c6d648239171e5c4db65a41d7bc611d4fe73f9",
+  "yuheng-business-templates": "64ea8b92c482833ee89363cee4256c61e01210e5",
+  "core_ui_local_archive_sha256": "98233183a721ddf1eed174488df5a295faf507d0eb7c59bc220c1a10c5056150",
+  "im_upload_helper_sha256": "785b0b2d4b6e71816cf0697f45615dfa439e5836bf826d65b44131afc06eac31",
+  "mapping_source_files_equal": 450,
+  "core_upload_api_sha256": "d46d602e724e81d31c9c5dd73b5614645a0be88b1aeecb91e210cc9d43a16ce9"
+}

@@ -1,0 +1,25 @@
+{
+  "url": "http://127.0.0.1:48229/fms/config/account-set",
+  "actions": [
+    "opened actual account-set route from initialized menu",
+    "listed API-created account set",
+    "edited company name and observed persisted edited list row",
+    "opened initialization form and submitted twice",
+    "console reported missing subject 560107",
+    "closed form; list remained uninitialized"
+  ],
+  "console": [
+    {
+      "level": "error",
+      "timestamp": "2026-11-25T05:09:44.174Z",
+      "message": "YuhengApiError: 结账模板【daily-travel-reimbursement】所需科目【560107】不存在"
+    },
+    {
+      "level": "error",
+      "timestamp": "2026-11-25T05:10:39.243Z",
+      "message": "YuhengApiError: 结账模板【daily-travel-reimbursement】所需科目【560107】不存在"
+    }
+  ],
+  "networkEvidence": "Server request completion lines are separately captured; browser network response capture was not available in this run.",
+  "credentialsRecorded": false
+}

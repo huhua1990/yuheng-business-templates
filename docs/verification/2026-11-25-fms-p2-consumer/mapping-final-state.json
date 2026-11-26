@@ -1,0 +1,1510 @@
+{
+  "schemaVersion": 1,
+  "module": "fms",
+  "files": {
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/FmsClosingPeriodController.java": {
+      "source_sha256": "99c2f75d777ebbbdfe047e970cf279193573ce34e1e1c947efd8efd63c452311",
+      "target_sha256": "99c2f75d777ebbbdfe047e970cf279193573ce34e1e1c947efd8efd63c452311"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/FmsClosingSchemeController.java": {
+      "source_sha256": "16b7d1aeb6c486bbf2a5190a0a9e7bb3c9f17c5e5f5fda4be536c875b8c06a5e",
+      "target_sha256": "16b7d1aeb6c486bbf2a5190a0a9e7bb3c9f17c5e5f5fda4be536c875b8c06a5e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/FmsClosingTemplateController.java": {
+      "source_sha256": "301041e8f87bb4dd1a008da9c2932f69d358f65538773119136a81164144d95b",
+      "target_sha256": "301041e8f87bb4dd1a008da9c2932f69d358f65538773119136a81164144d95b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/FmsClosingVoucherController.java": {
+      "source_sha256": "fd46847489024671cffa9c6f3eb69ec0ec8269a01c14ace5d351aac5c5b370d7",
+      "target_sha256": "fd46847489024671cffa9c6f3eb69ec0ec8269a01c14ace5d351aac5c5b370d7"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsClosingOverviewRespVO.java": {
+      "source_sha256": "06f89bcc7779dbd0bdd6afec04a3bec7362304ac6987fb6c71c4d4272d93dda4",
+      "target_sha256": "06f89bcc7779dbd0bdd6afec04a3bec7362304ac6987fb6c71c4d4272d93dda4"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsClosingQueryReqVO.java": {
+      "source_sha256": "b90195847eaf677e8c795e092a4d1300aec585e304e0e7ee129f61bd21185cdc",
+      "target_sha256": "b90195847eaf677e8c795e092a4d1300aec585e304e0e7ee129f61bd21185cdc"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsClosingSchemeGenerateReqVO.java": {
+      "source_sha256": "1cbd5bb119a0efaaf519222e67617c425baf721ee470afd06b11c97f51f86a8e",
+      "target_sha256": "1cbd5bb119a0efaaf519222e67617c425baf721ee470afd06b11c97f51f86a8e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsClosingSchemeRespVO.java": {
+      "source_sha256": "264939a947a677994ac2e5a1b102df197ad9e36721052d009a38b38af1d315ff",
+      "target_sha256": "264939a947a677994ac2e5a1b102df197ad9e36721052d009a38b38af1d315ff"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsClosingSchemeSaveReqVO.java": {
+      "source_sha256": "fbb8116a56eedeaa660038f1ee7293bee2ddb978875bf78055ab3198d7106db5",
+      "target_sha256": "fbb8116a56eedeaa660038f1ee7293bee2ddb978875bf78055ab3198d7106db5"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsClosingTemplateRespVO.java": {
+      "source_sha256": "d042e4e525560235f8faf02d98361ef1939bc06ca090500cace9a0002b7d8b86",
+      "target_sha256": "d042e4e525560235f8faf02d98361ef1939bc06ca090500cace9a0002b7d8b86"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsClosingTemplateSaveReqVO.java": {
+      "source_sha256": "0cfb152b991d6cfae0403bfd5f309d5775e748002e8afeae800cc2edcd8d2b36",
+      "target_sha256": "0cfb152b991d6cfae0403bfd5f309d5775e748002e8afeae800cc2edcd8d2b36"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsClosingVoucherGenerateReqVO.java": {
+      "source_sha256": "50fbd8256dbfa4d927ba52ed543911f1a768aae344d3ff225967e0a5a9936d34",
+      "target_sha256": "50fbd8256dbfa4d927ba52ed543911f1a768aae344d3ff225967e0a5a9936d34"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsProfitLossGenerateReqVO.java": {
+      "source_sha256": "eb8d81f70f63c41dbaaf351f442fdcbc3662df661af71f863b3c2fd221590863",
+      "target_sha256": "eb8d81f70f63c41dbaaf351f442fdcbc3662df661af71f863b3c2fd221590863"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsProfitLossSettingsSaveReqVO.java": {
+      "source_sha256": "e3ce4617a8c3af2636caa69f44aefffac57e7e24797c0c6c6a2d8c4f57e1dcc2",
+      "target_sha256": "e3ce4617a8c3af2636caa69f44aefffac57e7e24797c0c6c6a2d8c4f57e1dcc2"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/closing/vo/FmsSpecialClosingSettingsSaveReqVO.java": {
+      "source_sha256": "0b50fc96455fe9d81db276947a58e199ea455b1a2fcb8177cfc22f6e16dfb34a",
+      "target_sha256": "0b50fc96455fe9d81db276947a58e199ea455b1a2fcb8177cfc22f6e16dfb34a"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsAccountSetController.java": {
+      "source_sha256": "73de1b6fe151fb8c6ce1933f7bb99915a44b119a70124f4ed077101c1a74d699",
+      "target_sha256": "73de1b6fe151fb8c6ce1933f7bb99915a44b119a70124f4ed077101c1a74d699"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsAccountUserController.java": {
+      "source_sha256": "0a76b0fc00c7611c05d2c66be637f2cf3284611a160b4c31b376ada61f704f00",
+      "target_sha256": "0a76b0fc00c7611c05d2c66be637f2cf3284611a160b4c31b376ada61f704f00"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsAuxiliaryItemController.java": {
+      "source_sha256": "d04eff0bdf4e9f6b56f1c9db56162ac97b63b0976ec9ece1de9c40c9a550171e",
+      "target_sha256": "d04eff0bdf4e9f6b56f1c9db56162ac97b63b0976ec9ece1de9c40c9a550171e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsAuxiliaryTypeController.java": {
+      "source_sha256": "57acee1a5db437851199161948bc198b4f2eb45d1930d7a1c21075e534f2b748",
+      "target_sha256": "57acee1a5db437851199161948bc198b4f2eb45d1930d7a1c21075e534f2b748"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsCurrencyController.java": {
+      "source_sha256": "39ddde12086d1019366dac62f9a8447a4b6e89166906515f6fd97469fa658a3e",
+      "target_sha256": "39ddde12086d1019366dac62f9a8447a4b6e89166906515f6fd97469fa658a3e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsDigestController.java": {
+      "source_sha256": "f7bbeca79ab3eaf5f49a6dce8abd64863691e76e3fdeb84ba6518ff41640ffba",
+      "target_sha256": "f7bbeca79ab3eaf5f49a6dce8abd64863691e76e3fdeb84ba6518ff41640ffba"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsFinanceIndicatorController.java": {
+      "source_sha256": "afa05bbf19748a4c7a33564b397d0954afa1c2e483dc311571ac707b1e7e0e7a",
+      "target_sha256": "afa05bbf19748a4c7a33564b397d0954afa1c2e483dc311571ac707b1e7e0e7a"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsFinanceParameterController.java": {
+      "source_sha256": "74147d46eb061e6d6d35f5e13610f5863fdbd1419a63d7182a4344457faf3603",
+      "target_sha256": "74147d46eb061e6d6d35f5e13610f5863fdbd1419a63d7182a4344457faf3603"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsInitialBalanceController.java": {
+      "source_sha256": "467c76b5b28228a35f8876828e06d310f3ae00049c2926021b79b1049ba04d50",
+      "target_sha256": "467c76b5b28228a35f8876828e06d310f3ae00049c2926021b79b1049ba04d50"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsInitialBalanceExcelHelper.java": {
+      "source_sha256": "b1e309a8bb6a1dadb40a939dcecfae31e753182c231cdff5393091cc663ed95d",
+      "target_sha256": "b1e309a8bb6a1dadb40a939dcecfae31e753182c231cdff5393091cc663ed95d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsSubjectController.java": {
+      "source_sha256": "4c49f0e117fe2f76bfa8ce2e784b1315620ce29ef5f321e55e4a0bfb65777592",
+      "target_sha256": "4c49f0e117fe2f76bfa8ce2e784b1315620ce29ef5f321e55e4a0bfb65777592"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsVoucherTemplateCategoryController.java": {
+      "source_sha256": "4a491f10e5d785dc8ef5064466232c60cfbd32c0853636a97f5f1b7f4525d3bd",
+      "target_sha256": "4a491f10e5d785dc8ef5064466232c60cfbd32c0853636a97f5f1b7f4525d3bd"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsVoucherTemplateController.java": {
+      "source_sha256": "378cb467ab801b9e5924c6bfcfb26bfd1b7e10f9f1f611a8508895c0122bab87",
+      "target_sha256": "378cb467ab801b9e5924c6bfcfb26bfd1b7e10f9f1f611a8508895c0122bab87"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/FmsVoucherWordController.java": {
+      "source_sha256": "cd796e505da502fa42e0dbb86fa92d45d71d7ea69ddaf3a7db304a2d289d9d99",
+      "target_sha256": "cd796e505da502fa42e0dbb86fa92d45d71d7ea69ddaf3a7db304a2d289d9d99"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/accountset/FmsAccountSetInitializeReqVO.java": {
+      "source_sha256": "39f11e139d16bea3948458e0cc065f0e97e1f436ef3cd038d4a3317591de1409",
+      "target_sha256": "39f11e139d16bea3948458e0cc065f0e97e1f436ef3cd038d4a3317591de1409"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/accountset/FmsAccountSetRespVO.java": {
+      "source_sha256": "eef8dc245db8bfee7a5d66356a89ae22cb9d21357765ec2e27497cc1c05b77cc",
+      "target_sha256": "eef8dc245db8bfee7a5d66356a89ae22cb9d21357765ec2e27497cc1c05b77cc"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/accountset/FmsAccountSetSaveReqVO.java": {
+      "source_sha256": "b4b3c28cff65285806f704cf7b436bc9d8798832c5ded54d72137195ef4891e4",
+      "target_sha256": "b4b3c28cff65285806f704cf7b436bc9d8798832c5ded54d72137195ef4891e4"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/accountuser/FmsAccountUserRespVO.java": {
+      "source_sha256": "ed9bdbbbd1df1af8b574f7fd907dad4e38a6101fe07273bd6076cf31c957d9de",
+      "target_sha256": "ed9bdbbbd1df1af8b574f7fd907dad4e38a6101fe07273bd6076cf31c957d9de"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/accountuser/FmsAccountUserUpdateReqVO.java": {
+      "source_sha256": "09e9c7a65839a455142574e53428b0f7e6d1f6fcf8ae0a07ced5a79f2fb5dad5",
+      "target_sha256": "09e9c7a65839a455142574e53428b0f7e6d1f6fcf8ae0a07ced5a79f2fb5dad5"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/auxiliaryitem/FmsAuxiliaryItemImportExcelVO.java": {
+      "source_sha256": "c4c74b69719100f3555069772710a7a646c371b1a47fae49c4a02144e3675498",
+      "target_sha256": "c4c74b69719100f3555069772710a7a646c371b1a47fae49c4a02144e3675498"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/auxiliaryitem/FmsAuxiliaryItemImportRespVO.java": {
+      "source_sha256": "e72a74a48997bd9351eb1c33552c60895af8e172fff559232ce6e4a2fdd7f301",
+      "target_sha256": "e72a74a48997bd9351eb1c33552c60895af8e172fff559232ce6e4a2fdd7f301"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/auxiliaryitem/FmsAuxiliaryItemPageReqVO.java": {
+      "source_sha256": "b1edc8061cf4d520e423b36e36d9039d3a00c92091f4b01823169e1c7c45680d",
+      "target_sha256": "b1edc8061cf4d520e423b36e36d9039d3a00c92091f4b01823169e1c7c45680d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/auxiliaryitem/FmsAuxiliaryItemRespVO.java": {
+      "source_sha256": "3642c98dd76e23e2d0f5a77510f3c58f5b4222e46a0b4081114c7d43d93c54af",
+      "target_sha256": "3642c98dd76e23e2d0f5a77510f3c58f5b4222e46a0b4081114c7d43d93c54af"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/auxiliaryitem/FmsAuxiliaryItemSaveReqVO.java": {
+      "source_sha256": "a0b76c02660e56a19a54f9bd1ce4b22a71ebd5dec76542cc54923844476b890c",
+      "target_sha256": "a0b76c02660e56a19a54f9bd1ce4b22a71ebd5dec76542cc54923844476b890c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/auxiliaryitem/FmsAuxiliaryItemStatusReqVO.java": {
+      "source_sha256": "75ed7291b41db697512a7fc3f093e3aa3965601ffbd39beea01c601298922b7c",
+      "target_sha256": "75ed7291b41db697512a7fc3f093e3aa3965601ffbd39beea01c601298922b7c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/auxiliarytype/FmsAuxiliaryTypeRespVO.java": {
+      "source_sha256": "728eb136f2315810695083ab1b0debf606469ed1c7e80f4a87423c365678778c",
+      "target_sha256": "728eb136f2315810695083ab1b0debf606469ed1c7e80f4a87423c365678778c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/auxiliarytype/FmsAuxiliaryTypeSaveReqVO.java": {
+      "source_sha256": "511e7daf8d0b729ab86b6e36e562a7c55499fbab7b6ef641032c3e5f9e4fea3a",
+      "target_sha256": "511e7daf8d0b729ab86b6e36e562a7c55499fbab7b6ef641032c3e5f9e4fea3a"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/currency/FmsCurrencyRespVO.java": {
+      "source_sha256": "8632404c64a98c17cff57351959868de785726b08231dc34de8d8763bd22638b",
+      "target_sha256": "8632404c64a98c17cff57351959868de785726b08231dc34de8d8763bd22638b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/currency/FmsCurrencySaveReqVO.java": {
+      "source_sha256": "64a7b1d72a4a5cdb6099cba6cb8e1c9c8b5bae16cc3bc41206dc1de7182bee16",
+      "target_sha256": "64a7b1d72a4a5cdb6099cba6cb8e1c9c8b5bae16cc3bc41206dc1de7182bee16"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/digest/FmsDigestRespVO.java": {
+      "source_sha256": "fb2d82a40c6d5ebf628a2c8b458212f408ab724656cca6d73059fd2bd0d9bb70",
+      "target_sha256": "fb2d82a40c6d5ebf628a2c8b458212f408ab724656cca6d73059fd2bd0d9bb70"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/digest/FmsDigestSaveReqVO.java": {
+      "source_sha256": "499d9930147b4cd4c127cc12f9fa1546192f5e70eb0abb89d639964e2141f3f0",
+      "target_sha256": "499d9930147b4cd4c127cc12f9fa1546192f5e70eb0abb89d639964e2141f3f0"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/financeindicator/FmsFinanceIndicatorRespVO.java": {
+      "source_sha256": "d1e4df06fb0c8c6dbdcb3aee45aeaefd06e35d69c41accf21ee0a025c10d021e",
+      "target_sha256": "d1e4df06fb0c8c6dbdcb3aee45aeaefd06e35d69c41accf21ee0a025c10d021e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/financeindicator/FmsFinanceIndicatorSaveReqVO.java": {
+      "source_sha256": "577580563418881f6bdee4e7b741bcbf93de0cbe4f1d06bfbf0e336b1edd4d85",
+      "target_sha256": "577580563418881f6bdee4e7b741bcbf93de0cbe4f1d06bfbf0e336b1edd4d85"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/financeparameter/FmsFinanceParameterRespVO.java": {
+      "source_sha256": "350d7720e24d999ef3d38cc8484fa22d6650f68699df023c3d7a104a6f5ce269",
+      "target_sha256": "350d7720e24d999ef3d38cc8484fa22d6650f68699df023c3d7a104a6f5ce269"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/financeparameter/FmsFinanceParameterUpdateReqVO.java": {
+      "source_sha256": "a82e5c1cf9cc3a3ecc8172888dd206b0ea3af7f552b5f3c361e129c9387568a1",
+      "target_sha256": "a82e5c1cf9cc3a3ecc8172888dd206b0ea3af7f552b5f3c361e129c9387568a1"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/initialbalance/FmsInitialBalanceExcelVO.java": {
+      "source_sha256": "6701c57934af92dfa3ea43cfc8db357eb775e966281f10879023bea52e0cf2ef",
+      "target_sha256": "6701c57934af92dfa3ea43cfc8db357eb775e966281f10879023bea52e0cf2ef"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/initialbalance/FmsInitialBalanceRespVO.java": {
+      "source_sha256": "277f61a0085101e03c5e5b7eefd16121cb0d379f8535098ba19ceae5594a022e",
+      "target_sha256": "277f61a0085101e03c5e5b7eefd16121cb0d379f8535098ba19ceae5594a022e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/initialbalance/FmsInitialBalanceSaveReqVO.java": {
+      "source_sha256": "e4f3a7c9edd5e3cc74c0665cb584b99554ac05a5e7c9bd2896ea331406e8deb5",
+      "target_sha256": "e4f3a7c9edd5e3cc74c0665cb584b99554ac05a5e7c9bd2896ea331406e8deb5"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/initialbalance/FmsTrialBalanceRespVO.java": {
+      "source_sha256": "65244fd49b3a3a368a734964744223ac1c6af09f9d21eef4aef036f52a9eb04b",
+      "target_sha256": "65244fd49b3a3a368a734964744223ac1c6af09f9d21eef4aef036f52a9eb04b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/subject/FmsSubjectDeleteReqVO.java": {
+      "source_sha256": "1272dcf9f256856c42f09cbb139f2ade943c70dbd1318437d6bff17b7107d422",
+      "target_sha256": "1272dcf9f256856c42f09cbb139f2ade943c70dbd1318437d6bff17b7107d422"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/subject/FmsSubjectImportExcelVO.java": {
+      "source_sha256": "c2ff014a544005b16a12a7a8126dd33bac8c959e9de87f5705997d581298331c",
+      "target_sha256": "c2ff014a544005b16a12a7a8126dd33bac8c959e9de87f5705997d581298331c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/subject/FmsSubjectImportRespVO.java": {
+      "source_sha256": "213a1373f8ea245c30ec0ed9bc72430f8ed5e511fc5ea3d2c1fd40c4e6ced373",
+      "target_sha256": "213a1373f8ea245c30ec0ed9bc72430f8ed5e511fc5ea3d2c1fd40c4e6ced373"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/subject/FmsSubjectListReqVO.java": {
+      "source_sha256": "e3de5030228561d3262214e1a1d253c15d42182878ca9622543c54bd699f01bd",
+      "target_sha256": "e3de5030228561d3262214e1a1d253c15d42182878ca9622543c54bd699f01bd"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/subject/FmsSubjectRespVO.java": {
+      "source_sha256": "3be0fa1f0ced2ae425816167598daefb216743166d66ba9c194e794599f1d6f3",
+      "target_sha256": "3be0fa1f0ced2ae425816167598daefb216743166d66ba9c194e794599f1d6f3"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/subject/FmsSubjectSaveReqVO.java": {
+      "source_sha256": "2a6ca164d197f78d7d38984dd14d67efff80b84ed719185862729807e74b1533",
+      "target_sha256": "2a6ca164d197f78d7d38984dd14d67efff80b84ed719185862729807e74b1533"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/subject/FmsSubjectStatusReqVO.java": {
+      "source_sha256": "3e3d3d8ad9a9f147036a4a826f4fc7959e0882d9d5813aadd10556d795d7454e",
+      "target_sha256": "3e3d3d8ad9a9f147036a4a826f4fc7959e0882d9d5813aadd10556d795d7454e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/subject/FmsSubjectUsageRespVO.java": {
+      "source_sha256": "17feaa264f06d5542e23487d0b34132ec273c548458e81541037bab62a107dbc",
+      "target_sha256": "17feaa264f06d5542e23487d0b34132ec273c548458e81541037bab62a107dbc"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/vouchertemplate/FmsVoucherTemplateEntryVO.java": {
+      "source_sha256": "cbbbad5e0d51b8d3ea1ddf627a8fcb5c40a6ad4d7ec4c5ff236558c9ff29b6eb",
+      "target_sha256": "cbbbad5e0d51b8d3ea1ddf627a8fcb5c40a6ad4d7ec4c5ff236558c9ff29b6eb"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/vouchertemplate/FmsVoucherTemplateRespVO.java": {
+      "source_sha256": "ae1e168b8dface975f2f271f1c3b38b3a4812aa5641e31c401aa8d7faab35816",
+      "target_sha256": "ae1e168b8dface975f2f271f1c3b38b3a4812aa5641e31c401aa8d7faab35816"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/vouchertemplate/FmsVoucherTemplateSaveReqVO.java": {
+      "source_sha256": "51882a93d58ff6077e1023dc9005ca1b684ba068afdba57736b816e90beaced0",
+      "target_sha256": "51882a93d58ff6077e1023dc9005ca1b684ba068afdba57736b816e90beaced0"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/vouchertemplatecategory/FmsVoucherTemplateCategoryRespVO.java": {
+      "source_sha256": "ade3962f9a575cf413ba8f1dc646302691ec3fd3c305958d75ddf1a4b73c40c4",
+      "target_sha256": "ade3962f9a575cf413ba8f1dc646302691ec3fd3c305958d75ddf1a4b73c40c4"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/vouchertemplatecategory/FmsVoucherTemplateCategorySaveReqVO.java": {
+      "source_sha256": "12b47cd7d525c5d28722b581b4783161eb6eab73946a4ea6faf1f4a5c9c27c76",
+      "target_sha256": "12b47cd7d525c5d28722b581b4783161eb6eab73946a4ea6faf1f4a5c9c27c76"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/voucherword/FmsVoucherWordRespVO.java": {
+      "source_sha256": "8d9abef2ed30798c242f426daa8f5c341c54d03fb21bd4b2fe7ab446c99fcf3b",
+      "target_sha256": "8d9abef2ed30798c242f426daa8f5c341c54d03fb21bd4b2fe7ab446c99fcf3b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/config/vo/voucherword/FmsVoucherWordSaveReqVO.java": {
+      "source_sha256": "b1b621fe01141d94429407026cddab7f2172a2c0a044571bf7af1a387a9f6c48",
+      "target_sha256": "b1b621fe01141d94429407026cddab7f2172a2c0a044571bf7af1a387a9f6c48"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/home/FmsHomeController.java": {
+      "source_sha256": "a4f7762c416ce21a3490adfa837a9925f3d91b6916abe8675219ee420ca7059c",
+      "target_sha256": "a4f7762c416ce21a3490adfa837a9925f3d91b6916abe8675219ee420ca7059c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/home/vo/FmsHomeMetricDetailRespVO.java": {
+      "source_sha256": "cf72ea968af56173f13c15d5ccc1ffff4c9256395fa1a3c3d14aac5bbbeb8e03",
+      "target_sha256": "cf72ea968af56173f13c15d5ccc1ffff4c9256395fa1a3c3d14aac5bbbeb8e03"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/home/vo/FmsHomeRespVO.java": {
+      "source_sha256": "b0816625f92f1eba89bfa6ad8cc2a4e9c793113edaf19ae4b988eb33862da793",
+      "target_sha256": "b0816625f92f1eba89bfa6ad8cc2a4e9c793113edaf19ae4b988eb33862da793"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/FmsLedgerController.java": {
+      "source_sha256": "47b124585e96535fc3226add8f197514903799fd700c0405b748f2bf225d3135",
+      "target_sha256": "47b124585e96535fc3226add8f197514903799fd700c0405b748f2bf225d3135"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/FmsLedgerMultiColumnExcelHelper.java": {
+      "source_sha256": "86c9755ec8ff2f02a3643827e52454c554ee81c7bfc51e53208581a29b0bf812",
+      "target_sha256": "86c9755ec8ff2f02a3643827e52454c554ee81c7bfc51e53208581a29b0bf812"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/FmsLedgerAuxiliaryListReqVO.java": {
+      "source_sha256": "154ffe788516ed996d158a538baaaa7eafa4e780f30ca2c892329b648900d7ec",
+      "target_sha256": "154ffe788516ed996d158a538baaaa7eafa4e780f30ca2c892329b648900d7ec"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/FmsLedgerEntryVO.java": {
+      "source_sha256": "7a2ce383eb590e61011e5b2618b52ac0d44a0cbed64c5df072278d5124feb028",
+      "target_sha256": "7a2ce383eb590e61011e5b2618b52ac0d44a0cbed64c5df072278d5124feb028"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/FmsLedgerListReqVO.java": {
+      "source_sha256": "12e9f0733eccc5eb3f67115385a19a1d6dbf78609cc2dd8cd387d24fc72c5ae9",
+      "target_sha256": "12e9f0733eccc5eb3f67115385a19a1d6dbf78609cc2dd8cd387d24fc72c5ae9"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/auxiliarybalance/FmsLedgerAuxiliaryBalanceRespVO.java": {
+      "source_sha256": "8a0fffb27cc911f56ffb675856dcdbf629acf43bc7759bd931fef87b56b975ac",
+      "target_sha256": "8a0fffb27cc911f56ffb675856dcdbf629acf43bc7759bd931fef87b56b975ac"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/auxiliarydetail/FmsLedgerAuxiliaryDetailRespVO.java": {
+      "source_sha256": "34c7626366c8ec2343d679ffc543b4cb6b95e601b306474b71c680767fbc6124",
+      "target_sha256": "34c7626366c8ec2343d679ffc543b4cb6b95e601b306474b71c680767fbc6124"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/detail/FmsLedgerDetailExportRespVO.java": {
+      "source_sha256": "894ec622c5ab07c82b9e9d9c8f4c7545aeda7d23ae5466fb7b7d4450cbc75de9",
+      "target_sha256": "894ec622c5ab07c82b9e9d9c8f4c7545aeda7d23ae5466fb7b7d4450cbc75de9"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/detail/FmsLedgerDetailRespVO.java": {
+      "source_sha256": "3d38485528f0687e9e6954e39b9e70b81729242483355704c9bc61172d57cca7",
+      "target_sha256": "3d38485528f0687e9e6954e39b9e70b81729242483355704c9bc61172d57cca7"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/general/FmsLedgerGeneralRespVO.java": {
+      "source_sha256": "375d89b93ee0c87c69ffc67e934c23d06465d32d968992ed739ae08e412c3b43",
+      "target_sha256": "375d89b93ee0c87c69ffc67e934c23d06465d32d968992ed739ae08e412c3b43"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/multicolumn/FmsLedgerMultiColumnRespVO.java": {
+      "source_sha256": "e883033b436baebe543876a2c60e7849a66923ce6c8cc1aab75dbbe5ae991d75",
+      "target_sha256": "e883033b436baebe543876a2c60e7849a66923ce6c8cc1aab75dbbe5ae991d75"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/quantitydetail/FmsLedgerQuantityDetailRespVO.java": {
+      "source_sha256": "8f48c810babb1bd01d95c5f0e4450f807e3537f43a170db6de1d2950ca4063ae",
+      "target_sha256": "8f48c810babb1bd01d95c5f0e4450f807e3537f43a170db6de1d2950ca4063ae"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/quantitygeneral/FmsLedgerQuantityGeneralRespVO.java": {
+      "source_sha256": "1bcabd7c77b8468e71221d640dbb2ddfddaafe1d9a2a6cf3a807005b340e753b",
+      "target_sha256": "1bcabd7c77b8468e71221d640dbb2ddfddaafe1d9a2a6cf3a807005b340e753b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/ledger/vo/subjectbalance/FmsLedgerSubjectBalanceRespVO.java": {
+      "source_sha256": "271dfe76bab075e711444039a9f22670d3aa340278c92c6e5dc2f18afe2c563c",
+      "target_sha256": "271dfe76bab075e711444039a9f22670d3aa340278c92c6e5dc2f18afe2c563c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/FmsBalanceSheetController.java": {
+      "source_sha256": "870da7d9bf516d2eb7533ebbbaba9f61f07ce3b6706258d0e82961cc1638d775",
+      "target_sha256": "870da7d9bf516d2eb7533ebbbaba9f61f07ce3b6706258d0e82961cc1638d775"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/FmsCashFlowStatementController.java": {
+      "source_sha256": "f4d437b78a93baf45969b0a1ddcbf0769e1725f29f7559802ed1af32c91d0092",
+      "target_sha256": "f4d437b78a93baf45969b0a1ddcbf0769e1725f29f7559802ed1af32c91d0092"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/FmsIncomeStatementController.java": {
+      "source_sha256": "d70dbabfac3a31785c101b6844e81fabe124ceb4aa8fef2de6c5e4febc93f742",
+      "target_sha256": "d70dbabfac3a31785c101b6844e81fabe124ceb4aa8fef2de6c5e4febc93f742"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/FmsReportFormulaRespVO.java": {
+      "source_sha256": "328f39e77f4fb1ae24bb19228ccc403bfdc5cc649c609318618f4932e3b0cb3b",
+      "target_sha256": "328f39e77f4fb1ae24bb19228ccc403bfdc5cc649c609318618f4932e3b0cb3b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/FmsReportFormulaUpdateReqVO.java": {
+      "source_sha256": "76cc3370b48435fcd1bcc9886cf39dfa002a212e270b9134f7c3d613723011dc",
+      "target_sha256": "76cc3370b48435fcd1bcc9886cf39dfa002a212e270b9134f7c3d613723011dc"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/FmsReportItemRespVO.java": {
+      "source_sha256": "9ab6bc22df684d49f81e3757b1e47b3158d60604ae0fb50059b7a1ae6d6a33ff",
+      "target_sha256": "9ab6bc22df684d49f81e3757b1e47b3158d60604ae0fb50059b7a1ae6d6a33ff"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/FmsReportListReqVO.java": {
+      "source_sha256": "20112f06495da0604d5547728bc752ca60eb0669591b3b0d291984fe87d5ffce",
+      "target_sha256": "20112f06495da0604d5547728bc752ca60eb0669591b3b0d291984fe87d5ffce"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/balance/FmsBalanceSheetCheckRespVO.java": {
+      "source_sha256": "f6682a382931b0fafbafe500f2bf92701ebe4f546161d02dd129fca81a8ea638",
+      "target_sha256": "f6682a382931b0fafbafe500f2bf92701ebe4f546161d02dd129fca81a8ea638"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/balance/FmsBalanceSheetRowRespVO.java": {
+      "source_sha256": "39b7da0c4c14a3db0044eb33ee7efed3dbff66889f7bc7cf662da897ad60cd47",
+      "target_sha256": "39b7da0c4c14a3db0044eb33ee7efed3dbff66889f7bc7cf662da897ad60cd47"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/cashflow/FmsCashFlowAdjustmentRespVO.java": {
+      "source_sha256": "8bfda250047a42b89adb5287332e287a1ba591558cfcf79d5577c6f3e742269b",
+      "target_sha256": "8bfda250047a42b89adb5287332e287a1ba591558cfcf79d5577c6f3e742269b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/cashflow/FmsCashFlowAdjustmentUpdateReqVO.java": {
+      "source_sha256": "18148686417ae44104d90c3fbc77718606df8721eabd87491f29afc43776535f",
+      "target_sha256": "18148686417ae44104d90c3fbc77718606df8721eabd87491f29afc43776535f"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/cashflow/FmsCashFlowCheckRespVO.java": {
+      "source_sha256": "6980131c9f4314a317ee2ad5284501aee163984b03b97f00c79582c35a1d6bc8",
+      "target_sha256": "6980131c9f4314a317ee2ad5284501aee163984b03b97f00c79582c35a1d6bc8"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/cashflow/FmsCashFlowStatementUpdateReqVO.java": {
+      "source_sha256": "24a578e52948640787c303543fc5d1b2ed4b228bc77882c4456764ca810aae68",
+      "target_sha256": "24a578e52948640787c303543fc5d1b2ed4b228bc77882c4456764ca810aae68"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/report/vo/income/FmsIncomeStatementCheckRespVO.java": {
+      "source_sha256": "7f3f475dac07e5a5735a3e8005566c116883bd98a34ff7672a588b166e21bc62",
+      "target_sha256": "7f3f475dac07e5a5735a3e8005566c116883bd98a34ff7672a588b166e21bc62"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/FmsVoucherController.java": {
+      "source_sha256": "4c62422c938947bd15722f73d6c79dee89667032641067414005605bd7e0552f",
+      "target_sha256": "4c62422c938947bd15722f73d6c79dee89667032641067414005605bd7e0552f"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/FmsVoucherImportExcelHelper.java": {
+      "source_sha256": "3c87f54984aa12a194b4f8274b7735839c3dff54466cd950022bd273881ff643",
+      "target_sha256": "3c87f54984aa12a194b4f8274b7735839c3dff54466cd950022bd273881ff643"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherAttachmentUpdateReqVO.java": {
+      "source_sha256": "447e7e3ab7dabce8abb410c7b84c5f7ed3ded4b569f075dfa23ccd88c674985c",
+      "target_sha256": "447e7e3ab7dabce8abb410c7b84c5f7ed3ded4b569f075dfa23ccd88c674985c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherEntrySaveReqVO.java": {
+      "source_sha256": "513f0952003cef45ffd07a869558fa8f5d6eae940ea9b9769bff57f1443555bd",
+      "target_sha256": "513f0952003cef45ffd07a869558fa8f5d6eae940ea9b9769bff57f1443555bd"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherExportRespVO.java": {
+      "source_sha256": "85ab8836a9511f7c67ce666e1ab3dad0cee21c10dbe2a9bb370c16d1f02867a3",
+      "target_sha256": "85ab8836a9511f7c67ce666e1ab3dad0cee21c10dbe2a9bb370c16d1f02867a3"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherImportExcelVO.java": {
+      "source_sha256": "7da1bfde2b87aa0ecd87fa4749f1db54d85de37bb7878a7e31c316b21f2b8421",
+      "target_sha256": "7da1bfde2b87aa0ecd87fa4749f1db54d85de37bb7878a7e31c316b21f2b8421"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherImportRespVO.java": {
+      "source_sha256": "8c899e7baad3597e45c30ed06a1d1174ff54477f708144dfba81390b2eb6ca05",
+      "target_sha256": "8c899e7baad3597e45c30ed06a1d1174ff54477f708144dfba81390b2eb6ca05"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherImportTemplateVO.java": {
+      "source_sha256": "6ebd5f7d219e40edb3ee8f14559eacaea9eff9c3914109107ed5307dfcb919b2",
+      "target_sha256": "6ebd5f7d219e40edb3ee8f14559eacaea9eff9c3914109107ed5307dfcb919b2"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherMoveReqVO.java": {
+      "source_sha256": "30375436ed596387faa85b1d50bfc4924cc643324474a8fb8d5363f8c528e42d",
+      "target_sha256": "30375436ed596387faa85b1d50bfc4924cc643324474a8fb8d5363f8c528e42d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherPageReqVO.java": {
+      "source_sha256": "b22136ba980443b86f3c686e3fb40a2700c19863c48d5cdb466e4dbd3380f272",
+      "target_sha256": "b22136ba980443b86f3c686e3fb40a2700c19863c48d5cdb466e4dbd3380f272"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherRespVO.java": {
+      "source_sha256": "62efa9e29fb2e931e77d6d361405a269ed55d0d3ed67caf69d38578b9fd022eb",
+      "target_sha256": "62efa9e29fb2e931e77d6d361405a269ed55d0d3ed67caf69d38578b9fd022eb"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherReviewReqVO.java": {
+      "source_sha256": "0a04f139f70284d17a92121f43e906fcbbcd8c4df1fe79c5fe48a977fda2e1c7",
+      "target_sha256": "0a04f139f70284d17a92121f43e906fcbbcd8c4df1fe79c5fe48a977fda2e1c7"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherSaveReqVO.java": {
+      "source_sha256": "7421f82960eb56acb570e1d6ed57d81307ae005114265b91143528ec762aee51",
+      "target_sha256": "7421f82960eb56acb570e1d6ed57d81307ae005114265b91143528ec762aee51"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherStatisticsReqVO.java": {
+      "source_sha256": "1adc1db5f7b327856eeda078dc72acda10b07504a7c54f821ac719cc0522cced",
+      "target_sha256": "1adc1db5f7b327856eeda078dc72acda10b07504a7c54f821ac719cc0522cced"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherStatisticsRespVO.java": {
+      "source_sha256": "7722c1fb436d0bdbb1f7fbf2f45de5e2532cd3ae77b2e12b0c8b57e8486d1418",
+      "target_sha256": "7722c1fb436d0bdbb1f7fbf2f45de5e2532cd3ae77b2e12b0c8b57e8486d1418"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherSubjectAmountVO.java": {
+      "source_sha256": "f20e364ee10f78013f379d720b79856d5fa512033cd6df3a6e8c0d10168983c6",
+      "target_sha256": "f20e364ee10f78013f379d720b79856d5fa512033cd6df3a6e8c0d10168983c6"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherSubjectBalanceRespVO.java": {
+      "source_sha256": "9e41621335ca7f255003e6d5c4daa3a4f4c69faeecd5e1f9c057009c8a93a2b6",
+      "target_sha256": "9e41621335ca7f255003e6d5c4daa3a4f4c69faeecd5e1f9c057009c8a93a2b6"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/controller/admin/voucher/vo/FmsVoucherTidyReqVO.java": {
+      "source_sha256": "bae2dd66a03c5c7190319ec10e6a08ff2e234efff5708ba5dd0e2dd60c2b18cd",
+      "target_sha256": "bae2dd66a03c5c7190319ec10e6a08ff2e234efff5708ba5dd0e2dd60c2b18cd"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/closing/FmsClosingPeriodDO.java": {
+      "source_sha256": "f68592214c1086b0de253e7bf8de52d0873e8a093261a4a66e447325cec59c85",
+      "target_sha256": "f68592214c1086b0de253e7bf8de52d0873e8a093261a4a66e447325cec59c85"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/closing/FmsClosingSchemeDO.java": {
+      "source_sha256": "68404caa63181b9fe97d970f112e8f7116c18498fef6b3688ad505a32c398ffb",
+      "target_sha256": "68404caa63181b9fe97d970f112e8f7116c18498fef6b3688ad505a32c398ffb"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/closing/FmsClosingTemplateDO.java": {
+      "source_sha256": "8640ab4106c61fce99c1ae3dcdaa6435578dc02ae8a0ca082da7a464266caccc",
+      "target_sha256": "8640ab4106c61fce99c1ae3dcdaa6435578dc02ae8a0ca082da7a464266caccc"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/closing/FmsClosingVoucherDO.java": {
+      "source_sha256": "70d384d9034a114cfd6b5f1f1b9571fc6e2e09ed75bccf366588cec42b87b756",
+      "target_sha256": "70d384d9034a114cfd6b5f1f1b9571fc6e2e09ed75bccf366588cec42b87b756"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsAccountSetDO.java": {
+      "source_sha256": "175438f18601296688fb4a0acc360e813a010663d5a342aeb1b5f842d784fd5c",
+      "target_sha256": "175438f18601296688fb4a0acc360e813a010663d5a342aeb1b5f842d784fd5c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsAccountUserDO.java": {
+      "source_sha256": "8f5a5c7a04ce58dac2626d04991b371a0f922cc832b061e35b23922cf15b42a1",
+      "target_sha256": "8f5a5c7a04ce58dac2626d04991b371a0f922cc832b061e35b23922cf15b42a1"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsAuxiliaryCombinationDO.java": {
+      "source_sha256": "f0c751b6ea5ce4a14a25d4fb8756dc4b15b83661617b94a1c1c4a1b39705b094",
+      "target_sha256": "f0c751b6ea5ce4a14a25d4fb8756dc4b15b83661617b94a1c1c4a1b39705b094"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsAuxiliaryItemDO.java": {
+      "source_sha256": "ef4e4933ec70d805c92bdb32c2f3260fc698155d67b21cdd94e12c00591963a0",
+      "target_sha256": "ef4e4933ec70d805c92bdb32c2f3260fc698155d67b21cdd94e12c00591963a0"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsAuxiliaryTypeDO.java": {
+      "source_sha256": "616240fcd848185692eefd7d0074932317a282aa6877bac0cff391fde5f92657",
+      "target_sha256": "616240fcd848185692eefd7d0074932317a282aa6877bac0cff391fde5f92657"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsCurrencyDO.java": {
+      "source_sha256": "3d70993956a5f2ad0257e257ac083f8cee100d85348599774f1159a4b5185b9d",
+      "target_sha256": "3d70993956a5f2ad0257e257ac083f8cee100d85348599774f1159a4b5185b9d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsDigestDO.java": {
+      "source_sha256": "11262304b51f3f679890e12f208efd23205658682466f2138c99a3ef36ac4ae0",
+      "target_sha256": "11262304b51f3f679890e12f208efd23205658682466f2138c99a3ef36ac4ae0"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsFinanceIndicatorDO.java": {
+      "source_sha256": "7ca8e26ef50a7748e2fb5f8dc95c8059a3853f9712b8bcef7c777d57e07317d2",
+      "target_sha256": "7ca8e26ef50a7748e2fb5f8dc95c8059a3853f9712b8bcef7c777d57e07317d2"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsFinanceParameterDO.java": {
+      "source_sha256": "354081d9cd737eb1b4bb0983afacd15b0677d6274831c0fa3404a9c4cca0223c",
+      "target_sha256": "354081d9cd737eb1b4bb0983afacd15b0677d6274831c0fa3404a9c4cca0223c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsInitialBalanceDO.java": {
+      "source_sha256": "9a780d4da047776b046fc0397b40dfd9ed8148f840e03383da5db557ad34a683",
+      "target_sha256": "9a780d4da047776b046fc0397b40dfd9ed8148f840e03383da5db557ad34a683"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsSubjectDO.java": {
+      "source_sha256": "71973a8761e8b96196619bcd5d9898d7dfa8ea2d1310a03c5747045ffb5c804d",
+      "target_sha256": "71973a8761e8b96196619bcd5d9898d7dfa8ea2d1310a03c5747045ffb5c804d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsSubjectTemplateDO.java": {
+      "source_sha256": "2846cd73b95beb24a5ebfd2eae4abe15d836b691677748f31b88fedd5bd70528",
+      "target_sha256": "2846cd73b95beb24a5ebfd2eae4abe15d836b691677748f31b88fedd5bd70528"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsVoucherTemplateCategoryDO.java": {
+      "source_sha256": "be62fbae9827251a91e10146e848f815b57292acec633df447071f05c435daa7",
+      "target_sha256": "be62fbae9827251a91e10146e848f815b57292acec633df447071f05c435daa7"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsVoucherTemplateDO.java": {
+      "source_sha256": "96140e6ddb1916ee717309d4345d0d07200595553ed3c488a8ddbe6890c2ecff",
+      "target_sha256": "96140e6ddb1916ee717309d4345d0d07200595553ed3c488a8ddbe6890c2ecff"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/config/FmsVoucherWordDO.java": {
+      "source_sha256": "3c877056652d3df1b31e11aeb297a5af6924a15abb3acf413737cb519fd2d154",
+      "target_sha256": "3c877056652d3df1b31e11aeb297a5af6924a15abb3acf413737cb519fd2d154"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/report/FmsReportTemplateDO.java": {
+      "source_sha256": "b199920dad1be5bcf031290c934f1ef2ef77fa813b6c146fc1f26a930adbecd8",
+      "target_sha256": "b199920dad1be5bcf031290c934f1ef2ef77fa813b6c146fc1f26a930adbecd8"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/report/balance/FmsBalanceSheetConfigDO.java": {
+      "source_sha256": "2dd025698d1d3be564ab696be166026b3ac24cc882c41a75f57b1c88f8f52079",
+      "target_sha256": "2dd025698d1d3be564ab696be166026b3ac24cc882c41a75f57b1c88f8f52079"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/report/balance/FmsBalanceSheetReportDO.java": {
+      "source_sha256": "6d5c212edaf59116548eae57e0ed01d7e0c01c5233c5fa7a1768910a1e1f2941",
+      "target_sha256": "6d5c212edaf59116548eae57e0ed01d7e0c01c5233c5fa7a1768910a1e1f2941"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/report/cashflow/FmsCashFlowExtendConfigDO.java": {
+      "source_sha256": "738b928e67846a90fe6e896fc51cbe09038719a97bbee9f56282b9ef56f936e6",
+      "target_sha256": "738b928e67846a90fe6e896fc51cbe09038719a97bbee9f56282b9ef56f936e6"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/report/cashflow/FmsCashFlowExtendDataDO.java": {
+      "source_sha256": "0201cd12b303dcefd61f900eb39a5b3b2c9638a7dc99b27be4c8f91238a4fd2e",
+      "target_sha256": "0201cd12b303dcefd61f900eb39a5b3b2c9638a7dc99b27be4c8f91238a4fd2e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/report/cashflow/FmsCashFlowStatementConfigDO.java": {
+      "source_sha256": "e57c6e52d10356525efabef987211c526228668c3372655cc888765e82286b82",
+      "target_sha256": "e57c6e52d10356525efabef987211c526228668c3372655cc888765e82286b82"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/report/cashflow/FmsCashFlowStatementReportDO.java": {
+      "source_sha256": "6c3956a228e4a2db2f086f106ebc16ed86bea2d09d2a1059b82366b86c7cdbc8",
+      "target_sha256": "6c3956a228e4a2db2f086f106ebc16ed86bea2d09d2a1059b82366b86c7cdbc8"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/report/income/FmsIncomeStatementConfigDO.java": {
+      "source_sha256": "b78f69f3b770f985a0bbd2296e9793502e61479aff29659bb17eebce6057a7d7",
+      "target_sha256": "b78f69f3b770f985a0bbd2296e9793502e61479aff29659bb17eebce6057a7d7"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/report/income/FmsIncomeStatementReportDO.java": {
+      "source_sha256": "fb7ee2e83a19a2dfaaf45e80a8bfb13843a222e97ad79c9eca30f5cef94826d0",
+      "target_sha256": "fb7ee2e83a19a2dfaaf45e80a8bfb13843a222e97ad79c9eca30f5cef94826d0"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/voucher/FmsVoucherDO.java": {
+      "source_sha256": "9668032e166222b82870cdb56059c7a6cb2201c74b67bee4436e16f22c514be1",
+      "target_sha256": "9668032e166222b82870cdb56059c7a6cb2201c74b67bee4436e16f22c514be1"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/dataobject/voucher/FmsVoucherEntryDO.java": {
+      "source_sha256": "c06d2bba1eaf4b4a83c6b1c58fd35a68850038caf4f1c2ea58c50a615b24f434",
+      "target_sha256": "c06d2bba1eaf4b4a83c6b1c58fd35a68850038caf4f1c2ea58c50a615b24f434"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/closing/FmsClosingPeriodMapper.java": {
+      "source_sha256": "f86b0d4c79b95ba3f44c032bbafc286bbf81e3b1e1c32fc71fcd71173fe3ef69",
+      "target_sha256": "f86b0d4c79b95ba3f44c032bbafc286bbf81e3b1e1c32fc71fcd71173fe3ef69"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/closing/FmsClosingSchemeMapper.java": {
+      "source_sha256": "bdcd9e17a935e62695bfe2dc588c630b1c58dbe6e6c0f6066ee4abb8d1a9da5d",
+      "target_sha256": "bdcd9e17a935e62695bfe2dc588c630b1c58dbe6e6c0f6066ee4abb8d1a9da5d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/closing/FmsClosingTemplateMapper.java": {
+      "source_sha256": "134e39e7458cf63962a066ebe8443e70b8c923a4d4e13e0aa8794ddeac398c01",
+      "target_sha256": "134e39e7458cf63962a066ebe8443e70b8c923a4d4e13e0aa8794ddeac398c01"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/closing/FmsClosingVoucherMapper.java": {
+      "source_sha256": "1a22fa2ec0c902091de40802ca0c1047595a5832befb219b9632b011c535d8e7",
+      "target_sha256": "1a22fa2ec0c902091de40802ca0c1047595a5832befb219b9632b011c535d8e7"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsAccountSetMapper.java": {
+      "source_sha256": "b271a858ac775548ddb83420270f4b9596d6b41666bafe367f87ce9aba3d143b",
+      "target_sha256": "b271a858ac775548ddb83420270f4b9596d6b41666bafe367f87ce9aba3d143b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsAccountUserMapper.java": {
+      "source_sha256": "6de1addd1b44fbef4f8147f3017ae6d3cebf5d6b71531ba15d399326ff2c70d8",
+      "target_sha256": "6de1addd1b44fbef4f8147f3017ae6d3cebf5d6b71531ba15d399326ff2c70d8"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsAuxiliaryCombinationMapper.java": {
+      "source_sha256": "04c8056cffb680871f30f5ba15412c1de19dfb2b7b6235d04ea1dd2b62944250",
+      "target_sha256": "04c8056cffb680871f30f5ba15412c1de19dfb2b7b6235d04ea1dd2b62944250"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsAuxiliaryItemMapper.java": {
+      "source_sha256": "5b07ea4917cf13f1efee94afb867019d09d169e201de1836dd66abdde472bdd7",
+      "target_sha256": "5b07ea4917cf13f1efee94afb867019d09d169e201de1836dd66abdde472bdd7"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsAuxiliaryTypeMapper.java": {
+      "source_sha256": "86a6ad0748d8d0407b3a5af3a8044949e69f2cc006b12b36704fffd8055c7d27",
+      "target_sha256": "86a6ad0748d8d0407b3a5af3a8044949e69f2cc006b12b36704fffd8055c7d27"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsCurrencyMapper.java": {
+      "source_sha256": "37077eb54be8a0d72d0b458aaf613393db5cf9e6f841f223d005644f41c48ede",
+      "target_sha256": "37077eb54be8a0d72d0b458aaf613393db5cf9e6f841f223d005644f41c48ede"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsDigestMapper.java": {
+      "source_sha256": "0517e8fc11e382fa6c132fa21f6dc24da12d0576799ef2e13f501ce87e4b590f",
+      "target_sha256": "0517e8fc11e382fa6c132fa21f6dc24da12d0576799ef2e13f501ce87e4b590f"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsFinanceIndicatorMapper.java": {
+      "source_sha256": "cdccf9070174b01aae8938dbd0e2ae9fe389297b1035e8b3ad8a8900903b0297",
+      "target_sha256": "cdccf9070174b01aae8938dbd0e2ae9fe389297b1035e8b3ad8a8900903b0297"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsFinanceParameterMapper.java": {
+      "source_sha256": "02576adbb670311da1712d41142a74e7e60ebb47db256bfd1cf71288987f6b19",
+      "target_sha256": "02576adbb670311da1712d41142a74e7e60ebb47db256bfd1cf71288987f6b19"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsInitialBalanceMapper.java": {
+      "source_sha256": "941b19299435057f1cfa886769e022cbf29daa17132e5ccadb4bf59a9d7ad5fd",
+      "target_sha256": "941b19299435057f1cfa886769e022cbf29daa17132e5ccadb4bf59a9d7ad5fd"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsSubjectMapper.java": {
+      "source_sha256": "7e75d90822cc774158e2033521ab2ea821ff149d9173278326ab7ec5fdc426db",
+      "target_sha256": "7e75d90822cc774158e2033521ab2ea821ff149d9173278326ab7ec5fdc426db"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsSubjectTemplateMapper.java": {
+      "source_sha256": "890c2ea34ed9c8695136a09a0bac6a3ad5c5ea7e8eb27d5841206f7ff9462dde",
+      "target_sha256": "890c2ea34ed9c8695136a09a0bac6a3ad5c5ea7e8eb27d5841206f7ff9462dde"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsVoucherTemplateCategoryMapper.java": {
+      "source_sha256": "5940d4352aa7b5cb02c31f959e2534c8573f159df46f5114ca21c567b324d2ff",
+      "target_sha256": "5940d4352aa7b5cb02c31f959e2534c8573f159df46f5114ca21c567b324d2ff"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsVoucherTemplateMapper.java": {
+      "source_sha256": "dacd1fbdaab8870bc058b65b69022f7e9d080645e18ffab779e3708e431559e6",
+      "target_sha256": "dacd1fbdaab8870bc058b65b69022f7e9d080645e18ffab779e3708e431559e6"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/config/FmsVoucherWordMapper.java": {
+      "source_sha256": "a742c84d1ef549a64878e885ca73f945936a70d5d3df7d56970cfb6eaf9ab4d6",
+      "target_sha256": "a742c84d1ef549a64878e885ca73f945936a70d5d3df7d56970cfb6eaf9ab4d6"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/ledger/FmsLedgerQueryMapper.java": {
+      "source_sha256": "ac7641b6cfb33b7531e60501320124dc8f23018337eb8f5b87edb749dbd6736a",
+      "target_sha256": "ac7641b6cfb33b7531e60501320124dc8f23018337eb8f5b87edb749dbd6736a"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/report/FmsReportTemplateMapper.java": {
+      "source_sha256": "e6edbcff51122704d2ab4fbb5cc634ebce9c714b513c3f5615a2d3bdfe61c2b5",
+      "target_sha256": "e6edbcff51122704d2ab4fbb5cc634ebce9c714b513c3f5615a2d3bdfe61c2b5"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/report/balance/FmsBalanceSheetConfigMapper.java": {
+      "source_sha256": "797be3b30221b8086b48329c8f38c282481226071c74a5db67209c44b49cbd7e",
+      "target_sha256": "797be3b30221b8086b48329c8f38c282481226071c74a5db67209c44b49cbd7e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/report/balance/FmsBalanceSheetReportMapper.java": {
+      "source_sha256": "bba15765b0beed20bbcfbf8ae7ce9092858a28a85144395e5a1171a6b9c3fd0e",
+      "target_sha256": "bba15765b0beed20bbcfbf8ae7ce9092858a28a85144395e5a1171a6b9c3fd0e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/report/cashflow/FmsCashFlowExtendConfigMapper.java": {
+      "source_sha256": "8a216fb8e2e7922e22d7954130cf0ea258f1d89a7328f3d0b269164297caf359",
+      "target_sha256": "8a216fb8e2e7922e22d7954130cf0ea258f1d89a7328f3d0b269164297caf359"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/report/cashflow/FmsCashFlowExtendDataMapper.java": {
+      "source_sha256": "e3e4e8c312ed88d18ddc11a6457042812fe3fffdd8d56568ccdebf9a42ffba81",
+      "target_sha256": "e3e4e8c312ed88d18ddc11a6457042812fe3fffdd8d56568ccdebf9a42ffba81"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/report/cashflow/FmsCashFlowStatementConfigMapper.java": {
+      "source_sha256": "ff2b7a1e79729598ffc3062a664bbd7f76621056da46fbc7aeba2e6bdb11ffac",
+      "target_sha256": "ff2b7a1e79729598ffc3062a664bbd7f76621056da46fbc7aeba2e6bdb11ffac"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/report/cashflow/FmsCashFlowStatementReportMapper.java": {
+      "source_sha256": "1f31b48772276f44d0cf201540b795e003cb205295bd6206087889d6cb84dfd3",
+      "target_sha256": "1f31b48772276f44d0cf201540b795e003cb205295bd6206087889d6cb84dfd3"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/report/income/FmsIncomeStatementConfigMapper.java": {
+      "source_sha256": "bf9b7dc1cfe7226b98a5fa3cc853786cd61b93cd763862ec4acd818430987277",
+      "target_sha256": "bf9b7dc1cfe7226b98a5fa3cc853786cd61b93cd763862ec4acd818430987277"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/report/income/FmsIncomeStatementReportMapper.java": {
+      "source_sha256": "8dd1137b1b61619659c40d7f780ae65255d85454f329618b1b7e28cbdb0ffb62",
+      "target_sha256": "8dd1137b1b61619659c40d7f780ae65255d85454f329618b1b7e28cbdb0ffb62"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/voucher/FmsVoucherEntryMapper.java": {
+      "source_sha256": "44a19f7feadda98efe5388fa918a3ae10d4c22bc9b3962c5c217ed461e50aa65",
+      "target_sha256": "44a19f7feadda98efe5388fa918a3ae10d4c22bc9b3962c5c217ed461e50aa65"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/dal/mysql/voucher/FmsVoucherMapper.java": {
+      "source_sha256": "8b3d99bf52b7327855553bfdfe90926b54ce534c9d8a582919443b40b7e80fc2",
+      "target_sha256": "8b3d99bf52b7327855553bfdfe90926b54ce534c9d8a582919443b40b7e80fc2"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/DictTypeConstants.java": {
+      "source_sha256": "9a8c1d56385071b19ab016a7237ec6e692cac2fd878096339ba70f91c588f014",
+      "target_sha256": "9a8c1d56385071b19ab016a7237ec6e692cac2fd878096339ba70f91c588f014"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/ErrorCodeConstants.java": {
+      "source_sha256": "5467b19558c4635610e9a9e5666301be1cb58e2ff8c294650f06cb5987faa09b",
+      "target_sha256": "5467b19558c4635610e9a9e5666301be1cb58e2ff8c294650f06cb5987faa09b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/LogRecordConstants.java": {
+      "source_sha256": "2b7ec08e30b2654db6b156a3ea59643358f53a815273f926eac73e5d9228f1ce",
+      "target_sha256": "2b7ec08e30b2654db6b156a3ea59643358f53a815273f926eac73e5d9228f1ce"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/closing/FmsClosingPresetSubjectEnum.java": {
+      "source_sha256": "20292045fd7045732ef45bbb1a169a6da86a1f66b41d89f815dd012e3a3d2533",
+      "target_sha256": "20292045fd7045732ef45bbb1a169a6da86a1f66b41d89f815dd012e3a3d2533"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/closing/FmsClosingTemplateCategoryEnum.java": {
+      "source_sha256": "fdb2ad59e35a793c961498fd430af38b1b2180937336db1f7de1c97f074a2aad",
+      "target_sha256": "fdb2ad59e35a793c961498fd430af38b1b2180937336db1f7de1c97f074a2aad"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/closing/FmsClosingTimeTypeEnum.java": {
+      "source_sha256": "bff2b29b7cbeb1a81e8e4a3a591f0e32a827e62e9af484c5c7deccf3a894adcc",
+      "target_sha256": "bff2b29b7cbeb1a81e8e4a3a591f0e32a827e62e9af484c5c7deccf3a894adcc"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/closing/FmsClosingTypeEnum.java": {
+      "source_sha256": "30e44ab9fdd60624c20448af665d70d3264b49de727a0f7740d40286914effb1",
+      "target_sha256": "30e44ab9fdd60624c20448af665d70d3264b49de727a0f7740d40286914effb1"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/closing/FmsClosingVoucherTypeEnum.java": {
+      "source_sha256": "dabe3d64b8030e108f6e8f34945140e0ecc081cc6a1349c516913a3ac312859d",
+      "target_sha256": "dabe3d64b8030e108f6e8f34945140e0ecc081cc6a1349c516913a3ac312859d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/common/FmsBalanceDirectionEnum.java": {
+      "source_sha256": "5763a511918adc92778135aec91d10f138d9ef5e3b9f9258f81ba0b4c1be4217",
+      "target_sha256": "5763a511918adc92778135aec91d10f138d9ef5e3b9f9258f81ba0b4c1be4217"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/common/FmsDebitCreditDirectionEnum.java": {
+      "source_sha256": "5ba815018ba66b2006d620fa4fc92961ec7e4bb4c3bab8d420c597d9c907309b",
+      "target_sha256": "5ba815018ba66b2006d620fa4fc92961ec7e4bb4c3bab8d420c597d9c907309b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/config/FmsAccountUserLevelEnum.java": {
+      "source_sha256": "4c90b621a52a2b80462257825a4b15713fa3695c53e0ecd918cb46d1d6eaf971",
+      "target_sha256": "4c90b621a52a2b80462257825a4b15713fa3695c53e0ecd918cb46d1d6eaf971"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/config/FmsAccountingStandardEnum.java": {
+      "source_sha256": "9f6b710142ce04f64fd567301ebcb2072fdd17645cd247a73223188ebce3b3e4",
+      "target_sha256": "9f6b710142ce04f64fd567301ebcb2072fdd17645cd247a73223188ebce3b3e4"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/config/FmsAuxiliaryTypeEnum.java": {
+      "source_sha256": "8e3897e0ef734f121c700e3cd91176335074e5cbc3f9bdea674e12f0fa3afda9",
+      "target_sha256": "8e3897e0ef734f121c700e3cd91176335074e5cbc3f9bdea674e12f0fa3afda9"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/config/FmsCurrencyPresetEnum.java": {
+      "source_sha256": "0902f58095d8cc00c4053bbc8aa99d40d87163f4b91726c6605862055f5d949a",
+      "target_sha256": "0902f58095d8cc00c4053bbc8aa99d40d87163f4b91726c6605862055f5d949a"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/config/FmsFinanceIndicatorTypeEnum.java": {
+      "source_sha256": "032d19c85d9804cdb7a31cc95a32ecb9a550cca0641cfd198a1919a81fd07e18",
+      "target_sha256": "032d19c85d9804cdb7a31cc95a32ecb9a550cca0641cfd198a1919a81fd07e18"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/config/FmsSubjectCategoryEnum.java": {
+      "source_sha256": "1c08eccbdc1ae60f9dcae2e5bdeead5d972e2670e4e83a7b78be9a6878c97e62",
+      "target_sha256": "1c08eccbdc1ae60f9dcae2e5bdeead5d972e2670e4e83a7b78be9a6878c97e62"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/config/FmsSubjectTypeEnum.java": {
+      "source_sha256": "e17d20178eb549b9454db64de43722859f41e3d35771db104cabfb17aea1030f",
+      "target_sha256": "e17d20178eb549b9454db64de43722859f41e3d35771db104cabfb17aea1030f"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/config/FmsVoucherWordPresetEnum.java": {
+      "source_sha256": "45d72629c8bbfd1c42b2da60710a613de27090ac38fa9cbc4a121e4dae7d2cf1",
+      "target_sha256": "45d72629c8bbfd1c42b2da60710a613de27090ac38fa9cbc4a121e4dae7d2cf1"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/home/FmsHomeMetricEnum.java": {
+      "source_sha256": "df5a8f0bcce12058f0d3694282e079eef14050fdee9257c068778cac750d950a",
+      "target_sha256": "df5a8f0bcce12058f0d3694282e079eef14050fdee9257c068778cac750d950a"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/ledger/FmsLedgerBalanceModeEnum.java": {
+      "source_sha256": "5627d547d128aec7bf9724e7d88ccd85dc4e74ef49acfe9d6274acd0db03a613",
+      "target_sha256": "5627d547d128aec7bf9724e7d88ccd85dc4e74ef49acfe9d6274acd0db03a613"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/report/FmsCashFlowExtendTypeEnum.java": {
+      "source_sha256": "14ce3cabc31ba2c24281928bec8113dbafd0337e217aa46dab18d6887e8acbd2",
+      "target_sha256": "14ce3cabc31ba2c24281928bec8113dbafd0337e217aa46dab18d6887e8acbd2"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/report/FmsCashFlowParamTypeEnum.java": {
+      "source_sha256": "0bafc202e39d51afe1be9a19ca7f03d1ed38aafc4cb24ff0a7bb4d46096a6b49",
+      "target_sha256": "0bafc202e39d51afe1be9a19ca7f03d1ed38aafc4cb24ff0a7bb4d46096a6b49"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/report/FmsFormulaRuleEnum.java": {
+      "source_sha256": "290798cbd34b547e04084d23aeac69ead672ce026c30d6d1051f1258d1b09734",
+      "target_sha256": "290798cbd34b547e04084d23aeac69ead672ce026c30d6d1051f1258d1b09734"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/report/FmsReportPeriodTypeEnum.java": {
+      "source_sha256": "84ab1cb22e7b74cf7ca88e18e0903168f3b5850687361423a90c8a0578e693b1",
+      "target_sha256": "84ab1cb22e7b74cf7ca88e18e0903168f3b5850687361423a90c8a0578e693b1"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/report/FmsReportTypeEnum.java": {
+      "source_sha256": "06d35ebb8849c2e7d4cace5ddea36bd86ad7c5c432f52ca865a57662f2536db1",
+      "target_sha256": "06d35ebb8849c2e7d4cace5ddea36bd86ad7c5c432f52ca865a57662f2536db1"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/voucher/FmsVoucherStatusEnum.java": {
+      "source_sha256": "a9384c62211ec8ec1a21a3c157662e1ed6acb839a93ba9e471d661752df3bfca",
+      "target_sha256": "a9384c62211ec8ec1a21a3c157662e1ed6acb839a93ba9e471d661752df3bfca"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/enums/voucher/FmsVoucherTidyTypeEnum.java": {
+      "source_sha256": "28bfd4412cb2f5a4380697fba8c31bdf3dfbc8211a00a04beebfbec720d6e1d9",
+      "target_sha256": "28bfd4412cb2f5a4380697fba8c31bdf3dfbc8211a00a04beebfbec720d6e1d9"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/framework/package-info.java": {
+      "source_sha256": "fb099fadcf33ff785c1cefb56ddc47f09018dd6f0bbc4e239a3439030cb603d1",
+      "target_sha256": "fb099fadcf33ff785c1cefb56ddc47f09018dd6f0bbc4e239a3439030cb603d1"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/framework/web/config/FmsWebConfiguration.java": {
+      "source_sha256": "ac8096c2ac40869109197c91073500af3e8fc60c69ea0286b5c484597f483874",
+      "target_sha256": "ac8096c2ac40869109197c91073500af3e8fc60c69ea0286b5c484597f483874"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/framework/web/package-info.java": {
+      "source_sha256": "e03fd6a9ebc3eace5103d669df8bf7048869e13f3564bb46d2520f8ce3bf2d79",
+      "target_sha256": "e03fd6a9ebc3eace5103d669df8bf7048869e13f3564bb46d2520f8ce3bf2d79"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/package-info.java": {
+      "source_sha256": "9f348a88b023bfed6accb3c9ad2eb6f68b6f058627c4bf73ea7af7a0c07e61b8",
+      "target_sha256": "9f348a88b023bfed6accb3c9ad2eb6f68b6f058627c4bf73ea7af7a0c07e61b8"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/closing/FmsClosingPeriodService.java": {
+      "source_sha256": "d552755ce6e8c3d0bdd76339f1cc9a3c03905c9bd3580f5576d8cc3a157892ba",
+      "target_sha256": "d552755ce6e8c3d0bdd76339f1cc9a3c03905c9bd3580f5576d8cc3a157892ba"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/closing/FmsClosingPeriodServiceImpl.java": {
+      "source_sha256": "18413c1e117359448801be911b92c804d77d5220ce1a237d803f90dc545ecc46",
+      "target_sha256": "18413c1e117359448801be911b92c804d77d5220ce1a237d803f90dc545ecc46"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/closing/FmsClosingSchemeService.java": {
+      "source_sha256": "0f4a10b204143a6aea9ac1c96645316dc587642f24f628b042a684ed8924f473",
+      "target_sha256": "0f4a10b204143a6aea9ac1c96645316dc587642f24f628b042a684ed8924f473"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/closing/FmsClosingSchemeServiceImpl.java": {
+      "source_sha256": "d3fb1a10067b6959ce955ef938f5f735fd0736c31e234b8d54e4c13301cad10c",
+      "target_sha256": "d3fb1a10067b6959ce955ef938f5f735fd0736c31e234b8d54e4c13301cad10c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/closing/FmsClosingTemplateService.java": {
+      "source_sha256": "53e504509245aec4802353239f95679cda61c020b1b6ee2cff6540c649f7a42d",
+      "target_sha256": "53e504509245aec4802353239f95679cda61c020b1b6ee2cff6540c649f7a42d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/closing/FmsClosingTemplateServiceImpl.java": {
+      "source_sha256": "a0026d6420affd841ad37394cceac4afd82f958aae5dc8908d8aa9497755b95f",
+      "target_sha256": "a0026d6420affd841ad37394cceac4afd82f958aae5dc8908d8aa9497755b95f"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/closing/FmsClosingVoucherService.java": {
+      "source_sha256": "d68b6afb09b46be720acd99ce58a7e4a66d68d6871e62b692f361a5d0c352f03",
+      "target_sha256": "d68b6afb09b46be720acd99ce58a7e4a66d68d6871e62b692f361a5d0c352f03"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/closing/FmsClosingVoucherServiceImpl.java": {
+      "source_sha256": "bf4ea25e53ae156b8f80901e9f548c0866e2f46680ba7169c458a89171921b49",
+      "target_sha256": "bf4ea25e53ae156b8f80901e9f548c0866e2f46680ba7169c458a89171921b49"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsAccountSetService.java": {
+      "source_sha256": "a85bc4f6a1029958c3677e462fec7944545ca75b7906d86d9cedb3e86a5bda38",
+      "target_sha256": "a85bc4f6a1029958c3677e462fec7944545ca75b7906d86d9cedb3e86a5bda38"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsAccountSetServiceImpl.java": {
+      "source_sha256": "8b9844c44d8306968e0d80cf87f5e28fb907673c20ab2e853ea31043d989cb25",
+      "target_sha256": "8b9844c44d8306968e0d80cf87f5e28fb907673c20ab2e853ea31043d989cb25"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsAccountUserService.java": {
+      "source_sha256": "4e99df1125e01d7a0415c79b7a3c576704c76a0a8492516dd63626e376220c24",
+      "target_sha256": "4e99df1125e01d7a0415c79b7a3c576704c76a0a8492516dd63626e376220c24"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsAccountUserServiceImpl.java": {
+      "source_sha256": "d763791e154fe98553115336aef20ea52aab68eff25f2fe2cf866f92298c4d9b",
+      "target_sha256": "d763791e154fe98553115336aef20ea52aab68eff25f2fe2cf866f92298c4d9b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsAuxiliaryCombinationService.java": {
+      "source_sha256": "d7d1e60b66e37e26f557398729bc3216c3b43147e2f4713bab1d6f3ee40b5c1a",
+      "target_sha256": "d7d1e60b66e37e26f557398729bc3216c3b43147e2f4713bab1d6f3ee40b5c1a"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsAuxiliaryCombinationServiceImpl.java": {
+      "source_sha256": "c173fdee58d7ed34d9dcb26d7c00511337c231aa1dc51793adb264425dff50d6",
+      "target_sha256": "c173fdee58d7ed34d9dcb26d7c00511337c231aa1dc51793adb264425dff50d6"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsAuxiliaryItemService.java": {
+      "source_sha256": "99feeedc07221f8d12073d38ccfcc53d05b0d67526548da350812505b28dd017",
+      "target_sha256": "99feeedc07221f8d12073d38ccfcc53d05b0d67526548da350812505b28dd017"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsAuxiliaryItemServiceImpl.java": {
+      "source_sha256": "4ddfedae43b6a9482e2452f4761dcdd19f22eb1f35f85ddb1a202e4861274900",
+      "target_sha256": "4ddfedae43b6a9482e2452f4761dcdd19f22eb1f35f85ddb1a202e4861274900"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsAuxiliaryTypeService.java": {
+      "source_sha256": "af2df22e4947788ea8c8e4e16207cd6286e28f3ffb25d8959c45b2df7cef6220",
+      "target_sha256": "af2df22e4947788ea8c8e4e16207cd6286e28f3ffb25d8959c45b2df7cef6220"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsAuxiliaryTypeServiceImpl.java": {
+      "source_sha256": "31c10253c7816df9d5596df2006cc6b26e6d66e66dc08bfbbba49758d4e094ba",
+      "target_sha256": "31c10253c7816df9d5596df2006cc6b26e6d66e66dc08bfbbba49758d4e094ba"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsCurrencyService.java": {
+      "source_sha256": "e0ce4b863e1bb493b322ebc3647fc352624cfbebbf7f6ff9954687408c835b18",
+      "target_sha256": "e0ce4b863e1bb493b322ebc3647fc352624cfbebbf7f6ff9954687408c835b18"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsCurrencyServiceImpl.java": {
+      "source_sha256": "22fb0d230d321a9a0ad0721bb6c76af27f935264913238424100cef6c918bfef",
+      "target_sha256": "22fb0d230d321a9a0ad0721bb6c76af27f935264913238424100cef6c918bfef"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsDigestService.java": {
+      "source_sha256": "7fbeb3286a36c22a7475334fd63179dc4dc81968c00839a06e7c96aa3a15668d",
+      "target_sha256": "7fbeb3286a36c22a7475334fd63179dc4dc81968c00839a06e7c96aa3a15668d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsDigestServiceImpl.java": {
+      "source_sha256": "4a80b5a2db82e1f22a4e3fd97248f7da2b6e1fa289a513e0543d83abd2c6fcde",
+      "target_sha256": "4a80b5a2db82e1f22a4e3fd97248f7da2b6e1fa289a513e0543d83abd2c6fcde"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsFinanceIndicatorService.java": {
+      "source_sha256": "cee6c1321d4b75cb25a90ef1d399a3ee981b42c2cd7d9e89ae65cea3d626179b",
+      "target_sha256": "cee6c1321d4b75cb25a90ef1d399a3ee981b42c2cd7d9e89ae65cea3d626179b"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsFinanceIndicatorServiceImpl.java": {
+      "source_sha256": "c8ca56c836dcf4b235dd43b9073423a8d7e11f654fa79b48140e6bedbaef29b5",
+      "target_sha256": "c8ca56c836dcf4b235dd43b9073423a8d7e11f654fa79b48140e6bedbaef29b5"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsFinanceParameterService.java": {
+      "source_sha256": "245e5792938b9522f969134201590436b344c796c06f478a661d85219c06104f",
+      "target_sha256": "245e5792938b9522f969134201590436b344c796c06f478a661d85219c06104f"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsFinanceParameterServiceImpl.java": {
+      "source_sha256": "edd4fd5fe821bab2b1f182cdcef56f504f86b0cdd9c03500579b6cb9f0e1db68",
+      "target_sha256": "edd4fd5fe821bab2b1f182cdcef56f504f86b0cdd9c03500579b6cb9f0e1db68"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsInitialBalanceService.java": {
+      "source_sha256": "0a9c0dcd09d664f0f0c2fe9126c9995afab8d713bc17e203e2c0102ea0c38f54",
+      "target_sha256": "0a9c0dcd09d664f0f0c2fe9126c9995afab8d713bc17e203e2c0102ea0c38f54"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsInitialBalanceServiceImpl.java": {
+      "source_sha256": "1eaa87095d4af0d739e67c6b2ab42c85e45d3adf2d80b0d92b6d644a5661c4fd",
+      "target_sha256": "1eaa87095d4af0d739e67c6b2ab42c85e45d3adf2d80b0d92b6d644a5661c4fd"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsSubjectService.java": {
+      "source_sha256": "4e27e730bc6bb293513e3065993bd7e7fd2c1aa65508f5a098b30aca5286bc1c",
+      "target_sha256": "4e27e730bc6bb293513e3065993bd7e7fd2c1aa65508f5a098b30aca5286bc1c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsSubjectServiceImpl.java": {
+      "source_sha256": "6c05e13482f6496d0ef6e510b8c5d64f0d7b56978f8bb14b569761af128f846f",
+      "target_sha256": "6c05e13482f6496d0ef6e510b8c5d64f0d7b56978f8bb14b569761af128f846f"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsVoucherTemplateService.java": {
+      "source_sha256": "4aac9d4ca18056d8313e2ad910d6b7a1bdaa5beb00be44adbeb03a6663debe22",
+      "target_sha256": "4aac9d4ca18056d8313e2ad910d6b7a1bdaa5beb00be44adbeb03a6663debe22"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsVoucherTemplateServiceImpl.java": {
+      "source_sha256": "9ef275eef67ccfa5a748221565da2a77ac2adf5455bfb682a245b1cf0039219a",
+      "target_sha256": "9ef275eef67ccfa5a748221565da2a77ac2adf5455bfb682a245b1cf0039219a"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsVoucherWordService.java": {
+      "source_sha256": "6ea3434992073b91beb922913a1582e67e7fdb3314fcf15e9759816fb1a0a790",
+      "target_sha256": "6ea3434992073b91beb922913a1582e67e7fdb3314fcf15e9759816fb1a0a790"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/config/FmsVoucherWordServiceImpl.java": {
+      "source_sha256": "15d8a06f37c0306f46005772e9affbf4bf1a9159a07481661e2e0fc19068d44e",
+      "target_sha256": "15d8a06f37c0306f46005772e9affbf4bf1a9159a07481661e2e0fc19068d44e"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/home/FmsHomeService.java": {
+      "source_sha256": "0bcf2e3e1cec4e6fa567f783825d8bc12f6e40d44e9d9e1d60f14865377b73b2",
+      "target_sha256": "0bcf2e3e1cec4e6fa567f783825d8bc12f6e40d44e9d9e1d60f14865377b73b2"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/home/FmsHomeServiceImpl.java": {
+      "source_sha256": "7a3b425942855f5ce1aaf3d3267ada8c32e31caf4fce9b7a75c86fd73eab3ffb",
+      "target_sha256": "7a3b425942855f5ce1aaf3d3267ada8c32e31caf4fce9b7a75c86fd73eab3ffb"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/ledger/FmsLedgerService.java": {
+      "source_sha256": "d69b91ad80556ecdbf525e7de8a0bee150c8344bca6fd5458a39d90f2f8b09e1",
+      "target_sha256": "d69b91ad80556ecdbf525e7de8a0bee150c8344bca6fd5458a39d90f2f8b09e1"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/ledger/FmsLedgerServiceImpl.java": {
+      "source_sha256": "bae1fefa7eef157eeef4b812097c8a03043f89f8c795e45890e2128c7e2e48d9",
+      "target_sha256": "bae1fefa7eef157eeef4b812097c8a03043f89f8c795e45890e2128c7e2e48d9"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/report/FmsBalanceSheetService.java": {
+      "source_sha256": "57bfa84214f870c7ed837298d8589896a3185841dbdca87f8f1a62bef031dafc",
+      "target_sha256": "57bfa84214f870c7ed837298d8589896a3185841dbdca87f8f1a62bef031dafc"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/report/FmsBalanceSheetServiceImpl.java": {
+      "source_sha256": "553c6046cd8723b128044ee9cd8f95342c3a7ae9cd9351ad24118d59cbbfc223",
+      "target_sha256": "553c6046cd8723b128044ee9cd8f95342c3a7ae9cd9351ad24118d59cbbfc223"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/report/FmsCashFlowStatementService.java": {
+      "source_sha256": "7bea702a99fe21030976da392af664c5e405c8b49528e6cc186f5abb2aae5d2f",
+      "target_sha256": "7bea702a99fe21030976da392af664c5e405c8b49528e6cc186f5abb2aae5d2f"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/report/FmsCashFlowStatementServiceImpl.java": {
+      "source_sha256": "6ce0e80a6e8d70f9d4461400cb8d4a19c6acb5f167b8d36b6cdecb90ce045c70",
+      "target_sha256": "6ce0e80a6e8d70f9d4461400cb8d4a19c6acb5f167b8d36b6cdecb90ce045c70"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/report/FmsIncomeStatementService.java": {
+      "source_sha256": "b839dbe064f932e8593d7e3b1e445ca91a419037adc59ab23d1918f2a6ccb7b2",
+      "target_sha256": "b839dbe064f932e8593d7e3b1e445ca91a419037adc59ab23d1918f2a6ccb7b2"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/report/FmsIncomeStatementServiceImpl.java": {
+      "source_sha256": "f5e4b4495e89f79273a4edd9c0a004c4dc09bdba72eadb5ff4eea4fe6b1af484",
+      "target_sha256": "f5e4b4495e89f79273a4edd9c0a004c4dc09bdba72eadb5ff4eea4fe6b1af484"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/report/FmsReportCommonService.java": {
+      "source_sha256": "5a723e2f71954bad1d2728185c9f63175537d51d8fdaeb855a9b3e90786ba94d",
+      "target_sha256": "5a723e2f71954bad1d2728185c9f63175537d51d8fdaeb855a9b3e90786ba94d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/report/FmsReportCommonServiceImpl.java": {
+      "source_sha256": "b42366423e1cea42fdccd077351561766d857bf2fb7533bef3a1ce8f91e5cd8c",
+      "target_sha256": "b42366423e1cea42fdccd077351561766d857bf2fb7533bef3a1ce8f91e5cd8c"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/voucher/FmsVoucherService.java": {
+      "source_sha256": "052e85b655def26d95b55740cc8e4d56efc85ecf6c12ea7ba3de4853c6c78a7a",
+      "target_sha256": "052e85b655def26d95b55740cc8e4d56efc85ecf6c12ea7ba3de4853c6c78a7a"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/service/voucher/FmsVoucherServiceImpl.java": {
+      "source_sha256": "0c9f4fadf591f702f230e644dbc34ab804ccd3e5fa440c2d972f8d7350b0b7fc",
+      "target_sha256": "0c9f4fadf591f702f230e644dbc34ab804ccd3e5fa440c2d972f8d7350b0b7fc"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/java/com/yuheng/demo/module/fms/util/FmsPeriodUtils.java": {
+      "source_sha256": "325abbda269b86de4c44b052051fc5a5bf95bb2dd11196d4e8220e5372739544",
+      "target_sha256": "325abbda269b86de4c44b052051fc5a5bf95bb2dd11196d4e8220e5372739544"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/resources/fms/closing/closing-scheme-presets.json": {
+      "source_sha256": "235d526b49fb331a6009e550fa9f9eec052d07962c86638bcf3e30527455c59d",
+      "target_sha256": "235d526b49fb331a6009e550fa9f9eec052d07962c86638bcf3e30527455c59d"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/resources/fms/closing/closing-template-presets.json": {
+      "source_sha256": "7c01e1e17d27358ab609cea10bd8a4fded9aab0d40b368cfc77cb62c4c3533d4",
+      "target_sha256": "7c01e1e17d27358ab609cea10bd8a4fded9aab0d40b368cfc77cb62c4c3533d4"
+    },
+    "yuheng-demo-server/yuheng-demo-business/src/main/resources/fms/config/finance-indicator-presets.json": {
+      "source_sha256": "a012de0da57323dc4566ab69c4708e3a369f61a4e937268b396edef40bc18ddb",
+      "target_sha256": "a012de0da57323dc4566ab69c4708e3a369f61a4e937268b396edef40bc18ddb"
+    },
+    "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/fms/001-fms-schema.sql": {
+      "source_sha256": "7357fe6ddcf5d435e8cbd24ee51c68ddbdffcecbf975d17b18a0ba3b23d2ac3a",
+      "target_sha256": "7357fe6ddcf5d435e8cbd24ee51c68ddbdffcecbf975d17b18a0ba3b23d2ac3a"
+    },
+    "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/fms/002-fms-active-unique-keys.sql": {
+      "source_sha256": "07d01a5d9f1fcf1deb8e680580d0dc36ac099bfe9cca9d18cac76f479076eab8",
+      "target_sha256": "07d01a5d9f1fcf1deb8e680580d0dc36ac099bfe9cca9d18cac76f479076eab8"
+    },
+    "yuheng-demo-server/yuheng-demo-server-bootstrap/src/main/resources/db/changelog/business/fms/changelog.yaml": {
+      "source_sha256": "2082e65a0db2aed330dc0d0c88fe94ce6d7666bfcdf3d1f69153b1d8bb6057b1",
+      "target_sha256": "2082e65a0db2aed330dc0d0c88fe94ce6d7666bfcdf3d1f69153b1d8bb6057b1"
+    },
+    "yuheng-demo-ui/src/api/fms/closing/period/index.ts": {
+      "source_sha256": "57e486739b74f985957419ac5f03120eac3f431c7ae7f352e2a27da4b93e32b8",
+      "target_sha256": "57e486739b74f985957419ac5f03120eac3f431c7ae7f352e2a27da4b93e32b8"
+    },
+    "yuheng-demo-ui/src/api/fms/closing/scheme/index.ts": {
+      "source_sha256": "8d6c82a389d65dad44f95c5f3dee8420ed33d3b7f68c9613d5aae8a18d937371",
+      "target_sha256": "8d6c82a389d65dad44f95c5f3dee8420ed33d3b7f68c9613d5aae8a18d937371"
+    },
+    "yuheng-demo-ui/src/api/fms/closing/template/index.ts": {
+      "source_sha256": "b38989fc231136de3e79a20d47cc4479d6dd642bb1d4fc9c635b3df54fc7642e",
+      "target_sha256": "b38989fc231136de3e79a20d47cc4479d6dd642bb1d4fc9c635b3df54fc7642e"
+    },
+    "yuheng-demo-ui/src/api/fms/closing/voucher/index.ts": {
+      "source_sha256": "e5b55966334e35c720e0d2227cba5851caad1375a6dc7aad497623aca815f5ce",
+      "target_sha256": "e5b55966334e35c720e0d2227cba5851caad1375a6dc7aad497623aca815f5ce"
+    },
+    "yuheng-demo-ui/src/api/fms/config/account-set/index.ts": {
+      "source_sha256": "791ed713c58c53c17a84f39deebf66428942f47564854781c834c9c1cac463e3",
+      "target_sha256": "791ed713c58c53c17a84f39deebf66428942f47564854781c834c9c1cac463e3"
+    },
+    "yuheng-demo-ui/src/api/fms/config/account-user/index.ts": {
+      "source_sha256": "38918799eb8a86cd8183c2786f1fb5187e40d5cb598e1cb119776a5da1beb91c",
+      "target_sha256": "38918799eb8a86cd8183c2786f1fb5187e40d5cb598e1cb119776a5da1beb91c"
+    },
+    "yuheng-demo-ui/src/api/fms/config/auxiliary/item/index.ts": {
+      "source_sha256": "0e9e1b30357fae9a450bb12d87feef44b9f2c427163ddadd927bd0c40d774230",
+      "target_sha256": "0e9e1b30357fae9a450bb12d87feef44b9f2c427163ddadd927bd0c40d774230"
+    },
+    "yuheng-demo-ui/src/api/fms/config/auxiliary/type/index.ts": {
+      "source_sha256": "3f2c2f5b1a91fa37b9b3ace564471636b1b178bff5d3d984dc7d6ec519d5f57e",
+      "target_sha256": "3f2c2f5b1a91fa37b9b3ace564471636b1b178bff5d3d984dc7d6ec519d5f57e"
+    },
+    "yuheng-demo-ui/src/api/fms/config/currency/index.ts": {
+      "source_sha256": "c77bc54e903e600f626c5c9b2c5d903494efb459f24bc5e5337fe0623a61030e",
+      "target_sha256": "c77bc54e903e600f626c5c9b2c5d903494efb459f24bc5e5337fe0623a61030e"
+    },
+    "yuheng-demo-ui/src/api/fms/config/digest/index.ts": {
+      "source_sha256": "946343cbcdbbf45f34ca36bae2a8347e1a0e2d349eb511174f9cb0b2d79ac1dd",
+      "target_sha256": "946343cbcdbbf45f34ca36bae2a8347e1a0e2d349eb511174f9cb0b2d79ac1dd"
+    },
+    "yuheng-demo-ui/src/api/fms/config/finance-indicator/index.ts": {
+      "source_sha256": "4b1358577eb069d1c3de03a26913781a3f57c7e8a8731b18290003ca4f89c511",
+      "target_sha256": "4b1358577eb069d1c3de03a26913781a3f57c7e8a8731b18290003ca4f89c511"
+    },
+    "yuheng-demo-ui/src/api/fms/config/finance-parameter/index.ts": {
+      "source_sha256": "f62c88c2bd2707ee9936be98e4104f8a8c812462079a1fb95a79f88218a24b59",
+      "target_sha256": "f62c88c2bd2707ee9936be98e4104f8a8c812462079a1fb95a79f88218a24b59"
+    },
+    "yuheng-demo-ui/src/api/fms/config/initial-balance/index.ts": {
+      "source_sha256": "b2ee8c2d1232689a02732d8f04866e5c9bc3ff1180da243dbfeb3baf0ee99983",
+      "target_sha256": "b2ee8c2d1232689a02732d8f04866e5c9bc3ff1180da243dbfeb3baf0ee99983"
+    },
+    "yuheng-demo-ui/src/api/fms/config/subject/index.ts": {
+      "source_sha256": "f3ec87eb67a0e39cfb4fa4d7311aaa9a69cfe3c9bc91ffe27d8db69771b42b19",
+      "target_sha256": "f3ec87eb67a0e39cfb4fa4d7311aaa9a69cfe3c9bc91ffe27d8db69771b42b19"
+    },
+    "yuheng-demo-ui/src/api/fms/config/voucher-template-category/index.ts": {
+      "source_sha256": "148baf91af56393fbc516e29810bb6de6172d0a71167b5762c160cf007027154",
+      "target_sha256": "148baf91af56393fbc516e29810bb6de6172d0a71167b5762c160cf007027154"
+    },
+    "yuheng-demo-ui/src/api/fms/config/voucher-template/index.ts": {
+      "source_sha256": "a678adfb41671ad8dbeb613265b2da390fe0d62ed9eb29b51fefbc0668572602",
+      "target_sha256": "a678adfb41671ad8dbeb613265b2da390fe0d62ed9eb29b51fefbc0668572602"
+    },
+    "yuheng-demo-ui/src/api/fms/config/voucher-word/index.ts": {
+      "source_sha256": "06c6f983ffc4e26fc0cb2f4d7448860e9d6e9cc0680fd2ed92d4778e860568b8",
+      "target_sha256": "06c6f983ffc4e26fc0cb2f4d7448860e9d6e9cc0680fd2ed92d4778e860568b8"
+    },
+    "yuheng-demo-ui/src/api/fms/home/index.ts": {
+      "source_sha256": "feac03f37866563f32d46c92872aa864cfe3735062e799ef82e823d0b1598088",
+      "target_sha256": "feac03f37866563f32d46c92872aa864cfe3735062e799ef82e823d0b1598088"
+    },
+    "yuheng-demo-ui/src/api/fms/ledger/index.ts": {
+      "source_sha256": "9fa401ed0fc952fed5f99d6b11cdca006989e76a1ba8edc24d51bb8553f470b1",
+      "target_sha256": "9fa401ed0fc952fed5f99d6b11cdca006989e76a1ba8edc24d51bb8553f470b1"
+    },
+    "yuheng-demo-ui/src/api/fms/ledger/types.ts": {
+      "source_sha256": "7f40955667654d842d21b0be3da03b7653af4312a22f2dc1d06ddbb512f8e319",
+      "target_sha256": "7f40955667654d842d21b0be3da03b7653af4312a22f2dc1d06ddbb512f8e319"
+    },
+    "yuheng-demo-ui/src/api/fms/report/balanceSheet/index.ts": {
+      "source_sha256": "c07f2a37242af5dd99bceac1628da0952dbe8c691c9199c96aec2e32829168e9",
+      "target_sha256": "c07f2a37242af5dd99bceac1628da0952dbe8c691c9199c96aec2e32829168e9"
+    },
+    "yuheng-demo-ui/src/api/fms/report/cashFlowStatement/index.ts": {
+      "source_sha256": "0e404ef366f2a121c2f3c9bcb99c7ae478a64dcce641a3914d6140ff2b534ae8",
+      "target_sha256": "0e404ef366f2a121c2f3c9bcb99c7ae478a64dcce641a3914d6140ff2b534ae8"
+    },
+    "yuheng-demo-ui/src/api/fms/report/incomeStatement/index.ts": {
+      "source_sha256": "97a7a20bb23d892af43d60850593f14ceb132ae267fcf03fc93fe9c7a220666e",
+      "target_sha256": "97a7a20bb23d892af43d60850593f14ceb132ae267fcf03fc93fe9c7a220666e"
+    },
+    "yuheng-demo-ui/src/api/fms/report/index.ts": {
+      "source_sha256": "202365a11b96e66372b8d437e50b1009648982c97544252c7980f718a3dbfdba",
+      "target_sha256": "202365a11b96e66372b8d437e50b1009648982c97544252c7980f718a3dbfdba"
+    },
+    "yuheng-demo-ui/src/api/fms/voucher/index.ts": {
+      "source_sha256": "3b95f212d5b9ad777062f9fc4c6aa5aa6f976f17d415ec6a978a9d845c943b16",
+      "target_sha256": "3b95f212d5b9ad777062f9fc4c6aa5aa6f976f17d415ec6a978a9d845c943b16"
+    },
+    "yuheng-demo-ui/src/api/fms/voucher/statistics/index.ts": {
+      "source_sha256": "a4fa10c826068d22a299d23da108d8baf7c5cb8d4177484a8c4ca1d79eb36f12",
+      "target_sha256": "a4fa10c826068d22a299d23da108d8baf7c5cb8d4177484a8c4ca1d79eb36f12"
+    },
+    "yuheng-demo-ui/src/views/fms/closing/ClosingSchemeCard.vue": {
+      "source_sha256": "d24999cf2b92dfdc5bdb5feca0d097e098d6460f7af7d8bfa770fa450a4febab",
+      "target_sha256": "d24999cf2b92dfdc5bdb5feca0d097e098d6460f7af7d8bfa770fa450a4febab"
+    },
+    "yuheng-demo-ui/src/views/fms/closing/ClosingSchemeForm.vue": {
+      "source_sha256": "6fca824cfef1cc3c9cf093d8381b7f3c8bc95ee7b4f901022385c5ea8f14a528",
+      "target_sha256": "6fca824cfef1cc3c9cf093d8381b7f3c8bc95ee7b4f901022385c5ea8f14a528"
+    },
+    "yuheng-demo-ui/src/views/fms/closing/ClosingSchemeList.vue": {
+      "source_sha256": "7d51609a267289b4663914d74fcef544d49920e14612798d5180cc56f27036d0",
+      "target_sha256": "7d51609a267289b4663914d74fcef544d49920e14612798d5180cc56f27036d0"
+    },
+    "yuheng-demo-ui/src/views/fms/closing/ClosingStatusCard.vue": {
+      "source_sha256": "46f40cbfa5dfc2776410cd6311c94b9c339f6c943410df153d7c4ac6c9706e2a",
+      "target_sha256": "46f40cbfa5dfc2776410cd6311c94b9c339f6c943410df153d7c4ac6c9706e2a"
+    },
+    "yuheng-demo-ui/src/views/fms/closing/ClosingTemplateForm.vue": {
+      "source_sha256": "87b2c3c690f446278e5464ae1634d8146fd54ab0723637c6f9a21f088f677859",
+      "target_sha256": "87b2c3c690f446278e5464ae1634d8146fd54ab0723637c6f9a21f088f677859"
+    },
+    "yuheng-demo-ui/src/views/fms/closing/ClosingTemplateSelect.vue": {
+      "source_sha256": "b6e440d61894f1ee9481735c6c6ff1954be57dac34daf6107ed509a41cf6a5fc",
+      "target_sha256": "b6e440d61894f1ee9481735c6c6ff1954be57dac34daf6107ed509a41cf6a5fc"
+    },
+    "yuheng-demo-ui/src/views/fms/closing/ProfitLossSettingsForm.vue": {
+      "source_sha256": "356d739571810b35d517eb4740581afc48f9200cca77b1c85ef9f3afbb60613d",
+      "target_sha256": "356d739571810b35d517eb4740581afc48f9200cca77b1c85ef9f3afbb60613d"
+    },
+    "yuheng-demo-ui/src/views/fms/closing/SpecialClosingSettingsForm.vue": {
+      "source_sha256": "c782493b90d18bb20bd22c86a961e61ff7ffe88442cc1cf497e5b1a395960906",
+      "target_sha256": "c782493b90d18bb20bd22c86a961e61ff7ffe88442cc1cf497e5b1a395960906"
+    },
+    "yuheng-demo-ui/src/views/fms/closing/index.vue": {
+      "source_sha256": "6f4b0ca1c1d6b12b65d447ea80a18e94fa325f077da61311a8b994eabd7952ed",
+      "target_sha256": "6f4b0ca1c1d6b12b65d447ea80a18e94fa325f077da61311a8b994eabd7952ed"
+    },
+    "yuheng-demo-ui/src/views/fms/components/account-set/FmsAccountSetGuide.vue": {
+      "source_sha256": "fca4909c2deaf42eeaffbefef65c628b2584f1a64c49d4e80f1943aadbf469da",
+      "target_sha256": "fca4909c2deaf42eeaffbefef65c628b2584f1a64c49d4e80f1943aadbf469da"
+    },
+    "yuheng-demo-ui/src/views/fms/components/account-set/FmsAccountSetSwitch.vue": {
+      "source_sha256": "db2d1e6de01657ed73da1581e000180f63cf232b87150ca8598ceaa00110a623",
+      "target_sha256": "db2d1e6de01657ed73da1581e000180f63cf232b87150ca8598ceaa00110a623"
+    },
+    "yuheng-demo-ui/src/views/fms/components/print/FmsPrintPreview.vue": {
+      "source_sha256": "fa8dcb2b0fc538e1fabad04858cc3c97d63983fbb2e7c4040a7c007230a26a9f",
+      "target_sha256": "fa8dcb2b0fc538e1fabad04858cc3c97d63983fbb2e7c4040a7c007230a26a9f"
+    },
+    "yuheng-demo-ui/src/views/fms/config/account-set/FmsAccountSetForm.vue": {
+      "source_sha256": "246f32c2e315b5e43d814c994dcd98f030bcccd88ccdc1e6d914bf3b68619cf2",
+      "target_sha256": "246f32c2e315b5e43d814c994dcd98f030bcccd88ccdc1e6d914bf3b68619cf2"
+    },
+    "yuheng-demo-ui/src/views/fms/config/account-set/FmsAccountSetInitializeForm.vue": {
+      "source_sha256": "9e1f9fac2622ba95911259e23decaa199a4c4f6b4779edea24bbb21ffcfffed6",
+      "target_sha256": "9e1f9fac2622ba95911259e23decaa199a4c4f6b4779edea24bbb21ffcfffed6"
+    },
+    "yuheng-demo-ui/src/views/fms/config/account-set/FmsAccountSetMemberForm.vue": {
+      "source_sha256": "342a48d940fe65bd35a6b287ac63a9992adf68dcc4ba3c3cfa5a18c295d9cbdf",
+      "target_sha256": "342a48d940fe65bd35a6b287ac63a9992adf68dcc4ba3c3cfa5a18c295d9cbdf"
+    },
+    "yuheng-demo-ui/src/views/fms/config/account-set/index.vue": {
+      "source_sha256": "b3fd1a85156c7c148d722c804298761ab1ff709ef90561218e83e5d036c79176",
+      "target_sha256": "b3fd1a85156c7c148d722c804298761ab1ff709ef90561218e83e5d036c79176"
+    },
+    "yuheng-demo-ui/src/views/fms/config/auxiliary/FmsAuxiliaryItemPanel.vue": {
+      "source_sha256": "63eac3cf584336a7f0017308085ccf749c08aaddc23f9d676ecedb2ca1b3a086",
+      "target_sha256": "63eac3cf584336a7f0017308085ccf749c08aaddc23f9d676ecedb2ca1b3a086"
+    },
+    "yuheng-demo-ui/src/views/fms/config/auxiliary/FmsAuxiliaryTypeForm.vue": {
+      "source_sha256": "ced489cbcea6042f5713ee1f10f303af184728da7c5a292f0d1a93993cf306dd",
+      "target_sha256": "ced489cbcea6042f5713ee1f10f303af184728da7c5a292f0d1a93993cf306dd"
+    },
+    "yuheng-demo-ui/src/views/fms/config/auxiliary/components/FmsAuxiliaryItemSelect.vue": {
+      "source_sha256": "f9a721cc843dcf36e1f853b987054a9ed1115aa5f3e7336d6f01c006b6c4cd1b",
+      "target_sha256": "f9a721cc843dcf36e1f853b987054a9ed1115aa5f3e7336d6f01c006b6c4cd1b"
+    },
+    "yuheng-demo-ui/src/views/fms/config/auxiliary/components/FmsAuxiliaryTypeSelect.vue": {
+      "source_sha256": "2ecfeb36cb94c9addd8ce2221928dd1b463de29474f5891e11030706e94ebd03",
+      "target_sha256": "2ecfeb36cb94c9addd8ce2221928dd1b463de29474f5891e11030706e94ebd03"
+    },
+    "yuheng-demo-ui/src/views/fms/config/auxiliary/index.vue": {
+      "source_sha256": "c76f17e088fca937ca0e2baf26ed272e569b31750a7175a1ac42349497c545de",
+      "target_sha256": "c76f17e088fca937ca0e2baf26ed272e569b31750a7175a1ac42349497c545de"
+    },
+    "yuheng-demo-ui/src/views/fms/config/auxiliary/item/FmsAuxiliaryItemForm.vue": {
+      "source_sha256": "8b187628f70c2685c60324f4c128353f827c0f79e132ed953b5c2ab53bb63a78",
+      "target_sha256": "8b187628f70c2685c60324f4c128353f827c0f79e132ed953b5c2ab53bb63a78"
+    },
+    "yuheng-demo-ui/src/views/fms/config/auxiliary/item/FmsAuxiliaryItemImportForm.vue": {
+      "source_sha256": "8ceed01df072502fffdf45de12af9d84c41c595f60ac63461e0cafeade202db0",
+      "target_sha256": "8ceed01df072502fffdf45de12af9d84c41c595f60ac63461e0cafeade202db0"
+    },
+    "yuheng-demo-ui/src/views/fms/config/currency/FmsCurrencyForm.vue": {
+      "source_sha256": "4dcc096683946ed8697acf4fd9939e6f6b88f8466c2bf45ed6feca082001d988",
+      "target_sha256": "4dcc096683946ed8697acf4fd9939e6f6b88f8466c2bf45ed6feca082001d988"
+    },
+    "yuheng-demo-ui/src/views/fms/config/currency/components/FmsCurrencySelect.vue": {
+      "source_sha256": "f85337391470fe90340161c4f5b533f9d61759164966534ab3f513894ebf91bc",
+      "target_sha256": "f85337391470fe90340161c4f5b533f9d61759164966534ab3f513894ebf91bc"
+    },
+    "yuheng-demo-ui/src/views/fms/config/currency/index.vue": {
+      "source_sha256": "34dd62a6bb680ef6de49c9c67bc19160c29e035fdc60eeccba3fb456c29246b7",
+      "target_sha256": "34dd62a6bb680ef6de49c9c67bc19160c29e035fdc60eeccba3fb456c29246b7"
+    },
+    "yuheng-demo-ui/src/views/fms/config/digest/FmsDigestForm.vue": {
+      "source_sha256": "2d19e3b775cd697adeb1595f79b4fce4b26a2e6ce2cb8560f28195830dcc5084",
+      "target_sha256": "2d19e3b775cd697adeb1595f79b4fce4b26a2e6ce2cb8560f28195830dcc5084"
+    },
+    "yuheng-demo-ui/src/views/fms/config/digest/components/FmsDigestLibrary.vue": {
+      "source_sha256": "3d8049a948545cc6818e9851e540ecac4c9f78d25d0ab2395deeef62eaab4552",
+      "target_sha256": "3d8049a948545cc6818e9851e540ecac4c9f78d25d0ab2395deeef62eaab4552"
+    },
+    "yuheng-demo-ui/src/views/fms/config/digest/index.vue": {
+      "source_sha256": "a3e6bc90267cdf1f35fa1aa6494cf38c5cea86c89475476b4865438139caa7a2",
+      "target_sha256": "a3e6bc90267cdf1f35fa1aa6494cf38c5cea86c89475476b4865438139caa7a2"
+    },
+    "yuheng-demo-ui/src/views/fms/config/finance-indicator/FmsFinanceIndicatorForm.vue": {
+      "source_sha256": "0fd1f767bde778a6257842348c35d91c04f12770f05985178dd174fe8632da5d",
+      "target_sha256": "0fd1f767bde778a6257842348c35d91c04f12770f05985178dd174fe8632da5d"
+    },
+    "yuheng-demo-ui/src/views/fms/config/finance-indicator/index.vue": {
+      "source_sha256": "b5a6ae6574aee909f1c10c3d2e2b0157046614206baac3ae9883f33180593ee9",
+      "target_sha256": "b5a6ae6574aee909f1c10c3d2e2b0157046614206baac3ae9883f33180593ee9"
+    },
+    "yuheng-demo-ui/src/views/fms/config/finance-parameter/index.vue": {
+      "source_sha256": "aea953cc1e5d485ff0a430a9109ae2709b15d0170b8d66c517f0040d849229a4",
+      "target_sha256": "aea953cc1e5d485ff0a430a9109ae2709b15d0170b8d66c517f0040d849229a4"
+    },
+    "yuheng-demo-ui/src/views/fms/config/initial-balance/FmsInitialAssistForm.vue": {
+      "source_sha256": "f8fc127175ee90466bd89d15c7173d490b402cce47c63c80b33f08ce42a0defa",
+      "target_sha256": "f8fc127175ee90466bd89d15c7173d490b402cce47c63c80b33f08ce42a0defa"
+    },
+    "yuheng-demo-ui/src/views/fms/config/initial-balance/FmsInitialBalanceImportForm.vue": {
+      "source_sha256": "f116b3d4e50232878a0d194505d6f1cc8734fb96eb7924413cf40513806d9752",
+      "target_sha256": "f116b3d4e50232878a0d194505d6f1cc8734fb96eb7924413cf40513806d9752"
+    },
+    "yuheng-demo-ui/src/views/fms/config/initial-balance/FmsTrialBalanceDialog.vue": {
+      "source_sha256": "c7e6bd4ea39dde9b4c5095f4ae621eff975f1cbf502ae4cf7c2c1d8c2c22b889",
+      "target_sha256": "c7e6bd4ea39dde9b4c5095f4ae621eff975f1cbf502ae4cf7c2c1d8c2c22b889"
+    },
+    "yuheng-demo-ui/src/views/fms/config/initial-balance/index.vue": {
+      "source_sha256": "5bbf5ad896118df4696c6f6f46b0207ab0e644b4cd554287b0b79985fc52e1d3",
+      "target_sha256": "5bbf5ad896118df4696c6f6f46b0207ab0e644b4cd554287b0b79985fc52e1d3"
+    },
+    "yuheng-demo-ui/src/views/fms/config/subject/FmsSubjectForm.vue": {
+      "source_sha256": "8adede553b2c55f5a1d42bb468eb548ce884e643230f4fcd0ed0057017bc7f84",
+      "target_sha256": "8adede553b2c55f5a1d42bb468eb548ce884e643230f4fcd0ed0057017bc7f84"
+    },
+    "yuheng-demo-ui/src/views/fms/config/subject/FmsSubjectImportForm.vue": {
+      "source_sha256": "022d4723798105ea93c5a64df26cfabb665bf06bb9612f813024daa322cca49f",
+      "target_sha256": "022d4723798105ea93c5a64df26cfabb665bf06bb9612f813024daa322cca49f"
+    },
+    "yuheng-demo-ui/src/views/fms/config/subject/components/FmsSubjectSelect.vue": {
+      "source_sha256": "d1c0fe0e57a36342dee53ca2437c0aa234308bcc11746f53f032c16a2067b414",
+      "target_sha256": "d1c0fe0e57a36342dee53ca2437c0aa234308bcc11746f53f032c16a2067b414"
+    },
+    "yuheng-demo-ui/src/views/fms/config/subject/index.vue": {
+      "source_sha256": "8015948b844ceaaab81e16abc2de1c8605a8615ff9609ccbf534614424c1afe9",
+      "target_sha256": "8015948b844ceaaab81e16abc2de1c8605a8615ff9609ccbf534614424c1afe9"
+    },
+    "yuheng-demo-ui/src/views/fms/config/voucher-template/FmsVoucherTemplateCategoryForm.vue": {
+      "source_sha256": "7bead3b33f1a0f972191ba62f2fcd1e696f26530bca13f59759f0f4c607f1a79",
+      "target_sha256": "7bead3b33f1a0f972191ba62f2fcd1e696f26530bca13f59759f0f4c607f1a79"
+    },
+    "yuheng-demo-ui/src/views/fms/config/voucher-template/components/FmsVoucherTemplateCategoryManage.vue": {
+      "source_sha256": "fab6e693a6113f8871ceb6d81d920cd4106195bab5d96eaa4125a60afa082bf4",
+      "target_sha256": "fab6e693a6113f8871ceb6d81d920cd4106195bab5d96eaa4125a60afa082bf4"
+    },
+    "yuheng-demo-ui/src/views/fms/config/voucher-template/components/FmsVoucherTemplateCategorySelect.vue": {
+      "source_sha256": "b14cd4db1a666fb12fa741f2d0e13bfc626dda5da51e1626803dd78a7c27fe0c",
+      "target_sha256": "b14cd4db1a666fb12fa741f2d0e13bfc626dda5da51e1626803dd78a7c27fe0c"
+    },
+    "yuheng-demo-ui/src/views/fms/config/voucher-template/components/FmsVoucherTemplateSaveForm.vue": {
+      "source_sha256": "83cc3cbd6b80e9004a4d8a372fa8869b60e46f4eaa1bce718a5843d6b7454cdf",
+      "target_sha256": "83cc3cbd6b80e9004a4d8a372fa8869b60e46f4eaa1bce718a5843d6b7454cdf"
+    },
+    "yuheng-demo-ui/src/views/fms/config/voucher-template/components/FmsVoucherTemplateSelect.vue": {
+      "source_sha256": "e4c3be85c4f02457c674afb425fe4661bf6c3fd57680721f3219bb08c51d01ee",
+      "target_sha256": "e4c3be85c4f02457c674afb425fe4661bf6c3fd57680721f3219bb08c51d01ee"
+    },
+    "yuheng-demo-ui/src/views/fms/config/voucher-template/index.vue": {
+      "source_sha256": "7d018166bfa5b2cf311d091f5e63fe65d163f5ae4d339e777c841b4067ae5ac8",
+      "target_sha256": "7d018166bfa5b2cf311d091f5e63fe65d163f5ae4d339e777c841b4067ae5ac8"
+    },
+    "yuheng-demo-ui/src/views/fms/config/voucher-word/FmsVoucherWordForm.vue": {
+      "source_sha256": "a7518299488f8760cd8fc6836c049b5f0bf7ece87d372da49ba9418a2ba14547",
+      "target_sha256": "a7518299488f8760cd8fc6836c049b5f0bf7ece87d372da49ba9418a2ba14547"
+    },
+    "yuheng-demo-ui/src/views/fms/config/voucher-word/components/FmsVoucherWordSelect.vue": {
+      "source_sha256": "80835e146bcc9bf791098799bee7028407ddeefb30e25fa4435d42aa8f35d721",
+      "target_sha256": "80835e146bcc9bf791098799bee7028407ddeefb30e25fa4435d42aa8f35d721"
+    },
+    "yuheng-demo-ui/src/views/fms/config/voucher-word/index.vue": {
+      "source_sha256": "a96bd228defe9f366e3d33aaf53fd00d875839bdbec0d381777602a36835db0f",
+      "target_sha256": "a96bd228defe9f366e3d33aaf53fd00d875839bdbec0d381777602a36835db0f"
+    },
+    "yuheng-demo-ui/src/views/fms/home/components/FmsHomeMetricCards.vue": {
+      "source_sha256": "3b9ae58e9d7741db9b824761334c5e8fc1121f93129c7660a2156c8482779d25",
+      "target_sha256": "3b9ae58e9d7741db9b824761334c5e8fc1121f93129c7660a2156c8482779d25"
+    },
+    "yuheng-demo-ui/src/views/fms/home/components/FmsHomeMetricCharts.vue": {
+      "source_sha256": "86f786d42c8ef2618c1cb1b9d28a4fc951f8c68470df3f4ce8a0023915ae013a",
+      "target_sha256": "86f786d42c8ef2618c1cb1b9d28a4fc951f8c68470df3f4ce8a0023915ae013a"
+    },
+    "yuheng-demo-ui/src/views/fms/home/components/FmsHomeShortcuts.vue": {
+      "source_sha256": "373cfa6d5a9150ffc17282b3fb16c8dda120ccc1edef9626719a32c0c38c5a0a",
+      "target_sha256": "373cfa6d5a9150ffc17282b3fb16c8dda120ccc1edef9626719a32c0c38c5a0a"
+    },
+    "yuheng-demo-ui/src/views/fms/home/index.vue": {
+      "source_sha256": "81c20842e538481347192db759c391c06c22a1f5b0b27279e4cab383edcceb6a",
+      "target_sha256": "81c20842e538481347192db759c391c06c22a1f5b0b27279e4cab383edcceb6a"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/auxiliary-balance/index.vue": {
+      "source_sha256": "5a1f0f6832c4ab77e0cac8d32f897803871ac7a9f19172809bee5d99cf4fae68",
+      "target_sha256": "5a1f0f6832c4ab77e0cac8d32f897803871ac7a9f19172809bee5d99cf4fae68"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/auxiliary-detail/index.vue": {
+      "source_sha256": "e80fda5c09e0dccf6f4b97b78c703ab7f554c409dc1b444ee8b9f254602ffeac",
+      "target_sha256": "e80fda5c09e0dccf6f4b97b78c703ab7f554c409dc1b444ee8b9f254602ffeac"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/components/FmsLedgerMonthRangePicker.vue": {
+      "source_sha256": "db7ca53311780511a47250dcd0c6869a2d45a46383484f7f0e8dfa6f29262385",
+      "target_sha256": "db7ca53311780511a47250dcd0c6869a2d45a46383484f7f0e8dfa6f29262385"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/components/FmsLedgerPrintButton.vue": {
+      "source_sha256": "467046e227cc90b6329e88b983cd84b2916d0166f465e163eee7da7b5b7a9044",
+      "target_sha256": "467046e227cc90b6329e88b983cd84b2916d0166f465e163eee7da7b5b7a9044"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/components/FmsLedgerSearchBar.vue": {
+      "source_sha256": "921ab951c6ee8eafc8784f4ff4b3f36b5f0b9e93ec505e3a0d4ec05e19f62ddb",
+      "target_sha256": "921ab951c6ee8eafc8784f4ff4b3f36b5f0b9e93ec505e3a0d4ec05e19f62ddb"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/detail/index.vue": {
+      "source_sha256": "4c76f5b698f641462f7d66356171bbccd8de22c030bd95bf419c25613f0e19c2",
+      "target_sha256": "4c76f5b698f641462f7d66356171bbccd8de22c030bd95bf419c25613f0e19c2"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/general/index.vue": {
+      "source_sha256": "4bc49ba0f53beb9aa89256cfe3a7d721af59d938b3f2f923e19d174503d8143a",
+      "target_sha256": "4bc49ba0f53beb9aa89256cfe3a7d721af59d938b3f2f923e19d174503d8143a"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/multi-column/index.vue": {
+      "source_sha256": "04ef221338204501e43401447088d25876dee4837d92ca0d611a19ce132e6df1",
+      "target_sha256": "04ef221338204501e43401447088d25876dee4837d92ca0d611a19ce132e6df1"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/quantity-detail/index.vue": {
+      "source_sha256": "7320ba2371250be6e1f710c9d0393822073e510b533f6dc1e8a2294bd30215df",
+      "target_sha256": "7320ba2371250be6e1f710c9d0393822073e510b533f6dc1e8a2294bd30215df"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/quantity-general/index.vue": {
+      "source_sha256": "9124f50db52ca7d07d6e8195c3878eec886100e7576153079b89cc9705c0fdb8",
+      "target_sha256": "9124f50db52ca7d07d6e8195c3878eec886100e7576153079b89cc9705c0fdb8"
+    },
+    "yuheng-demo-ui/src/views/fms/ledger/subject-balance/index.vue": {
+      "source_sha256": "78111048c81b84d21aaca46bb3a7b7525d295adb889547a53b0b2b9d0b00327b",
+      "target_sha256": "78111048c81b84d21aaca46bb3a7b7525d295adb889547a53b0b2b9d0b00327b"
+    },
+    "yuheng-demo-ui/src/views/fms/report/balance-sheet/index.vue": {
+      "source_sha256": "177b08bf7966c167c7f4e7461a08d41ae7b1f0b13c58e753e1405e0a4e109156",
+      "target_sha256": "177b08bf7966c167c7f4e7461a08d41ae7b1f0b13c58e753e1405e0a4e109156"
+    },
+    "yuheng-demo-ui/src/views/fms/report/cash-flow-statement/index.vue": {
+      "source_sha256": "39425d07fb07185d804e2d766cb41d02768bf082ad9b3aed0c617bc0a5c4644a",
+      "target_sha256": "39425d07fb07185d804e2d766cb41d02768bf082ad9b3aed0c617bc0a5c4644a"
+    },
+    "yuheng-demo-ui/src/views/fms/report/components/FmsReportCheckAlert.vue": {
+      "source_sha256": "b9669f56740bd109c911f4e39073c16361b1be18d58e54a1150640f9d00fd8c1",
+      "target_sha256": "b9669f56740bd109c911f4e39073c16361b1be18d58e54a1150640f9d00fd8c1"
+    },
+    "yuheng-demo-ui/src/views/fms/report/components/FmsReportFormulaForm.vue": {
+      "source_sha256": "d2615f2444e8f1011801bd2c53451a5258bda170fa9471bcd56640e4720907ec",
+      "target_sha256": "d2615f2444e8f1011801bd2c53451a5258bda170fa9471bcd56640e4720907ec"
+    },
+    "yuheng-demo-ui/src/views/fms/report/components/FmsReportPeriodBar.vue": {
+      "source_sha256": "3f399aa27eaf37ae90a5c0934ddce78fe1f7c0058325355ed1017ca5c5980e50",
+      "target_sha256": "3f399aa27eaf37ae90a5c0934ddce78fe1f7c0058325355ed1017ca5c5980e50"
+    },
+    "yuheng-demo-ui/src/views/fms/report/components/FmsReportPrintButton.vue": {
+      "source_sha256": "46eca563818e7b64edafa42f45338c2986be5987a278f080d36f4c601cc8805f",
+      "target_sha256": "46eca563818e7b64edafa42f45338c2986be5987a278f080d36f4c601cc8805f"
+    },
+    "yuheng-demo-ui/src/views/fms/report/income-statement/index.vue": {
+      "source_sha256": "7000651687a0810c3ead337608e94d5231c8ee9f63a691fbb80ab20475e315b2",
+      "target_sha256": "7000651687a0810c3ead337608e94d5231c8ee9f63a691fbb80ab20475e315b2"
+    },
+    "yuheng-demo-ui/src/views/fms/store/fms.ts": {
+      "source_sha256": "a5947c6ab802f829fcaa3defc589ac9c006976645d2cedfb5e877ca98c6e8703",
+      "target_sha256": "a5947c6ab802f829fcaa3defc589ac9c006976645d2cedfb5e877ca98c6e8703"
+    },
+    "yuheng-demo-ui/src/views/fms/utils/constants.ts": {
+      "source_sha256": "d41e4117a0e35508edc406ab5b663b8fc10da91e6022eeb1a92dbbdc1cbb2877",
+      "target_sha256": "d41e4117a0e35508edc406ab5b663b8fc10da91e6022eeb1a92dbbdc1cbb2877"
+    },
+    "yuheng-demo-ui/src/views/fms/utils/format.ts": {
+      "source_sha256": "427cf989b63b6db5f6375241b692c4e96c7b99a211c9bf05e0fa95016b182c2c",
+      "target_sha256": "427cf989b63b6db5f6375241b692c4e96c7b99a211c9bf05e0fa95016b182c2c"
+    },
+    "yuheng-demo-ui/src/views/fms/utils/print.ts": {
+      "source_sha256": "695803b75ee60aac22229d506e47e8ef5bb47f3446b59f1e08f7663255cb411d",
+      "target_sha256": "695803b75ee60aac22229d506e47e8ef5bb47f3446b59f1e08f7663255cb411d"
+    },
+    "yuheng-demo-ui/src/views/fms/voucher/components/FmsVoucherPrintForm.vue": {
+      "source_sha256": "bc4e03f870f20c221928a3c00ea5904c4eca1ca9c2eff587647e8e99b0a64e0b",
+      "target_sha256": "bc4e03f870f20c221928a3c00ea5904c4eca1ca9c2eff587647e8e99b0a64e0b"
+    },
+    "yuheng-demo-ui/src/views/fms/voucher/components/print.ts": {
+      "source_sha256": "6d94f488e83e283082af50b0190ac0ce7655220bfb705861db19087333950074",
+      "target_sha256": "6d94f488e83e283082af50b0190ac0ce7655220bfb705861db19087333950074"
+    },
+    "yuheng-demo-ui/src/views/fms/voucher/create/FmsVoucherShortcutHelp.vue": {
+      "source_sha256": "bdeaa5deba1f1823293302ea35e5d9afabff97c3e3ea0a83bfe760746549743d",
+      "target_sha256": "bdeaa5deba1f1823293302ea35e5d9afabff97c3e3ea0a83bfe760746549743d"
+    },
+    "yuheng-demo-ui/src/views/fms/voucher/create/index.vue": {
+      "source_sha256": "eff2b87ac5588163ea3c1e75441bc13e59831ade535e30c22134a280e34344ea",
+      "target_sha256": "eff2b87ac5588163ea3c1e75441bc13e59831ade535e30c22134a280e34344ea"
+    },
+    "yuheng-demo-ui/src/views/fms/voucher/list/FmsVoucherAttachmentForm.vue": {
+      "source_sha256": "5efe4aa7f6bc5f805a78bff353d925f72fa683b64eb75619e19cc440ab4ddd4d",
+      "target_sha256": "5efe4aa7f6bc5f805a78bff353d925f72fa683b64eb75619e19cc440ab4ddd4d"
+    },
+    "yuheng-demo-ui/src/views/fms/voucher/list/FmsVoucherImportForm.vue": {
+      "source_sha256": "97299cb0ff7ebcfe242e06b9e704ec50b66ed88b8fc4518da2318e39041efc72",
+      "target_sha256": "97299cb0ff7ebcfe242e06b9e704ec50b66ed88b8fc4518da2318e39041efc72"
+    },
+    "yuheng-demo-ui/src/views/fms/voucher/list/FmsVoucherMoveForm.vue": {
+      "source_sha256": "ef585972ff89444ff7e35fe43be493fd86b872586ca49f1924274ce5d209925e",
+      "target_sha256": "ef585972ff89444ff7e35fe43be493fd86b872586ca49f1924274ce5d209925e"
+    },
+    "yuheng-demo-ui/src/views/fms/voucher/list/FmsVoucherTidyForm.vue": {
+      "source_sha256": "1a67fad729c973c91420b4e5bb30f2d76eac7dddaf9132cbb41b633d9f21d4f2",
+      "target_sha256": "1a67fad729c973c91420b4e5bb30f2d76eac7dddaf9132cbb41b633d9f21d4f2"
+    },
+    "yuheng-demo-ui/src/views/fms/voucher/list/index.vue": {
+      "source_sha256": "b128fcd051250b03c18e5fa4dccfed6c229ac105d7c3b38ca4cdc243a17fe9a6",
+      "target_sha256": "b128fcd051250b03c18e5fa4dccfed6c229ac105d7c3b38ca4cdc243a17fe9a6"
+    },
+    "yuheng-demo-ui/src/views/fms/voucher/statistics/index.vue": {
+      "source_sha256": "4ab3a109eb33e610bef4d48762c13363c549044de8ba639d28eaf5fd34bb2dcc",
+      "target_sha256": "4ab3a109eb33e610bef4d48762c13363c549044de8ba639d28eaf5fd34bb2dcc"
+    }
+  }
+}

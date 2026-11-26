@@ -1,0 +1,26 @@
+[
+  {
+    "command": "pnpm exec vue-tsc --noEmit --pretty false",
+    "exit_code": 0,
+    "elapsed_seconds": 10.13,
+    "log": "typecheck-final.log"
+  },
+  {
+    "command": "pnpm test",
+    "exit_code": 0,
+    "elapsed_seconds": 4.22,
+    "log": "vitest-final.log"
+  },
+  {
+    "command": "pnpm build",
+    "exit_code": 0,
+    "elapsed_seconds": 7.21,
+    "log": "vite-build-final.log"
+  },
+  {
+    "command": "pnpm lint:platform-imports",
+    "exit_code": 0,
+    "elapsed_seconds": 0.36,
+    "log": "import-boundary.log"
+  }
+]

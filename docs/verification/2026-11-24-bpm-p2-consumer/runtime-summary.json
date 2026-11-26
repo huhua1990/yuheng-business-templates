@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-24",
+  "consumer": "clean isolated Yuheng consumer",
+  "schema": "yh_bpm_p2_20261124defghijkl",
+  "frontend_typecheck": "PASS",
+  "frontend_build": "PASS",
+  "backend_clean_test": "PASS",
+  "bootstrap_jar": "PASS",
+  "startup": "PASS",
+  "database_change_count_first_start": 67,
+  "bpm_changesets_first_start": [
+    "bpm-schema-001",
+    "bpm-schema-002",
+    "bpm-schema-003",
+    "bpm-schema-004",
+    "bpm-schema-005",
+    "bpm-schema-006",
+    "bpm-schema-007",
+    "bpm-schema-008"
+  ],
+  "restart": "PASS",
+  "database_change_count_restart": 67,
+  "precondition_halt": "PASS",
+  "api_sql": "PASS",
+  "browser": "PASS",
+  "cleanup": {
+    "containers_absent": true,
+    "ports_closed": true,
+    "passed": true
+  },
+  "migration_status": "generated-pending-verification",
+  "production_authorized": false
+}

@@ -1,0 +1,24 @@
+IoT desktop probe SQL summary
+Date: 2026-11-25 (Asia/Shanghai)
+Database: yuheng_demo_iot_p2 in codex-yuheng-iot-p2-20261125-mysql
+Server: MySQL 8.0.33
+
+Queries executed against the isolated schema:
+
+SELECT id,name,sort,CAST(deleted AS UNSIGNED)
+FROM iot_product_category
+WHERE name='IoT-P2-20261125-Desktop';
+
+SELECT COUNT(*) AS active_product_category_rows
+FROM iot_product_category
+WHERE deleted=0;
+
+Observed result:
+
+id  name                         sort  deleted
+1   IoT-P2-20261125-Desktop      914   1
+
+active_product_category_rows: 0
+
+The row was created and edited through the authenticated desktop UI, then deleted
+through its confirmation dialog. This artifact contains no credentials or tokens.

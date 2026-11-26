@@ -1,0 +1,17 @@
+[
+  {
+    "command": "pnpm exec vue-tsc --noEmit --pretty false",
+    "exit_code": 0,
+    "log": "strict-typecheck.log"
+  },
+  {
+    "command": "pnpm test",
+    "exit_code": 0,
+    "log": "strict-vitest.log"
+  },
+  {
+    "command": "pnpm build",
+    "exit_code": 0,
+    "log": "strict-vite-build.log"
+  }
+]

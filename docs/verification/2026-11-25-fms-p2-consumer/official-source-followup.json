@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-11-25T13:28:47.532266+08:00",
+  "sources": [
+    {
+      "url": "https://doc.iocoder.cn/fms/build/",
+      "http": 200,
+      "finalUrl": "https://doc.iocoder.cn/fms/build/",
+      "bytes": 98848,
+      "sha256": "00ac51c9e2c3f30bd36f05e9d23db53b0575d154012d680db6a461778b8298e1",
+      "title": "功能开启 | ruoyi-vue-pro 开发指南",
+      "officialAttachmentLinks": [
+        "https://t.zsxq.com/57irX"
+      ],
+      "mentionsSubjectTemplate": false,
+      "mentionsZip": true,
+      "containsSubjectInsert": false
+    },
+    {
+      "url": "https://doc.iocoder.cn/fms/config/accounting/",
+      "http": 200,
+      "finalUrl": "https://doc.iocoder.cn/fms/config/accounting/",
+      "bytes": 166219,
+      "sha256": "5ad11665937f19047ba22d60ee03f307cd3caa4f53b23a8fc9458815be2c2206",
+      "title": "【设置】币别、科目、辅助核算、初始余额 | ruoyi-vue-pro 开发指南",
+      "officialAttachmentLinks": [],
+      "mentionsSubjectTemplate": true,
+      "mentionsZip": false,
+      "containsSubjectInsert": false
+    },
+    {
+      "url": "https://t.zsxq.com/yhGS6",
+      "error": "HTTPError",
+      "detail": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://t.zsxq.com/57irX",
+      "http": 200,
+      "finalUrl": "https://wx.zsxq.com/mweb/views/topicdetail/topicdetail.html?topic_id=55522821552524824",
+      "bytes": 8148,
+      "sha256": "c2a0e388fb62c88f781159d4d5fba8bb600127d39e34187cf21723a3a8b077b8",
+      "title": "",
+      "contentType": "text/html",
+      "zipSignature": false,
+      "mentionsSubjectTemplate": false
+    }
+  ],
+  "noPrivateCredentialsUsed": true,
+  "seedFileDownloaded": false,
+  "templateUsePermissionVerified": false,
+  "finding": "Current directly fetched official vendor build documentation links fms.sql.zip to https://t.zsxq.com/57irX. The cached research response showed a different short link, retained as an unsuccessful historical probe. SQL use is restricted to the member audience. Attachment contents, product revision, complete subject tree and template-use permission remain unverified.",
+  "currentAttachmentAnchor": {
+    "href": "https://t.zsxq.com/57irX",
+    "text": "fms.sql.zip  (opens new window)"
+  },
+  "renderedBrowserAccess": {
+    "shortLink": "https://t.zsxq.com/57irX",
+    "observedUrl": "https://wx.zsxq.com/login",
+    "observedTitle": "登录知识星球",
+    "attachmentVisible": false,
+    "loginNotAttempted": true,
+    "membershipNotInferred": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "category": {
+    "create": "PASS",
+    "update": "PASS",
+    "page_total": 1
+  },
+  "user_group": {
+    "create": "PASS",
+    "page_total": 1
+  },
+  "process": {
+    "deploy": "PASS",
+    "start": "PASS",
+    "todo_page_total_before_approval": 1,
+    "task_manager_page_total": 1,
+    "approve": "PASS",
+    "done_page_total": 1
+  },
+  "sql": {
+    "category_row_persisted": true,
+    "user_group_row_persisted": true,
+    "process_definition_persisted": true,
+    "historic_process_instance_completed": true,
+    "historic_task_completed": true,
+    "runtime_execution_remaining": 0,
+    "todo_total_after_approval": 0
+  }
+}

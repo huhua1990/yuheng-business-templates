@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-11-25T13:21:10.274029+08:00",
+  "schema": "yuheng_demo_fms_p2_finalclean",
+  "jarSha256": "c3e0ef9a257498ee4b107ea3d97ddf765e657cecaa7b9119522f86cff9937823",
+  "runs": [
+    {
+      "mode": "cold",
+      "pid": 82890,
+      "ready": true,
+      "apiDocPaths": 705,
+      "totalChangesets": 95,
+      "fmsChangesets": 36,
+      "fmsTables": 30,
+      "fmsColumns": 494,
+      "all30FmsTablesEmpty": true
+    },
+    {
+      "mode": "restart",
+      "pid": 83015,
+      "ready": true,
+      "apiDocPaths": 705,
+      "totalChangesets": 95,
+      "fmsChangesets": 36,
+      "fmsTables": 30,
+      "fmsColumns": 494,
+      "all30FmsTablesEmpty": true
+    }
+  ],
+  "javaProcessesStopped": true,
+  "credentialsRecorded": false
+}
