@@ -14,3 +14,7 @@ Consumer `cb9f770c0aeea9411382ceb047ceff6a40e00338`; template `64ea8b92c482833ee
 | T-5 | AC-5 | Persist sanitized evidence, update FMS matrix reason without promoting status, validate JSON/docs and remove exact task resources. | Complete: evidence, final-check and cleanup records persisted; 134 template tests, JSON/link checks and diff formatting passed. Only exact task processes/containers removed; shared services and unrelated Java retained. |
 
 The Ministry of Finance 2013 chart is authoritative for 66 numbered accounts only. Product-compatible detail codes/names/parent mapping and permission to package a complete FMS subject dataset are still required for initialization acceptance. If unavailable, report AC-4 `BLOCKED`, preserve all concrete consumer evidence, and leave migration status pending.
+
+## 2026-11-26 Stage Closure Update
+
+The user has explicitly confirmed that `fms.sql.zip` cannot be provided. Accordingly, obtaining that ZIP, logging into Knowledge Planet, or revisiting the same download entry is no longer a next step, and no synthetic or expanded subject data will be added. FMS status is: **basic consumer verification partially passed; complete account-set initialization is blocked by missing authoritative, version-matched, template-authorized subject data.** This blocker is frozen and will only be re-evaluated if new authoritative complete subject data becomes available or the user explicitly approves adjusting the FMS acceptance scope.

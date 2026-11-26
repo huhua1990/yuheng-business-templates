@@ -3,24 +3,28 @@
     "command": "pnpm exec vue-tsc --noEmit --pretty false",
     "exit_code": 0,
     "elapsed_seconds": 10.13,
-    "log": "typecheck-final.log"
+    "log": "typecheck-final.log",
+    "log_retained_locally_only": true
   },
   {
     "command": "pnpm test",
     "exit_code": 0,
     "elapsed_seconds": 4.22,
-    "log": "vitest-final.log"
+    "log": "vitest-final.log",
+    "log_retained_locally_only": true
   },
   {
     "command": "pnpm build",
     "exit_code": 0,
     "elapsed_seconds": 7.21,
-    "log": "vite-build-final.log"
+    "log": "vite-build-final.log",
+    "log_retained_locally_only": true
   },
   {
     "command": "pnpm lint:platform-imports",
     "exit_code": 0,
     "elapsed_seconds": 0.36,
-    "log": "import-boundary.log"
+    "log": "import-boundary.log",
+    "log_retained_locally_only": true
   }
 ]

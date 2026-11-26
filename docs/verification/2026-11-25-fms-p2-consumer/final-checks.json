@@ -6,7 +6,8 @@
     "exitCode": 0,
     "tests": 134,
     "failures": 0,
-    "log": "template-tests.txt"
+    "log": "template-tests.txt",
+    "logRetainedLocallyOnly": true
   },
   "matrixFmsStatus": "generated-pending-verification",
   "overallAcceptance": "BLOCKED: complete authoritative FMS subject tree and successful initialization missing",

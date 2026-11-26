@@ -14,7 +14,7 @@
 - [x] BPM 在隔离 MySQL 8.0.33 中通过 8 个 changeset 首次/重复执行及首表冲突 HALT 检查；2026-11-24 干净消费端前后端构建、冷装与重启、基础 API/SQL 流程及桌面代表页面通过（证据见 `docs/verification/2026-11-24-bpm-p2-consumer/`）。
 - [ ] BPM 第三方 DDL 再分发授权尚未确认，其余字段约束与完整来源审查待完成；消费闭环证据不改变 `generated-pending-verification` 状态，也不构成生产迁移授权。
 - [x] HRM 的 P2 严格 UI 类型消费门禁于 2026-11-24 在 Skill 初始化的隔离消费者通过：完整 strict `vue-tsc` 0 诊断，Core UI 141 项测试、隔离 consumer 21 项测试、Vite 4062 模块构建通过。修复 `yuheng-ui/compat/components/Icon/IconSelect.vue` 严格类型后，本地 Core tarball SHA-256 `18d3cbb224d3c9efff9567841465a283ce316fb783c4406ab57f8958fbb1c6e2` 消费通过；未发布或替换 registry 包。证据见 `docs/verification/2026-11-24-hrm-p2-strict-consumer/verification.md`。HRM 迁移仍待 mapper 索引、初始化边界和来源/约束审查，状态维持 `generated-pending-verification`。
-- [ ] OA 在 2026-11-24 隔离消费端通过前后端构建、117 changeset 冷装/重启、公告 API/SQL CRUD 和桌面公告新增/编辑/删除闭环；独立完整基线的 159 changeset、48 表冷装/重启证据已存在。后续在消费者副本使用本地 Core 归档 `98233183…` 通过完整 strict 类型检查（0 诊断）、20 项 UI 测试和 4095 模块构建；该归档未发布 registry。迁移来源、约束及完整性审查未完成，证据见 `docs/verification/2026-11-24-oa-p2-consumer/`；迁移仍为 `generated-pending-verification`。
+- [x] OA 在 2026-11-24 隔离消费端通过前后端构建、117 changeset 冷装/重启、公告 API/SQL CRUD 和桌面公告新增/编辑/删除闭环；独立完整基线的 159 changeset、48 表冷装/重启证据已存在（两者为不同消费者基线，不混拼为同制品全业务验收）。后续在消费者副本使用本地 Core 归档 `98233183…` 通过完整 strict 类型检查（0 诊断）、20 项 UI 测试和 4095 模块构建；该归档未发布 registry。证据见 `docs/verification/2026-11-24-oa-p2-consumer/`。OA 迁移来源、约束、索引及完整性审查仍未完成，迁移状态维持 `generated-pending-verification`。
 - [ ] ERP 草稿通过隔离库首次和重复执行；仍需解决第三方来源授权，审查租户和逻辑删除行为，并验证冲突和业务调用。
 - [ ] 对每个模板核对全部 `@TableName`、Mapper SQL、跨模块依赖及表归属，获取与模板版本相匹配的可信结构和必要数据；解析需处理 `value =`、空格及多行注解。CRM、Pay、MP 已完成本轮源码和迁移核对，FMS 已完成表级核对并修正六项逻辑删除唯一键，HRM 已完成表级核对、修正 MySQL 行宽及薪资项删除后编码重用，仍需复核索引和初始化边界。
 - [x] AI 于 2026-11-25 在 Skill 初始化的隔离消费者完成 P2 基础消费闭环：297 个映射文件源/目标哈希一致，前端 strict typecheck/生产构建、Maven bootstrap package、40 项后端测试和 4 项 AI 迁移测试通过；最终制品 90 changesets 冷装/独立重启一致（AI 31），14 张 AI 表均有 tenant_id 与 idx_tenant_id；预检在有历史行时 HALT 且不添加租户列；真实双租户 API/SQL 与 API key 桌面新增、编辑、刷新、删除通过。证据见 `docs/verification/2026-11-25-ai-p2-consumer/verification.md`。字段精确约束、剩余索引及来源/初始化审查仍未完成，迁移矩阵继续保持 `generated-pending-verification`。
@@ -56,4 +56,10 @@ AI 已生成 14 表源代码推导草稿并完成隔离 MySQL 首次/重复/空�
 - [x] FMS 干净消费者的独立通过项已登记：376 文件映射哈希一致；实际本地 Core 归档 `e3d54b2b…` 的 strict 类型、3,759 模块前端构建和 Maven 打包（40 项已有测试）通过，消费端 Member 字典字符串边界前提已记录；最终 JAR `c3e0ef9a…` 在新隔离 schema 冷装 95/36 changeset、30 表/494 列，并以同 JAR 重启 0 新 changeset。基础账套 API/SQL、桌面列表/编辑通过；初始化失败前后全 30 表行数及完整行数据摘要相同。完整初始化继续 BLOCKED，不能称为 FMS 消费闭环通过。详见 `docs/verification/2026-11-25-fms-p2-consumer/verification.md`。
 - [ ] AI 的 P2 消费闭环已通过，但来源/精确约束/索引/初始化审查仍待完成；BPM、OA、HRM 类型门禁与 IM 仅登记现有证据，不在本批重复扩测。迁移矩阵 `generated-pending-verification` 不因消费验收而转为已交付。
 
-本批目标与完成条件统一维护在 [剩余 P2 消费验收目标](2026-11-25-remaining-p2-goal.md)；当前整体目标未完成，剩余阻塞是 FMS 完整权威科目树与账套初始化。
+## 2026-11-26 P2 阶段收尾状态
+
+- 用户已明确无法提供 `fms.sql.zip`。因此不再要求提供该文件，也不再将获取该 ZIP、登录知识星球或重复访问同一下载入口列为下一步任务；FMS 准确状态为“基础消费验证部分通过；完整账套初始化因缺少权威、版本匹配且允许使用的科目数据而阻塞”，该阻塞已冻结。只有出现新的权威完整科目数据或用户明确批准调整 FMS 验收范围时才重新评估。
+- 不依赖 FMS 科目数据的 P2 必要消费工作（AI、IoT、MES 以及既有的 BPM、OA、HRM 严格类型门禁、IM）已全部收尾；复杂 BPM 建模/表单/打印、真实消息通道与推送、外部模型、IoT 硬件/时序库及复杂制造流程仍留 P3。
+- 整体目标因 FMS 完整账套初始化阻塞而仍未全部完成；本地 Core UI 归档均未发布 registry；生产迁移来源、约束、索引及初始化审查继续独立保留，矩阵维持 `generated-pending-verification`。
+
+本批目标与完成条件统一维护在 [剩余 P2 消费验收目标](2026-11-25-remaining-p2-goal.md)；当前整体目标未完成，剩余阻塞是已冻结的 FMS 完整权威科目树与账套初始化。

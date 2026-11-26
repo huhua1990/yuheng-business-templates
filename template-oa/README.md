@@ -12,4 +12,4 @@
 
 消费项目应复制整个 `db/changelog` 目录，并在自己的 Liquibase 主入口注册该目录的 `changelog.yaml`。Flowable 由 core 管理，OA 审批功能还需消费项目配置对应流程和权限。
 
-2026-11-24 的 BPM+OA 隔离消费验收记录在 `../docs/verification/2026-11-24-oa-p2-consumer/`：117 个总 changeset（其中 OA 50 个）冷装并重启无新增变更；前后端构建及公告 CRUD/API/SQL 回读通过。桌面页面仍被隔离 Vite compat 运行错误阻塞，严格类型检查仍有发布包内部 compat 错误。本次消费证据不改变迁移草稿的 `generated-pending-verification` 状态，也不作为生产授权。
+2026-11-24 的 BPM+OA 隔离消费验收记录在 `../docs/verification/2026-11-24-oa-p2-consumer/`：117 个总 changeset（其中 OA 50 个）冷装并重启无新增变更；前后端构建及公告 CRUD/API/SQL 回读通过。早期初始运行曾记录桌面页面被隔离 Vite compat 运行错误阻塞、严格类型检查存在发布包内部 compat 错误；同日后续补证已完成隔离消费者诊断 Vite 配置下的桌面公告新增/编辑/删除闭环（截图 `desktop-announcement.png`），且独立消费者副本在使用本地未发布 Core UI 归档 `98233183…` 时已通过完整 strict `vue-tsc`（0 诊断）、20 项 UI 测试与 4,095 模块生产构建。本次消费证据不改变迁移草稿的 `generated-pending-verification` 状态，也不作为生产授权。

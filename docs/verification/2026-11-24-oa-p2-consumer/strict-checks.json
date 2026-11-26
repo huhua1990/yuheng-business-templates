@@ -2,16 +2,19 @@
   {
     "command": "pnpm exec vue-tsc --noEmit --pretty false",
     "exit_code": 0,
-    "log": "strict-typecheck.log"
+    "log": "strict-typecheck.log",
+    "log_retained_locally_only": true
   },
   {
     "command": "pnpm test",
     "exit_code": 0,
-    "log": "strict-vitest.log"
+    "log": "strict-vitest.log",
+    "log_retained_locally_only": true
   },
   {
     "command": "pnpm build",
     "exit_code": 0,
-    "log": "strict-vite-build.log"
+    "log": "strict-vite-build.log",
+    "log_retained_locally_only": true
   }
 ]

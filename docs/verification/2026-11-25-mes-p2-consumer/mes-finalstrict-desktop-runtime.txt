@@ -8,7 +8,7 @@ Browser observations:
 - Created code MES-P2-STRICT-DESKTOP-20261125, name "MES strict desktop acceptance".
 - Opened the created row, edited its name to "MES strict desktop acceptance edited", and filtered by that value.
 - Confirmed deletion. UI notifications: 新增成功, 修改成功, 删除成功; the filtered page ended at 暂无数据.
-- The final strict JAR screenshot was observed in-session but was not exported to a durable file. `mes-unit-measure-desktop.jpg` is an earlier/historical runtime screenshot, not evidence for this final JAR.
+- The final strict JAR screenshot was observed in-session but was not exported to a durable file. `mes-unit-measure-desktop.jpg` (retained locally, untracked) is an earlier/historical runtime screenshot, not evidence for this final JAR.
 
 Sanitized backend request trace for the desktop actions (from /Users/huhua/logs/yuheng-demo.log):
 11:32:22 GET  /admin-api/mes/md/unit-measure/page

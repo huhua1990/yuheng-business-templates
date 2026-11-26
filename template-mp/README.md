@@ -19,4 +19,4 @@
 
 该迁移只创建 MP 业务表，不创建 yuheng-core 平台表、Flowable 表、Quartz 表或 `yudao_demo*` 示例表。复制后应将 `changelog.yaml` include 到消费项目的 Liquibase 主入口，并先核对已有同名表及 `DATABASECHANGELOG`。
 
-当前脚本已完成源码静态核对，下一步需在隔离 MySQL 8.0.33 中完成首次执行、重复执行、同名表 HALT、字段索引和空数据验证后，才可标记为正式交付。
+已使用 Liquibase 4.29.2 和隔离 MySQL 8.0.33 完成 8 个 changeset 的首次执行、重复执行（0 变更）、8 张业务表空表核对及首张表已存在时 HALT 验证，迁移矩阵标记为 `delivered`。该数据库迁移验证不替代消费端编译、启动及真实公众号回调等业务端到端验收。

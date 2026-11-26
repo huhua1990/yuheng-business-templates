@@ -35,5 +35,15 @@
     "localCoreRegistryPublished": false,
     "goalComplete": false
   },
-  "resumeCondition": "User supplies the official archive/source and applicable use scope, or the official dataset becomes verifiably available."
+  "stageClosure20261126": {
+    "userConfirmedFmsSqlZipUnavailable": true,
+    "blockerFrozen": true,
+    "fmsDisposition": "Basic consumer verification partially passed; complete account-set initialization is blocked by missing authoritative, version-matched, template-authorized subject data.",
+    "stoppedNextSteps": [
+      "Requesting fms.sql.zip from the user",
+      "Logging into Knowledge Planet or revisiting the same download entry",
+      "Repeating known-failing initialization or fabricating subject trees"
+    ]
+  },
+  "resumeCondition": "Only re-evaluate when new authoritative complete subject data becomes available or the user explicitly approves adjusting the FMS acceptance scope."
 }
